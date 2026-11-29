@@ -2360,6 +2360,78 @@
         .op-q-line { border-bottom: 1px solid #b9b9cc; height: 14px; }
         /* ====== ENDE: Rheuma-Bericht Styles ====== */
 
+        /* ====== START: Müllplan Styles ====== */
+        #wastePopup {
+            width: 95%;
+            max-width: 440px;
+            min-height: auto;
+            max-height: 95vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px 18px;
+        }
+        #wastePopup h2 { margin: 0 !important; font-size: 1.45em; }
+        .waste-sub { font-size: 0.75em; color: #87879e; }
+        .waste-duty {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            border-radius: 50px;
+            padding: 6px 12px;
+            font-size: 0.78em;
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            background: rgba(0, 242, 254, 0.1);
+            color: #bff9fd;
+        }
+        .waste-duty .dot { width: 8px; height: 8px; border-radius: 50%; background: #00f2fe; box-shadow: 0 0 8px #00f2fe; }
+        .waste-duty.is-off { border-color: #45456a; background: #2a2a4a; color: #aaaaaa; }
+        .waste-duty.is-off .dot { background: #87879e; box-shadow: none; }
+        .waste-duty.is-warn { border-color: rgba(201, 138, 20, 0.6); background: rgba(201, 138, 20, 0.12); color: #ffd98a; }
+        .waste-duty.is-warn .dot { background: #f5c518; box-shadow: none; }
+        .waste-hero {
+            background: rgba(25, 25, 45, 0.9);
+            border: 3px solid rgb(135, 135, 158);
+            border-radius: 15px;
+            padding: 16px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        .waste-hero-icons { display: flex; gap: 4px; flex-shrink: 0; }
+        .waste-hero-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .waste-hero-kicker { font-size: 0.72em; color: #87879e; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+        .waste-hero-type { font-size: 1.35em; font-weight: 700; line-height: 1.2; }
+        .waste-hero-out { font-size: 0.8em; color: #00f2fe; font-weight: 600; }
+        .waste-hero-note { font-size: 0.72em; color: #87879e; }
+        .waste-row { display: flex; align-items: center; gap: 12px; padding: 7px 2px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        .waste-row:last-child { border-bottom: none; }
+        .waste-row-type { flex: 1; font-size: 0.9em; }
+        .waste-row-date { font-size: 0.85em; font-weight: 600; }
+        .waste-row-in { width: 70px; text-align: right; font-size: 0.75em; color: #87879e; }
+        .waste-row.is-other .waste-row-type, .waste-row.is-other .waste-row-date { color: #87879e; }
+        .waste-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .waste-actions button {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #45456a;
+            background: #3a3a5a;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85em;
+            cursor: pointer;
+        }
+        .waste-actions button.is-import { border: 1px dashed #00f2fe; background: transparent; color: #00f2fe; }
+        .waste-settings { display: none; flex-direction: column; gap: 10px; }
+        .waste-settings.is-open { display: flex; }
+        .waste-settings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .waste-settings .styled-input { box-sizing: border-box; width: 100%; color-scheme: dark; font-size: 0.95em; }
+        .waste-duty-list { font-size: 0.78em; color: #aaaaaa; }
+        /* ====== ENDE: Müllplan Styles ====== */
+
         /* ====== START: Standardprofile & Auto-Speichern Styles ====== */
         #profileSavePopup {
             width: 95%;
@@ -3424,6 +3496,7 @@
                     <button class="quick-menu-btn" data-target="openSearchBtn" data-overlay="searchOverlay">🔍 Notizsuche</button>
                     <button class="quick-menu-btn" data-target="statsBtn" data-overlay="statsOverlay">📊 Statistiken</button>
                     <button class="quick-menu-btn" onclick="exportDailyEntries(); document.getElementById('quickMenuOverlay').style.display='none';">💾 Datenexport</button>
+                    <button class="quick-menu-btn" id="openWasteBtn">🗑️ Müllplan</button>
                 </div>
             </div>
 
@@ -3725,6 +3798,68 @@
     </div>
 
     <div id="miniToast" role="status" aria-live="polite"></div>
+
+    <!-- Müllplan 🗑️ -->
+    <div class="overlay" id="wasteOverlay">
+        <div class="popup" id="wastePopup">
+            <span class="close-btn" id="closeWasteBtn">&times;</span>
+            <div style="display: flex; flex-direction: column; gap: 2px; padding-right: 40px;">
+                <h2>Müllplan</h2>
+                <span class="waste-sub" id="wasteSub"></span>
+            </div>
+            <div class="waste-duty" id="wasteDuty"><span class="dot"></span><span id="wasteDutyText"></span></div>
+            <div class="waste-hero" id="wasteHero"></div>
+            <div>
+                <div class="settings-section-title" style="margin-bottom: 4px;">Danach</div>
+                <div id="wasteList"></div>
+            </div>
+            <label class="rr-convert">
+                <input type="checkbox" id="wasteRemind" checked>
+                <span>Am Vorabend um 18:00 erinnern<br><span style="color: #87879e;">nur in deinen Mülldienst-Monaten · als Banner mit „Erledigt“</span></span>
+            </label>
+
+            <div class="waste-settings" id="wasteSettings">
+                <div class="settings-section-title">Mülldienst</div>
+                <div class="reminder-form-grid">
+                    <div class="settings-field">
+                        <label for="wasteDutyNext">Nächster Dienstmonat</label>
+                        <input type="month" id="wasteDutyNext" class="styled-input">
+                    </div>
+                    <div class="settings-field">
+                        <label for="wasteDutyEvery">Alle … Monate</label>
+                        <input type="number" id="wasteDutyEvery" class="styled-input" min="1" max="24" step="1" value="7">
+                    </div>
+                </div>
+                <span class="waste-duty-list" id="wasteDutyList"></span>
+                <div class="settings-section-title">Meine Abfuhr-Bezirke</div>
+                <div class="waste-settings-grid">
+                    <div class="settings-field">
+                        <label for="wasteZoneRest">Restabfall</label>
+                        <input type="text" id="wasteZoneRest" class="styled-input" maxlength="1" style="text-transform: uppercase;">
+                    </div>
+                    <div class="settings-field">
+                        <label for="wasteZoneWert">Wertstoffe</label>
+                        <input type="number" id="wasteZoneWert" class="styled-input" min="1" max="9">
+                    </div>
+                    <div class="settings-field">
+                        <label for="wasteZonePapier">Papier</label>
+                        <input type="number" id="wasteZonePapier" class="styled-input" min="1" max="9">
+                    </div>
+                </div>
+                <label class="settings-check">
+                    <input type="checkbox" id="wasteBio">
+                    Biotonne (grün) mit anzeigen – gleicher Bezirk wie Restabfall
+                </label>
+                <span class="waste-duty-list" id="wastePlansInfo"></span>
+            </div>
+
+            <div class="waste-actions">
+                <button type="button" id="wasteSettingsBtn">⚙️ Mülldienst</button>
+                <button type="button" class="is-import" id="wasteImportBtn">Plan laden</button>
+            </div>
+            <input type="file" id="wasteFileInput" accept="application/pdf,.pdf" hidden>
+        </div>
+    </div>
 
     <!-- Erinnerungs-Toast 🔔 -->
     <div id="reminderToast" role="status" aria-live="polite">
@@ -8552,6 +8687,8 @@
                     updateSidebarStats();
                     await applyAutoBloodValues();
                     // Rheuma-Termine: alten "letzten Termin" übernehmen, vergangenen "nächsten Termin" archivieren
+                    // Müllplan: Erinnerungen für die nächsten Abholungen im Dienstmonat anlegen
+                    await syncWasteReminders(true);
                     if (normalizeRheumaData()) {
                         syncRheumaReminder();
                         await saveRheumaData();
@@ -10403,6 +10540,403 @@
                 await saveRheumaData();
             });
             // ====== ENDE: Rheuma-Termine ======
+
+            // ====== START: Müllplan ======
+            // userSettings.waste = { zones: { rest: 'K', wert: 1, papier: 6 }, bio: false, remind: true, duty: { next: 'YYYY-MM', every: 7 } | null }
+            // userSettings.wastePlans = { '2026': 'MMDD:Buchstaben:r|b:Wertstoff-Ziffern:Papier-Ziffern;…' }
+            const WASTE_PLAN_2026 = '0102:IJK:r::;0103:LMN:r::;0105:ABC:b:1:;0106:DEF:b:2:;0107:GH:b:3:;0108:IJK:b:4:;0109:LMN:b::;0112:ABC:r::;0113:DEF:r::1;0114:GH:r:5:;0115:IJK:r::2;0116:LMN:r::3;0119:ABC:b:1:;0120:DEF:b:2:;0121:GH:b:3:;0122:IJK:b:4:;0123:LMN:b::6;0126:ABC:r::4;0127:DEF:r::5;0128:GH:r:5:;0129:IJK:r::;0130:LMN:r::;0202:ABC:b:1:;0203:DEF:b:2:;0204:GH:b:3:;0205:IJK:b:4:;0206:LMN:b::;0209:ABC:r::;0210:DEF:r::1;0211:GH:r:5:;0212:IJK:r::2;0213:LMN:r::3;0216:::1:;0217:ABCDEF:r:2:;0218:GH:b:3:;0219:IJK:b:4:;0220:LMN:b::6;0223:ABC:r::4;0224:DEF:r::5;0225:GH:r:5:;0226:IJK:r::;0227:LMN:r::;0302:ABC:b:1:;0303:DEF:b:2:;0304:GH:b:3:;0305:IJK:b:4:;0306:LMN:b::;0309:ABC:r::;0310:DEF:r::1;0311:GH:r:5:;0312:IJK:r::2;0313:LMN:r::3;0316:ABC:b:1:;0317:DEF:b:2:;0318:GH:b:3:;0319:IJK:b:4:;0320:LMN:b::6;0323:ABC:r::4;0324:DEF:r::5;0325:GH:r:5:;0326:IJK:r::;0327:LMN:r::;0330:ABC:b:1:;0331:DEF:b:2:;0401:GH:b:3:;0402:IJKLMN:b:4:;0407:ABC:r::;0408:DEF:r::1;0409:GH:r:5:;0410:IJK:r::2;0411:LMN:r::3;0413:ABC:b:1:;0414:DEF:b:2:;0415:GH:b:3:;0416:IJK:b:4:;0417:LMN:b::6;0420:ABC:r::4;0421:DEF:r::5;0422:GH:r:5:;0423:IJK:r::;0424:LMN:r::;0427:ABC:b:1:;0428:DEF:b:2:;0429:GH:b:3:;0430:IJKLMN:b:4:;0504:ABC:r::;0505:DEF:r::1;0506:GH:r:5:;0507:IJK:r::2;0508:LMN:r::3;0511:ABC:b:1:;0512:DEF:b:2:;0513:GHIJK:b:3:;0515:LMN:b:4:;0516::::6;0518:ABC:r::4;0519:DEF:r::5;0520:GH:r:5:;0521:IJK:r::;0522:LMN:r::;0526:ABCDEF:r:1:;0527:GH:b:2:;0528:IJK:b:3:;0529:LMN:b:4:;0601:ABC:r::;0602:DEF:r::1;0603:GH:r:5:;0605:IJK:r::2;0606:LMN:r::3;0608:ABC:b:1:;0609:DEF:b:2:;0610:GH:b:3:;0611:IJKLMN:b:4:;0612::::6;0615:ABC:r::4;0616:DEF:r::5;0617:GH:r:5:;0618:IJK:r::;0619:LMN:r::;0622:ABC:b:1:;0623:DEF:b:2:;0624:GH:b:3:;0625:IJK:b:4:;0626:LMN:b::;0629:ABC:r::;0630:DEF:r::1;0701:GH:r:5:;0702:IJK:r::2;0703:LMN:r::3;0706:ABC:b:1:;0707:DEF:b:2:;0708:GH:b:3:;0709:IJK:b:4:;0710:LMN:b::6;0713:ABC:r::4;0714:DEF:r::5;0715:GH:r:5:;0716:IJK:r::;0717:LMN:r::;0720:ABC:b:1:;0721:DEF:b:2:;0722:GH:b:3:;0723:IJK:b:4:;0724:LMN:b::;0727:ABC:r::;0728:DEF:r::1;0729:GH:r:5:;0730:IJK:r::2;0731:LMN:r::3;0803:ABC:b:1:;0804:DEF:b:2:;0805:GH:b:3:;0806:IJK:b:4:;0807:LMN:b::6;0810:ABC:r::4;0811:DEF:r::5;0812:GH:r:5:;0813:IJK:r::;0814:LMN:r::;0817:ABC:b:1:;0818:DEF:b:2:;0819:GH:b:3:;0820:IJK:b:4:;0821:LMN:b::;0824:ABC:r::;0825:DEF:r::1;0826:GH:r:5:;0827:IJK:r::2;0828:LMN:r::3;0831:ABC:b:1:;0901:DEF:b:2:;0902:GH:b:3:;0903:IJK:b:4:;0904:LMN:b::6;0907:ABC:r::4;0908:DEF:r::5;0909:GH:r:5:;0910:IJK:r::;0911:LMN:r::;0914:ABC:b:1:;0915:DEF:b:2:;0916:GH:b:3:;0917:IJK:b:4:;0918:LMN:b::;0921:ABC:r::;0922:DEF:r::1;0923:GH:r:5:;0924:IJK:r::2;0925:LMN:r::3;0928:ABC:b:1:;0929:DEF:b:2:;0930:GH:b:3:;1001:IJK:b:4:;1002:LMN:b::6;1005:ABC:r::4;1006:DEF:r::5;1007:GH:r:5:;1008:IJK:r::;1009:LMN:r::;1012:ABC:b:1:;1013:DEF:b:2:;1014:GH:b:3:;1015:IJK:b:4:;1016:LMN:b::;1019:ABC:r::;1020:DEF:r::1;1021:GH:r:5:;1022:IJK:r::2;1023:LMN:r::3;1026:ABC:b:1:;1027:DEF:b:2:;1028:GH:b:3:;1029:IJK:b:4:;1030:LMN:b::6;1102:ABC:r::4;1103:DEF:r::5;1104:GH:r:5:;1105:IJK:r::;1106:LMN:r::;1109:ABC:b:1:;1110:DEF:b:2:;1111:GH:b:3:;1112:IJK:b:4:;1113:LMN:b::;1116:ABC:r::;1117:DEF:r::1;1118:GH:r:5:;1119:IJK:r::2;1120:LMN:r::3;1123:ABC:b:1:;1124:DEF:b:2:;1125:GH:b:3:;1126:IJK:b:4:;1127:LMN:b::6;1130:ABC:r::4;1201:DEF:r::5;1202:GH:r:5:;1203:IJK:r::;1204:LMN:r::;1207:ABC:b:1:;1208:DEF:b:2:;1209:GH:b:3:;1210:IJK:b:4:;1211:LMN:b::;1214:ABC:r::;1215:DEF:r::1;1216:GH:r:5:;1217:IJK:r::2;1218:LMN:r:1:3;1221:ABC:b:2:;1222:DEF:b:3:;1223:GH:b:4:;1224:IJKLMN:b::6;1228:ABC:r::4;1229:DEF:r::5;1230:GH:r:5:;1231:IJK:r::';
+            const WASTE_TYPES = {
+                rest: { label: 'Restabfall', color: '#a3a3b8' },
+                bio: { label: 'Biogut', color: '#6cbf3a' },
+                wert: { label: 'Wertstoffe', color: '#f5c518' },
+                papier: { label: 'Papier', color: '#2f8fe8' }
+            };
+            const WASTE_REMINDER_PREFIX = 'waste-';
+            const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+            const PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+            function wasteConfig() {
+                const w = userSettings.waste || {};
+                return {
+                    zones: { rest: 'K', wert: 1, papier: 6, ...(w.zones || {}) },
+                    bio: !!w.bio,
+                    remind: w.remind !== false,
+                    duty: w.duty && w.duty.next ? { next: w.duty.next, every: Math.max(1, parseInt(w.duty.every) || 7) } : null
+                };
+            }
+            function wastePlanStrings() {
+                return { '2026': WASTE_PLAN_2026, ...(userSettings.wastePlans || {}) };
+            }
+            function decodeWastePlan(year, str) {
+                const out = [];
+                (str || '').split(';').forEach(part => {
+                    const [md, letters, bin, wert, papier] = part.split(':');
+                    if (!md || md.length !== 4) return;
+                    out.push({ date: `${year}-${md.slice(0, 2)}-${md.slice(2)}`, letters: letters || '', bin: bin === 'r' ? 'rest' : bin === 'b' ? 'bio' : null, wert: (wert || '').split('').map(Number), papier: (papier || '').split('').map(Number) });
+                });
+                return out;
+            }
+            function encodeWastePlan(days) {
+                return Object.keys(days).sort().map(k => {
+                    const v = days[k];
+                    return `${k.slice(5, 7)}${k.slice(8)}:${v.letters}:${v.bin ? v.bin[0] : ''}:${v.wert.join('')}:${v.papier.join('')}`;
+                }).join(';');
+            }
+            // Alle eigenen Abholungen, sortiert: [{ date, types: ['rest', 'papier'] }]
+            function wastePickups() {
+                const cfg = wasteConfig();
+                const list = [];
+                Object.entries(wastePlanStrings()).forEach(([year, str]) => {
+                    decodeWastePlan(year, str).forEach(d => {
+                        const types = [];
+                        const zoneLetter = String(cfg.zones.rest || '').toUpperCase();
+                        if (zoneLetter && d.letters.includes(zoneLetter)) {
+                            if (d.bin === 'rest') types.push('rest');
+                            if (d.bin === 'bio' && cfg.bio) types.push('bio');
+                        }
+                        if (d.wert.includes(parseInt(cfg.zones.wert))) types.push('wert');
+                        if (d.papier.includes(parseInt(cfg.zones.papier))) types.push('papier');
+                        if (types.length) list.push({ date: d.date, types });
+                    });
+                });
+                return list.sort((a, b) => a.date.localeCompare(b.date));
+            }
+            function monthIndex(ym) {
+                const [y, m] = ym.split('-').map(Number);
+                return y * 12 + (m - 1);
+            }
+            function isDutyMonth(ym) {
+                const duty = wasteConfig().duty;
+                if (!duty) return false;
+                const diff = monthIndex(ym) - monthIndex(duty.next);
+                return ((diff % duty.every) + duty.every) % duty.every === 0;
+            }
+            function nextDutyMonths(count) {
+                const duty = wasteConfig().duty;
+                if (!duty) return [];
+                const now = monthIndex(todayIso().slice(0, 7));
+                let m = monthIndex(duty.next);
+                while (m > now) m -= duty.every;
+                while (m < now) m += duty.every;
+                const out = [];
+                for (let i = 0; i < count; i++, m += duty.every) out.push(`${Math.floor(m / 12)}-${pad2(m % 12 + 1)}`);
+                return out;
+            }
+            function monthName(ym) {
+                const [y, m] = ym.split('-').map(Number);
+                return new Date(y, m - 1, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+            }
+            const typesLabel = (types) => types.map(t => WASTE_TYPES[t].label).join(' + ');
+            function binSvg(type, w = 20) {
+                const c = WASTE_TYPES[type].color;
+                const h = Math.round(w * 26 / 22);
+                return `<svg width="${w}" height="${h}" viewBox="0 0 22 26" role="img" aria-label="${WASTE_TYPES[type].label}"><rect x="1.5" y="2" width="19" height="3.4" rx="1.2" fill="${c}"></rect><rect x="8" y="0.4" width="6" height="2.2" rx="1" fill="${c}"></rect><path d="M3.5 6.4h15l-1.4 17.6a1.4 1.4 0 0 1-1.4 1.3H6.3a1.4 1.4 0 0 1-1.4-1.3z" fill="${c}"></path></svg>`;
+            }
+            const weekdayShort = (iso) => isoToDate(iso).toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '');
+            const weekdayLong = (iso) => isoToDate(iso).toLocaleDateString('de-DE', { weekday: 'long' });
+            function daysUntil(iso) {
+                return Math.round((isoToDate(iso) - isoToDate(todayIso())) / 86400000);
+            }
+            const inDaysText = (n) => n === 0 ? 'heute' : n === 1 ? 'morgen' : `in ${n} Tagen`;
+
+            // --- Erinnerungen (nutzen den bestehenden Erinnerungs-Banner) ---
+            async function syncWasteReminders(silent) {
+                const cfg = wasteConfig();
+                const today = todayIso();
+                const horizon = addDaysIso(today, 21);
+                const wanted = new Map();
+                if (cfg.remind && cfg.duty) {
+                    wastePickups()
+                        .filter(pk => pk.date >= addDaysIso(today, 1) && pk.date <= horizon && isDutyMonth(pk.date.slice(0, 7)))
+                        .forEach(pk => wanted.set(WASTE_REMINDER_PREFIX + pk.date, pk));
+                }
+                const before = JSON.stringify(userSettings.reminders || []);
+                let reminders = (userSettings.reminders || []).filter(r => {
+                    if (!String(r.id).startsWith(WASTE_REMINDER_PREFIX)) return true;
+                    if (wanted.has(r.id)) return true;
+                    // vergangene oder nicht mehr gewünschte Müll-Erinnerungen entfernen
+                    return false;
+                });
+                wanted.forEach((pk, id) => {
+                    const existing = reminders.find(r => r.id === id);
+                    const title = `🗑️ Heute Abend ${typesLabel(pk.types)} rausstellen`;
+                    if (existing) { existing.title = title; return; }
+                    reminders.push({
+                        id, title,
+                        due: `${addDaysIso(pk.date, -1)}T18:00`,
+                        repeat: 'once', interval: null, anchorDay: null,
+                        done: false, doneAt: null, snoozeUntil: null
+                    });
+                });
+                userSettings.reminders = reminders;
+                if (JSON.stringify(reminders) !== before) {
+                    try {
+                        await settingsDocRef().set({ reminders }, { merge: true });
+                    } catch (e) {
+                        console.error('Fehler beim Speichern der Müll-Erinnerungen:', e);
+                    }
+                    refreshReminderToast();
+                    if (settingsOverlay.style.display === 'flex') renderReminderList();
+                }
+            }
+
+            async function saveWasteSettings() {
+                try {
+                    await settingsDocRef().set({ waste: userSettings.waste }, { merge: true });
+                } catch (e) {
+                    console.error('Fehler beim Speichern des Müllplans:', e);
+                    alert('❌ Müllplan-Einstellungen konnten nicht gespeichert werden: ' + e.message);
+                }
+                await syncWasteReminders();
+            }
+
+            // --- Popup ---
+            function renderWastePopup() {
+                const cfg = wasteConfig();
+                const z = cfg.zones;
+                document.getElementById('wasteSub').textContent = `Brunnenstraße 64 · Restabfall ${z.rest} · Wertstoffe ${z.wert} · Papier ${z.papier}${cfg.bio ? ' · Biogut ' + z.rest : ''}`;
+
+                // Dienst-Hinweis
+                const duty = document.getElementById('wasteDuty');
+                const dutyText = document.getElementById('wasteDutyText');
+                duty.classList.remove('is-off', 'is-warn');
+                const thisMonth = todayIso().slice(0, 7);
+                if (!cfg.duty) {
+                    duty.classList.add('is-warn');
+                    dutyText.textContent = 'Mülldienst-Monat noch nicht festgelegt';
+                } else if (isDutyMonth(thisMonth)) {
+                    dutyText.textContent = `Dein Mülldienst: ${monthName(thisMonth).split(' ')[0]}${cfg.remind ? ' · Erinnerungen aktiv' : ''}`;
+                } else {
+                    duty.classList.add('is-off');
+                    const next = nextDutyMonths(2).find(m => m > thisMonth);
+                    dutyText.textContent = next ? `Nächster Mülldienst: ${monthName(next)}` : 'Kein Mülldienst geplant';
+                }
+
+                // Nächste Abholungen
+                const today = todayIso();
+                const upcoming = wastePickups().filter(pk => pk.date >= today);
+                const hero = document.getElementById('wasteHero');
+                const list = document.getElementById('wasteList');
+                const planYears = Object.keys(wastePlanStrings()).map(Number);
+                const neededYear = Math.max(...planYears) + 1;
+                if (!upcoming.length) {
+                    hero.innerHTML = `<div class="waste-hero-text"><span class="waste-hero-kicker">Keine Termine</span><span class="waste-hero-type">Plan ${neededYear} fehlt</span><span class="waste-hero-note">Lade den neuen Abfuhrkalender über „Plan laden“.</span></div>`;
+                    list.innerHTML = '';
+                } else {
+                    const nx = upcoming[0];
+                    const n = daysUntil(nx.date);
+                    let out;
+                    if (n === 0) out = 'Heute ist Abholung – Tonne sollte draußen stehen';
+                    else if (n === 1) out = 'Heute ab 18 Uhr rausstellen';
+                    else out = `Tonne raus: ${weekdayShort(addDaysIso(nx.date, -1))} ${deShort(addDaysIso(nx.date, -1))} ab 18 Uhr · ${inDaysText(n)}`;
+                    const duty = cfg.duty ? isDutyMonth(nx.date.slice(0, 7)) : null;
+                    hero.innerHTML = `
+                        <div class="waste-hero-icons">${nx.types.map(t => binSvg(t, nx.types.length > 1 ? 32 : 46)).join('')}</div>
+                        <div class="waste-hero-text">
+                            <span class="waste-hero-kicker">Nächste Abholung</span>
+                            <span class="waste-hero-type">${typesLabel(nx.types)}</span>
+                            <span style="font-size:0.95em;">${weekdayLong(nx.date)}, ${deShort(nx.date)}</span>
+                            <span class="waste-hero-out">${out}</span>
+                            ${duty === false ? '<span class="waste-hero-note">Nicht dein Dienstmonat</span>' : ''}
+                        </div>`;
+                    const rest = upcoming.slice(1, 6);
+                    const lastPlanDate = `${Math.max(...planYears)}-12-31`;
+                    list.innerHTML = rest.map(pk => `
+                        <div class="waste-row ${cfg.duty && !isDutyMonth(pk.date.slice(0, 7)) ? 'is-other' : ''}">
+                            <span style="display:flex;gap:2px;">${pk.types.map(t => binSvg(t, 18)).join('')}</span>
+                            <span class="waste-row-type">${typesLabel(pk.types)}</span>
+                            <span class="waste-row-date">${weekdayShort(pk.date)} ${deShort(pk.date)}</span>
+                            <span class="waste-row-in">${inDaysText(daysUntil(pk.date))}</span>
+                        </div>`).join('') +
+                        (rest.length < 5 && daysUntil(lastPlanDate) < 60 ? `<p class="waste-hero-note" style="margin:6px 0 0;">Ab ${neededYear} fehlt der Plan – über „Plan laden“ ergänzen.</p>` : '');
+                }
+
+                document.getElementById('wasteRemind').checked = cfg.remind;
+                document.getElementById('wasteImportBtn').textContent = `Plan ${neededYear} laden`;
+
+                // Einstellungen
+                document.getElementById('wasteDutyNext').value = cfg.duty ? (nextDutyMonths(1)[0] || cfg.duty.next) : '';
+                document.getElementById('wasteDutyEvery').value = cfg.duty ? cfg.duty.every : 7;
+                const dl = nextDutyMonths(3);
+                document.getElementById('wasteDutyList').textContent = dl.length ? `Deine nächsten Dienstmonate: ${dl.map(m => monthName(m)).join(' · ')}` : 'Trage den Monat ein, in dem du das nächste Mal Mülldienst hast.';
+                document.getElementById('wasteZoneRest').value = z.rest;
+                document.getElementById('wasteZoneWert').value = z.wert;
+                document.getElementById('wasteZonePapier').value = z.papier;
+                document.getElementById('wasteBio').checked = cfg.bio;
+                document.getElementById('wastePlansInfo').textContent = `Geladene Pläne: ${planYears.sort().join(', ')}`;
+            }
+
+            async function openWastePopup() {
+                if (!auth.currentUser) {
+                    alert('🔓 Bitte melden Sie sich an, um den Müllplan zu nutzen.');
+                    return;
+                }
+                document.getElementById('quickMenuOverlay').style.display = 'none';
+                document.getElementById('wasteSettings').classList.toggle('is-open', !wasteConfig().duty);
+                renderWastePopup();
+                document.getElementById('wasteOverlay').style.display = 'flex';
+                syncWasteReminders();
+            }
+            document.getElementById('openWasteBtn').addEventListener('click', openWastePopup);
+            document.getElementById('closeWasteBtn').addEventListener('click', () => { document.getElementById('wasteOverlay').style.display = 'none'; });
+            document.getElementById('wasteOverlay').addEventListener('click', (e) => { if (e.target.id === 'wasteOverlay') e.target.style.display = 'none'; });
+            document.getElementById('wasteSettingsBtn').addEventListener('click', () => {
+                const panel = document.getElementById('wasteSettings');
+                panel.classList.toggle('is-open');
+                if (panel.classList.contains('is-open')) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            function readWasteForm() {
+                const cfg = wasteConfig();
+                const next = document.getElementById('wasteDutyNext').value;
+                const every = Math.max(1, parseInt(document.getElementById('wasteDutyEvery').value) || 7);
+                userSettings.waste = {
+                    zones: {
+                        rest: (document.getElementById('wasteZoneRest').value || cfg.zones.rest).toUpperCase().slice(0, 1),
+                        wert: parseInt(document.getElementById('wasteZoneWert').value) || cfg.zones.wert,
+                        papier: parseInt(document.getElementById('wasteZonePapier').value) || cfg.zones.papier
+                    },
+                    bio: document.getElementById('wasteBio').checked,
+                    remind: document.getElementById('wasteRemind').checked,
+                    duty: next ? { next, every } : null
+                };
+            }
+            ['wasteDutyNext', 'wasteDutyEvery', 'wasteZoneRest', 'wasteZoneWert', 'wasteZonePapier', 'wasteBio', 'wasteRemind'].forEach(id =>
+                document.getElementById(id).addEventListener('change', async () => {
+                    readWasteForm();
+                    renderWastePopup();
+                    await saveWasteSettings();
+                }));
+
+            // --- Plan-Import (PDF des Abfuhrkalenders) ---
+            function loadPdfJs() {
+                if (window.pdfjsLib) return Promise.resolve();
+                return new Promise((resolve, reject) => {
+                    const sc = document.createElement('script');
+                    sc.src = PDFJS_URL;
+                    sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL; resolve(); };
+                    sc.onerror = () => reject(new Error('PDF-Leser konnte nicht geladen werden (Internet?)'));
+                    document.head.appendChild(sc);
+                });
+            }
+            // Liest den Abfuhrkalender (PDF der Kreisstadt Neunkirchen) aus.
+            // Ergebnis: { year, days: { 'YYYY-MM-DD': { letters: 'IJK', bin: 'rest'|'bio'|null, wert: [1], papier: [6] } } }
+            async function parseWastePlanPdf(arrayBuffer) {
+                const MONTHS = ['Januar', 'Februar', 'M\u00e4rz', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+                const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+                const doc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                let year = null;
+                const days = {};
+                const pad = (n) => String(n).padStart(2, '0');
+
+                for (let pageNo = 1; pageNo <= doc.numPages; pageNo++) {
+                    const page = await doc.getPage(pageNo);
+                    const scale = 2;
+                    const vp = page.getViewport({ scale: 1 });
+                    const vpR = page.getViewport({ scale });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.ceil(vpR.width);
+                    canvas.height = Math.ceil(vpR.height);
+                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                    await page.render({ canvasContext: ctx, viewport: vpR }).promise;
+
+                    const tc = await page.getTextContent();
+                    const items = tc.items
+                        .filter(i => i.str && i.str.trim())
+                        .map(i => ({ s: i.str.trim().normalize('NFC'), x: i.transform[4], y: vp.height - i.transform[5] }));
+
+                    items.forEach(i => {
+                        const m = i.s.match(/Abfuhrkalender\s+(\d{4})/);
+                        if (m) year = parseInt(m[1]);
+                    });
+                    const headers = items.filter(i => MONTHS.includes(i.s)).sort((a, b) => a.x - b.x);
+                    if (!headers.length) continue;
+
+                    const sameRow = (a, b) => Math.abs(a.y - b.y) < 2.5;
+                    // Tageszeilen: „9“ + „Mi“ als getrennte Stücke oder „11 Fr“ als ein Stück
+                    const dayNums = [];
+                    items.forEach(i => {
+                        const merged = i.s.match(/^(\d{1,2})\s+(Mo|Di|Mi|Do|Fr|Sa|So)$/);
+                        if (merged) dayNums.push({ s: merged[1], x: i.x, y: i.y });
+                        else if (/^\d{1,2}$/.test(i.s) && items.some(w => WEEKDAYS.includes(w.s) && sameRow(w, i) && w.x > i.x && w.x - i.x < 18)) dayNums.push(i);
+                    });
+
+                    dayNums.forEach(d => {
+                        // Monatsspalte: letzte Überschrift links vom Datum
+                        const colIdx = headers.reduce((best, h, idx) => (h.x <= d.x + 3 ? idx : best), -1);
+                        if (colIdx < 0) return;
+                        const header = headers[colIdx];
+                        const nextX = colIdx + 1 < headers.length ? headers[colIdx + 1].x : d.x + 140;
+                        const month = MONTHS.indexOf(header.s);
+                        const dayNum = parseInt(d.s);
+                        const row = items.filter(i => sameRow(i, d) && i.x > d.x + 20 && i.x < nextX - 2);
+                        let letters = '';
+                        const wert = [], papier = [];
+                        row.forEach(i => {
+                            const off = i.x - d.x;
+                            if (/^[A-Z](\s?[A-Z])*$/.test(i.s) && off < 70) letters += i.s.replace(/\s/g, '');
+                            else if (/^[1-9]$/.test(i.s)) (off < 93.5 ? wert : papier).push(parseInt(i.s));
+                        });
+                        let bin = null;
+                        if (letters) {
+                            // dunkelstes Pixel im Bereich des Tonnen-Symbols: grün = Biogut, grau = Restabfall
+                            let best = null;
+                            for (let px = Math.round((d.x + 58) * scale); px <= Math.round((d.x + 84) * scale); px += 2) {
+                                for (let py = Math.round((d.y - 7) * scale); py <= Math.round((d.y + 2) * scale); py += 2) {
+                                    const [r, g, b] = ctx.getImageData(px, py, 1, 1).data;
+                                    if (r - g > 60) continue;           // rote Feiertags-Schrift ignorieren
+                                    const lum = r + g + b;
+                                    if (!best || lum < best.lum) best = { r, g, b, lum };
+                                }
+                            }
+                            if (best && best.lum < 600) bin = (best.g - best.r > 25) ? 'bio' : 'rest';
+                        }
+                        if (!letters && !wert.length && !papier.length) return;
+                        const key = `${year || 'YYYY'}-${pad(month + 1)}-${pad(dayNum)}`;
+                        days[key] = { letters, bin, wert, papier };
+                    });
+                }
+                // Jahr nachtragen, falls die Überschrift erst später gefunden wurde
+                const fixed = {};
+                Object.entries(days).forEach(([k, v]) => { fixed[k.replace('YYYY', year)] = v; });
+                return { year, days: fixed };
+            }
+            document.getElementById('wasteImportBtn').addEventListener('click', () => document.getElementById('wasteFileInput').click());
+            document.getElementById('wasteFileInput').addEventListener('change', async (e) => {
+                const file = e.target.files && e.target.files[0];
+                e.target.value = '';
+                if (!file) return;
+                const btn = document.getElementById('wasteImportBtn');
+                const oldText = btn.textContent;
+                btn.textContent = 'Lese Plan …';
+                btn.disabled = true;
+                try {
+                    await loadPdfJs();
+                    const result = await parseWastePlanPdf(await file.arrayBuffer());
+                    const count = Object.keys(result.days).length;
+                    if (!result.year || count < 150) throw new Error('Das PDF sieht nicht wie der Abfuhrkalender aus.');
+                    const tmpKey = String(result.year);
+                    const encoded = encodeWastePlan(result.days);
+                    // Vorschau für die eigenen Bezirke
+                    const prevPlans = userSettings.wastePlans;
+                    userSettings.wastePlans = { ...(prevPlans || {}), [tmpKey]: encoded };
+                    const mine = wastePickups().filter(pk => pk.date.startsWith(tmpKey));
+                    const cnt = (t) => mine.filter(pk => pk.types.includes(t)).length;
+                    const ok = confirm(`📅 Abfuhrkalender ${result.year} erkannt.\n\nFür deine Bezirke:\n• Restabfall: ${cnt('rest')} Termine\n• Wertstoffe: ${cnt('wert')} Termine\n• Papier: ${cnt('papier')} Termine${wasteConfig().bio ? `\n• Biogut: ${cnt('bio')} Termine` : ''}\n\nPlan übernehmen?`);
+                    if (!ok) { userSettings.wastePlans = prevPlans; return; }
+                    await settingsDocRef().set({ wastePlans: userSettings.wastePlans }, { merge: true });
+                    renderWastePopup();
+                    await syncWasteReminders();
+                    showMiniToast(`🗑️ Müllplan ${result.year} gespeichert`);
+                } catch (err) {
+                    console.error('Fehler beim Einlesen des Müllplans:', err);
+                    alert('❌ Der Plan konnte nicht gelesen werden: ' + err.message + '\n\nSchick mir das PDF notfalls im Chat, dann trage ich die Termine ein.');
+                } finally {
+                    btn.textContent = oldText;
+                    btn.disabled = false;
+                }
+            });
+            // ====== ENDE: Müllplan ======
             // ====== ENDE: Rheuma-Bericht ======
 
             // Nach dem Speichern neuer Blutwerte die Sidebar ggf. mitziehen
