@@ -812,6 +812,27 @@
         .fit-chip.next { background: transparent; color: #00f2fe; border: 2px solid #00f2fe; }
         .fit-chip.todo { background: transparent; color: #87879e; border: 1px dashed #5a5a7a; font-weight: 600; }
 
+        /* Übung bearbeiten: Wiederholungen pro Satz */
+        .ex-edit-section { display: flex; justify-content: space-between; align-items: baseline; color: #00f2fe; font-size: 0.78em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(0,242,254,0.2); padding-bottom: 4px; margin-bottom: -4px; }
+        .ex-edit-section small { text-transform: none; letter-spacing: 0; color: #87879e; font-weight: 500; font-size: 1em; }
+        .ex-set-list { display: flex; flex-direction: column; gap: 6px; }
+        .ex-set-row { display: flex; align-items: center; gap: 8px; background: #2a2a4a; border: 1px solid #45456a; border-radius: 12px; padding: 5px 8px 5px 12px; }
+        .ex-set-row .nr { width: 50px; font-size: 0.82em; color: #aaaaaa; flex-shrink: 0; }
+        .ex-set-row .step { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #45456a; background: #3a3a5a; color: #fff; font-size: 1.15em; cursor: pointer; flex-shrink: 0; padding: 0; }
+        .ex-set-row input { width: 40px; background: transparent; border: none; color: #fff; font: 700 1.25em 'Poppins', sans-serif; text-align: center; padding: 0; -moz-appearance: textfield; }
+        .ex-set-row input::-webkit-outer-spin-button, .ex-set-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .ex-set-row .unit { flex: 1; font-size: 0.72em; color: #87879e; }
+        .ex-set-row .del { width: 32px; height: 32px; border-radius: 8px; border: none; background: #3a3a5a; color: #ff6b6b; cursor: pointer; flex-shrink: 0; padding: 0; }
+        .ex-set-row .del:disabled { opacity: 0.3; cursor: default; }
+        .ex-set-add { padding: 9px; border-radius: 10px; border: 1px dashed #00f2fe; background: transparent; color: #00f2fe; font: 600 0.85em 'Poppins', sans-serif; cursor: pointer; }
+        .ex-set-add small { color: #87879e; font-weight: 400; }
+        .ex-set-add:disabled { opacity: 0.4; cursor: default; }
+        .ex-weight-grid { display: grid; grid-template-columns: 0.9fr 1fr 1fr 1fr; gap: 8px; }
+        .ex-weight-grid > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .ex-weight-grid label { color: #00f2fe; font-size: 0.78em; font-weight: 600; }
+        .ex-weight-grid .styled-input { width: 100%; box-sizing: border-box; text-align: center; padding-left: 4px; padding-right: 4px; margin: 0; }
+        .ex-weight-grid input:disabled { color: #87879e; }
+
         .fit-sheet-overlay { align-items: flex-end; }
         .fit-sheet {
             width: 100%; max-width: 520px; box-sizing: border-box; background: #23233c; color: #fff;
@@ -3108,40 +3129,39 @@
             <h2 style="margin-top: 0px; color: white;">Übung bearbeiten</h2>
             
             <div class="popup-content" style="max-height: 95vh; overflow-y: auto; padding-right: 0px;">
-                <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div style="display: flex; flex-direction: column; gap: 12px;">
                     
                     <div>
                         <label style="color: #00f2fe; font-size: 0.9em;">Name der Übung</label>
                         <input type="text" id="editExName" class="styled-input" placeholder="z.B. Bankdrücken" style="width: 93%;">
                     </div>
 
-                    <div>
-                        <label style="color: #00f2fe; font-size: 0.9em;">Sätze/Wiederholungen</label>
-                        <input type="text" id="editExSets" class="styled-input" placeholder="z.B. 3x8" style="width: 93%;">
-                    </div>
+                    <div class="ex-edit-section"><span>Sätze</span><small id="editExSetsSummary"></small></div>
+                    <div class="ex-set-list" id="editExSetList"></div>
+                    <button type="button" class="ex-set-add" id="editExAddSet">+ Satz hinzufügen</button>
 
-                    <div>
-                        <label style="color: #00f2fe; font-size: 0.9em;">Einheit</label>
-                        <select id="editExUnit" class="styled-input" style="width: 97%;">
-                            <option value="kg">kg (Gewicht)</option>
-                            <option value="cm">cm (Abstand)</option>
-                            <option value="°">° (Grad/Winkel)</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label style="color: #00f2fe; font-size: 0.9em;">Startwert</label>
-                        <input type="number" id="editExStartWeight" step="0.5" class="styled-input" placeholder="z.B. 60" style="width: 93%;">
-                    </div>
-
-                    <div>
-                        <label style="color: #00f2fe; font-size: 0.9em;">Aktuelles Gewicht</label>
-                        <input type="number" id="editExWeight" step="0.5" class="styled-input" placeholder="z.B. 65" style="width: 93%;">
-                    </div>
-
-                    <div>
-                        <label style="color: #00f2fe; font-size: 0.9em;">Bestwert (wird automatisch gesetzt)</label>
-                        <input type="number" id="editExMaxWeight" step="0.5" class="styled-input" placeholder="z.B. 70" style="width: 93%;" disabled>
+                    <div class="ex-edit-section"><span>Gewicht</span></div>
+                    <div class="ex-weight-grid">
+                        <div>
+                            <label for="editExUnit">Einheit</label>
+                            <select id="editExUnit" class="styled-input">
+                                <option value="kg">kg</option>
+                                <option value="cm">cm</option>
+                                <option value="°">°</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="editExStartWeight">Start</label>
+                            <input type="number" id="editExStartWeight" step="0.5" inputmode="decimal" class="styled-input">
+                        </div>
+                        <div>
+                            <label for="editExWeight">Aktuell</label>
+                            <input type="number" id="editExWeight" step="0.5" inputmode="decimal" class="styled-input">
+                        </div>
+                        <div>
+                            <label for="editExMaxWeight">Best</label>
+                            <input type="number" id="editExMaxWeight" step="0.5" class="styled-input" disabled>
+                        </div>
                     </div>
 
                     <button class="action-button btn-search" id="saveEditExerciseBtn" style="margin-top: 10px; padding: 15px; font-size: 1.1em; background: linear-gradient(45deg, rgb(127 0 5) 0%, rgb(117 36 36) 99%, rgb(81 10 10) 100%); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);">
@@ -4289,7 +4309,7 @@
                 const unit = ex.unit || 'kg'; 
                 let currentBest = ex.maxWeight !== undefined ? ex.maxWeight : (ex.startWeight || 0);
 
-                const plan = fitParsePlan(ex.sets);
+                const plan = fitPlan(ex);
                 const todaySession = fitSession(ex.id, fitToday(), false);
                 const doneSets = todaySession ? todaySession.s : [];
                 const lastSession = fitLastSession(ex.id, fitToday());
@@ -4301,16 +4321,16 @@
                 } else {
                     subInfo = `<span style="color: rgba(0, 242, 254, 0.7);">Start: ${ex.startWeight}${unit} | Best: ${currentBest}${unit}</span>`;
                 }
-                const chipCount = Math.max(plan.count, doneSets.length);
+                const chipCount = Math.max(plan.length, doneSets.length);
                 let chipsHtml = '';
                 for (let i = 0; i < chipCount; i++) {
                     const set = doneSets[i];
                     if (set) {
-                        const short = plan.reps != null && set.r < plan.reps;
+                        const short = plan[i] != null && set.r < plan[i];
                         chipsHtml += `<button type="button" class="fit-chip done${short ? ' short' : ''}" data-fit-chip="${i}" aria-label="Satz ${i + 1}: ${set.r} Wiederholungen, bearbeiten">${set.r} ✓</button>`;
                     } else {
                         const cls = i === doneSets.length ? 'next' : 'todo';
-                        chipsHtml += `<button type="button" class="fit-chip ${cls}" data-fit-chip="${i}" aria-label="Satz ${i + 1} als geschafft speichern">${plan.reps != null ? plan.reps : '✓'}</button>`;
+                        chipsHtml += `<button type="button" class="fit-chip ${cls}" data-fit-chip="${i}" aria-label="Satz ${i + 1} als geschafft speichern">${plan[i] != null ? plan[i] : '✓'}</button>`;
                     }
                 }
 
@@ -4320,7 +4340,7 @@
                     <div style="flex: 1; min-width: 0;">
                         <div class="fit-name" data-fit-hist="1" style="font-weight: bold; font-size: 0.9em; color: #fff;">${fitEsc(ex.name)}<span class="fit-caret">▾</span></div>
                         <div style="font-size: 0.75em; color: #aaa; margin-top: 2px;">
-                            ${fitEsc(ex.sets || '')} · ${subInfo}
+                            ${fitEsc(fitPlanLabel(ex))} · ${subInfo}
                         </div>
                         <div style="display: flex; gap: 4px; margin-top: 8px;">
                             <button onclick="moveFitnessEx(${globalIndex}, -1)" class="fitness-btn-icon">↑</button>
@@ -4329,7 +4349,7 @@
                         </div>
                     </div>
                     <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
-                        ${doneSets.length >= plan.count ? '<span class="fit-today-badge">✓ heute</span>' : ''}
+                        ${doneSets.length >= plan.length ? '<span class="fit-today-badge">✓ heute</span>' : ''}
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <input type="number" value="${ex.weight}" step="0.5" class="styled-input" style="width: 70px; padding: 6px; text-align: center; color: #ffffff; font-weight: bold;" onchange="updateFitnessWeight(${globalIndex}, this.value)">
                             <span style="font-size: 0.8em; color: #aaa; font-weight: bold; width: 20px;">${unit.toUpperCase()}</span>
@@ -4448,6 +4468,22 @@
             if (!isFinite(n)) return '–';
             return String(Math.round(n * 100) / 100).replace('.', ',');
         }
+        // Plan einer Übung als Array: Wiederholungen je Satz (null = ohne Zahl)
+        function fitPlan(ex) {
+            if (ex && Array.isArray(ex.reps) && ex.reps.length) return ex.reps.map(r => (r == null ? null : Number(r)));
+            const p = fitParsePlan(ex && ex.sets);
+            return Array.from({ length: p.count }, () => p.reps);
+        }
+        function fitPlanReps(plan, i) {
+            if (plan[i] != null) return plan[i];
+            for (let k = Math.min(i, plan.length) - 1; k >= 0; k--) if (plan[k] != null) return plan[k];
+            return null;
+        }
+        function fitPlanLabel(ex) {
+            if (!(ex && Array.isArray(ex.reps) && ex.reps.length)) return (ex && ex.sets) || '';
+            const r = ex.reps;
+            return r.every(x => x === r[0]) ? `${r.length}x${r[0]}` : r.join('·');
+        }
         // "3x8", "3 × 10", "3x30sek" → { count: 3, reps: 8 }
         function fitParsePlan(sets) {
             const m = String(sets || '').match(/(\d+)\s*[x×*]\s*(\d+)/i);
@@ -4536,10 +4572,11 @@
         }
 
         function fitLogNextSet(ex) {
-            const plan = fitParsePlan(ex.sets);
+            const plan = fitPlan(ex);
             const w = Number(ex.weight) || 0;
             const sess = fitSession(ex.id, fitToday(), true);
-            sess.s.push({ r: plan.reps != null ? plan.reps : 1, w });
+            const r = fitPlanReps(plan, sess.s.length);
+            sess.s.push({ r: r != null ? r : 1, w });
             fitApplyBest(ex, w);
             if (navigator.vibrate) navigator.vibrate(12);
             fitCommit();
@@ -4548,7 +4585,7 @@
         function openFitSetSheet(exId, d, idx) {
             const ex = fitnessExercises.find(e => e.id === exId);
             if (!ex) return;
-            const plan = fitParsePlan(ex.sets);
+            const plan = fitPlan(ex);
             const sess = fitSession(exId, d, false);
             const set = (sess && idx != null) ? sess.s[idx] : null;
             fitSetCtx = { exId, d, idx: set ? idx : null };
@@ -4556,7 +4593,7 @@
             document.getElementById('fitSetTitle').textContent = `${ex.name} · Satz ${nr}`;
             document.getElementById('fitSetSub').textContent = d === fitToday() ? (set ? 'heute · bearbeiten' : 'heute · neuer Satz') : fitDateShort(d);
             document.getElementById('fitSetUnit').textContent = (ex.unit || 'kg').toUpperCase();
-            document.getElementById('fitSetReps').value = set ? set.r : (plan.reps != null ? plan.reps : 1);
+            document.getElementById('fitSetReps').value = set ? set.r : (fitPlanReps(plan, nr - 1) ?? 1);
             document.getElementById('fitSetWeight').value = set ? set.w : (Number(ex.weight) || 0);
             document.getElementById('fitSetDelete').style.display = set ? '' : 'none';
             document.getElementById('fitSetOverlay').style.display = 'flex';
@@ -4628,12 +4665,12 @@
             const body = document.getElementById('fitHistBody');
             if (!ex) { document.getElementById('fitHistOverlay').style.display = 'none'; return; }
             const unit = ex.unit || 'kg';
-            const plan = fitParsePlan(ex.sets);
+            const plan = fitPlan(ex);
             const sessions = fitSessions(ex.id).filter(s => s.s && s.s.length);
             document.getElementById('fitHistTitle').textContent = ex.name;
             document.getElementById('fitHistSub').textContent = sessions.length
                 ? `${sessions.length} Training${sessions.length === 1 ? '' : 's'} seit ${fitDateShort(sessions[0].d).slice(3)}`
-                : (ex.sets || '');
+                : fitPlanLabel(ex);
 
             const start = parseFloat(ex.startWeight) || 0;
             const best = ex.maxWeight !== undefined ? Number(ex.maxWeight) : start;
@@ -4663,7 +4700,7 @@
                     const top = fitTopWeight(sess);
                     const up = prev && (unit === 'cm' ? top < fitTopWeight(prev) : top > fitTopWeight(prev));
                     const reps = sess.s.map((st, si) => {
-                        const short = plan.reps != null && st.r < plan.reps;
+                        const short = plan[si] != null && st.r < plan[si];
                         return `<button type="button" class="${short ? 'short' : ''}" data-fit-edit="${sess.d}|${si}" aria-label="Satz ${si + 1} vom ${fitDateShort(sess.d)} bearbeiten">${st.r}</button>`;
                     }).join('');
                     html += `<div class="fit-hist-row">
@@ -4721,13 +4758,69 @@
             }
         }
 
+        // Wiederholungen je Satz im Bearbeiten-Popup
+        let editingReps = [];
+        const EX_MAX_SETS = 12;
+        function renderEditSets() {
+            const list = document.getElementById('editExSetList');
+            if (!list) return;
+            list.innerHTML = editingReps.map((r, i) => `
+                <div class="ex-set-row">
+                    <span class="nr">Satz ${i + 1}</span>
+                    <button type="button" class="step" data-ex-step="${i}" data-dir="-1" aria-label="Satz ${i + 1}: weniger Wiederholungen">−</button>
+                    <input type="number" inputmode="numeric" min="1" max="999" value="${r}" data-ex-reps="${i}" aria-label="Satz ${i + 1}: Wiederholungen">
+                    <button type="button" class="step" data-ex-step="${i}" data-dir="1" aria-label="Satz ${i + 1}: mehr Wiederholungen">+</button>
+                    <span class="unit">Wdh.</span>
+                    <button type="button" class="del" data-ex-del="${i}" aria-label="Satz ${i + 1} entfernen" ${editingReps.length <= 1 ? 'disabled' : ''}>✕</button>
+                </div>`).join('');
+            const total = editingReps.reduce((a, b) => a + (Number(b) || 0), 0);
+            document.getElementById('editExSetsSummary').textContent = `${editingReps.length} ${editingReps.length === 1 ? 'Satz' : 'Sätze'} · ${total} Wdh.`;
+            const add = document.getElementById('editExAddSet');
+            add.disabled = editingReps.length >= EX_MAX_SETS;
+            add.innerHTML = `+ Satz hinzufügen <small>(übernimmt ${editingReps[editingReps.length - 1] || 8})</small>`;
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const list = document.getElementById('editExSetList');
+            const add = document.getElementById('editExAddSet');
+            if (!list || !add) return;
+            list.addEventListener('click', (e) => {
+                const step = e.target.closest('[data-ex-step]');
+                if (step) {
+                    const i = Number(step.dataset.exStep);
+                    editingReps[i] = Math.min(999, Math.max(1, (Number(editingReps[i]) || 0) + Number(step.dataset.dir)));
+                    renderEditSets();
+                    return;
+                }
+                const del = e.target.closest('[data-ex-del]');
+                if (del && editingReps.length > 1) {
+                    editingReps.splice(Number(del.dataset.exDel), 1);
+                    renderEditSets();
+                }
+            });
+            list.addEventListener('change', (e) => {
+                const inp = e.target.closest('[data-ex-reps]');
+                if (!inp) return;
+                const v = parseInt(inp.value, 10);
+                editingReps[Number(inp.dataset.exReps)] = Math.min(999, Math.max(1, isNaN(v) ? 1 : v));
+                renderEditSets();
+            });
+            add.addEventListener('click', () => {
+                if (editingReps.length >= EX_MAX_SETS) return;
+                editingReps.push(editingReps[editingReps.length - 1] || 8);
+                renderEditSets();
+            });
+        });
+
         // Öffnet das Bearbeitungs-Popup und füllt es mit den aktuellen Werten
         function openEditExercisePopup(index) {
             editingExerciseIndex = index;
             const ex = fitnessExercises[index];
             
             document.getElementById('editExName').value = ex.name || '';
-            document.getElementById('editExSets').value = ex.sets || '';
+            const plan = fitPlan(ex);
+            const fallback = plan.find(r => r != null) || 8;
+            editingReps = plan.map(r => (r != null ? r : fallback));
+            renderEditSets();
             document.getElementById('editExUnit').value = ex.unit || 'kg';
             document.getElementById('editExStartWeight').value = ex.startWeight || 0;
             document.getElementById('editExWeight').value = ex.weight || 0;
@@ -4743,7 +4836,10 @@
             const ex = fitnessExercises[editingExerciseIndex];
             
             ex.name = document.getElementById('editExName').value || ex.name;
-            ex.sets = document.getElementById('editExSets').value || ex.sets;
+            if (editingReps.length) {
+                ex.reps = editingReps.map(r => Math.max(1, Number(r) || 1));
+                ex.sets = fitPlanLabel(ex);
+            }
             ex.unit = document.getElementById('editExUnit').value || 'kg';
             ex.startWeight = parseFloat(document.getElementById('editExStartWeight').value) || ex.startWeight;
             ex.weight = parseFloat(document.getElementById('editExWeight').value) || ex.weight;
