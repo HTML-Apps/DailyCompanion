@@ -793,6 +793,64 @@
         .fitness-btn-icon.delete-btn { color: #ff6b6b; }
         .fitness-btn-icon.delete-btn:hover { background: rgba(255, 107, 107, 0.2); }
 
+        /* ====== Workout-Historie: Satz-Chips + Verlauf ====== */
+        .fitness-card.has-chips { flex-wrap: wrap; row-gap: 7px; }
+        .fit-name { cursor: pointer; }
+        .fit-name .fit-caret { color: #00f2fe; font-size: 0.8em; margin-left: 3px; }
+        .fit-today-badge { font-size: 0.7em; font-weight: 700; color: #4cd97b; background: rgba(76,217,123,0.12); border-radius: 50px; padding: 3px 9px; white-space: nowrap; }
+        .fit-chips { flex-basis: 100%; display: flex; gap: 6px; }
+        .fit-chip {
+            flex: 1; min-width: 0; height: 34px; border-radius: 9px; box-sizing: border-box;
+            font-family: inherit; font-weight: 700; font-size: 0.85em; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; padding: 0;
+            -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+            touch-action: manipulation; transition: transform 0.12s, background 0.2s;
+        }
+        .fit-chip:active { transform: scale(0.94); }
+        .fit-chip.done { background: #00f2fe; color: #0a0a1a; border: none; }
+        .fit-chip.done.short { background: rgba(0, 242, 254, 0.55); }
+        .fit-chip.next { background: transparent; color: #00f2fe; border: 2px solid #00f2fe; }
+        .fit-chip.todo { background: transparent; color: #87879e; border: 1px dashed #5a5a7a; font-weight: 600; }
+
+        .fit-sheet-overlay { align-items: flex-end; }
+        .fit-sheet {
+            width: 100%; max-width: 520px; box-sizing: border-box; background: #23233c; color: #fff;
+            border-top: 3px solid #87879e; border-radius: 18px 18px 0 0; padding: 10px 16px 18px;
+            display: flex; flex-direction: column; gap: 10px; max-height: 86vh; overflow-y: auto;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5); animation: fitSheetUp 0.22s ease-out;
+        }
+        @keyframes fitSheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+        .fit-sheet-handle { width: 40px; height: 4px; border-radius: 2px; background: #5a5a7a; align-self: center; flex-shrink: 0; }
+        .fit-sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+        .fit-sheet-head b { font-size: 1.1em; }
+        .fit-sheet-head span { font-size: 0.72em; color: #87879e; text-align: right; }
+        .fit-steppers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .fit-stepper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .fit-stepper label { font-size: 0.7em; color: #00f2fe; font-weight: 600; letter-spacing: 0.5px; }
+        .fit-stepper > div { display: flex; align-items: center; gap: 6px; }
+        .fit-stepper button { width: 42px; height: 42px; border-radius: 10px; border: 1px solid #45456a; background: #3a3a5a; color: #fff; font-size: 1.2em; cursor: pointer; }
+        .fit-stepper input { width: 58px; background: transparent; border: none; border-bottom: 1px solid #45456a; color: #fff; font: 700 1.4em 'Poppins', sans-serif; text-align: center; padding: 2px 0; -moz-appearance: textfield; }
+        .fit-stepper input::-webkit-outer-spin-button, .fit-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .fit-sheet-actions { display: flex; gap: 8px; }
+        .fit-sheet-actions .fit-save { flex: 1; padding: 13px; border-radius: 10px; border: none; color: #fff; font: 700 1em 'Poppins', sans-serif; cursor: pointer; background: linear-gradient(45deg, rgb(127 0 5) 0%, rgb(117 36 36) 99%, rgb(81 10 10) 100%); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); }
+        .fit-sheet-actions .fit-del { padding: 13px 14px; border-radius: 10px; border: 1px solid #45456a; background: #3a3a5a; color: #ff6b6b; font: 600 0.9em 'Poppins', sans-serif; cursor: pointer; }
+        .fit-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+        .fit-stats div { background: #2a2a4a; border-radius: 10px; padding: 7px 4px; text-align: center; }
+        .fit-stats small { display: block; font-size: 0.65em; color: #87879e; }
+        .fit-stats b { font-size: 0.95em; }
+        .fit-chart { width: 100%; height: 120px; display: block; }
+        .fit-hist-empty { font-size: 0.8em; color: #87879e; text-align: center; padding: 14px 0; }
+        .fit-hist-row { display: grid; grid-template-columns: 70px 1fr auto 30px; align-items: center; gap: 6px; padding: 6px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.82em; }
+        .fit-hist-row:last-child { border-bottom: none; }
+        .fit-hist-row .d { color: #87879e; }
+        .fit-hist-row .reps { display: flex; flex-wrap: wrap; gap: 4px; }
+        .fit-hist-row .reps button { min-width: 26px; height: 24px; padding: 0 4px; border-radius: 6px; border: none; background: rgba(0,242,254,0.14); color: #fff; font: 600 0.95em 'Poppins', sans-serif; cursor: pointer; }
+        .fit-hist-row .reps button.short { color: #f5a623; }
+        .fit-hist-row .w { text-align: right; font-weight: 700; white-space: nowrap; }
+        .fit-hist-row .w.up { color: #00f2fe; }
+        .fit-hist-row .fitness-btn-icon { width: 28px; height: 28px; padding: 0; }
+        .fit-hist-hint { font-size: 0.7em; color: #87879e; text-align: center; }
+
         .fitness-header-nav {
             display: flex;
             align-items: center;
@@ -3128,6 +3186,37 @@
         </div>
     </div>
 
+    <!-- Workout: Satz anpassen (Bottom-Sheet) -->
+    <div class="overlay fit-sheet-overlay" id="fitSetOverlay">
+        <div class="fit-sheet" role="dialog" aria-labelledby="fitSetTitle">
+            <div class="fit-sheet-handle"></div>
+            <div class="fit-sheet-head"><b id="fitSetTitle">Satz</b><span id="fitSetSub"></span></div>
+            <div class="fit-steppers">
+                <div class="fit-stepper">
+                    <label for="fitSetReps">WIEDERHOLUNGEN</label>
+                    <div><button type="button" data-fit-step="reps" data-dir="-1" aria-label="Weniger Wiederholungen">−</button><input type="number" id="fitSetReps" inputmode="numeric" min="0" step="1"><button type="button" data-fit-step="reps" data-dir="1" aria-label="Mehr Wiederholungen">+</button></div>
+                </div>
+                <div class="fit-stepper">
+                    <label for="fitSetWeight" id="fitSetUnit">KG</label>
+                    <div><button type="button" data-fit-step="w" data-dir="-1" aria-label="Weniger Gewicht">−</button><input type="number" id="fitSetWeight" inputmode="decimal" step="0.5"><button type="button" data-fit-step="w" data-dir="1" aria-label="Mehr Gewicht">+</button></div>
+                </div>
+            </div>
+            <div class="fit-sheet-actions">
+                <button type="button" class="fit-del" id="fitSetDelete">Löschen</button>
+                <button type="button" class="fit-save" id="fitSetSave">Satz speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workout: Verlauf einer Übung (Bottom-Sheet) -->
+    <div class="overlay fit-sheet-overlay" id="fitHistOverlay">
+        <div class="fit-sheet" role="dialog" aria-labelledby="fitHistTitle">
+            <div class="fit-sheet-handle"></div>
+            <div class="fit-sheet-head"><b id="fitHistTitle">Verlauf</b><span id="fitHistSub"></span></div>
+            <div id="fitHistBody"></div>
+        </div>
+    </div>
+
     <!-- Kalorien-Tracker 💪 ⚡ 🥑 🔥-->
     <div class="overlay" id="nutritionOverlay">
         <div class="popup" id="nutritionPopup">
@@ -4079,6 +4168,9 @@
 
         // ====== START: Fitness-Tracker JS Logik ======
         let fitnessExercises = [];
+        // Historie je Übung: { [exId]: [{ d: 'YYYY-MM-DD', s: [{ r: 8, w: 62.5 }, ...] }] }
+        let fitnessHistory = {};
+        let fitnessLoaded = false;
         let editingExerciseIndex = null; // Speichert den Index der Übung, die gerade bearbeitet wird
 
         const initialFitnessData = [
@@ -4109,6 +4201,9 @@
                 console.log("Lade Fitnessplan für User:", user.uid);
                 const doc = await db.collection("fitnessPlans").doc(user.uid).get();
                 
+                const hist = doc.exists ? doc.data().history : null;
+                fitnessHistory = (hist && typeof hist === 'object') ? hist : {};
+                fitnessLoaded = true;
                 if (doc.exists && doc.data().exercises && doc.data().exercises.length > 0) {
                     fitnessExercises = doc.data().exercises;
                     console.log("Daten aus Firebase geladen.");
@@ -4132,7 +4227,13 @@
             if (!user) return;
             
             try {
-                await db.collection("fitnessPlans").doc(user.uid).set({ exercises: fitnessExercises });
+                const ref = db.collection("fitnessPlans").doc(user.uid);
+                if (fitnessLoaded) {
+                    await ref.set({ exercises: fitnessExercises, history: fitnessHistory });
+                } else {
+                    // Historie nie überschreiben, solange sie nicht sicher geladen wurde
+                    await ref.set({ exercises: fitnessExercises }, { merge: true });
+                }
             } catch (error) {
                 console.error("Fehler beim Speichern des Fitnessplans: ", error);
             }
@@ -4188,13 +4289,38 @@
                 const unit = ex.unit || 'kg'; 
                 let currentBest = ex.maxWeight !== undefined ? ex.maxWeight : (ex.startWeight || 0);
 
+                const plan = fitParsePlan(ex.sets);
+                const todaySession = fitSession(ex.id, fitToday(), false);
+                const doneSets = todaySession ? todaySession.s : [];
+                const lastSession = fitLastSession(ex.id, fitToday());
+                let subInfo;
+                if (doneSets.length) {
+                    subInfo = `<span style="color: rgba(0, 242, 254, 0.7);">Best ${fitNum(currentBest)} ${unit}</span>`;
+                } else if (lastSession) {
+                    subInfo = `zuletzt ${fitDateShort(lastSession.d)} · ${fitWeightLabel(lastSession)} ${unit}`;
+                } else {
+                    subInfo = `<span style="color: rgba(0, 242, 254, 0.7);">Start: ${ex.startWeight}${unit} | Best: ${currentBest}${unit}</span>`;
+                }
+                const chipCount = Math.max(plan.count, doneSets.length);
+                let chipsHtml = '';
+                for (let i = 0; i < chipCount; i++) {
+                    const set = doneSets[i];
+                    if (set) {
+                        const short = plan.reps != null && set.r < plan.reps;
+                        chipsHtml += `<button type="button" class="fit-chip done${short ? ' short' : ''}" data-fit-chip="${i}" aria-label="Satz ${i + 1}: ${set.r} Wiederholungen, bearbeiten">${set.r} ✓</button>`;
+                    } else {
+                        const cls = i === doneSets.length ? 'next' : 'todo';
+                        chipsHtml += `<button type="button" class="fit-chip ${cls}" data-fit-chip="${i}" aria-label="Satz ${i + 1} als geschafft speichern">${plan.reps != null ? plan.reps : '✓'}</button>`;
+                    }
+                }
+
                 const div = document.createElement('div');
-                div.className = 'fitness-card';
+                div.className = 'fitness-card has-chips';
                 div.innerHTML = `
-                    <div style="flex: 1;">
-                        <div style="font-weight: bold; font-size: 0.9em; color: #fff;">${ex.name}</div>
+                    <div style="flex: 1; min-width: 0;">
+                        <div class="fit-name" data-fit-hist="1" style="font-weight: bold; font-size: 0.9em; color: #fff;">${fitEsc(ex.name)}<span class="fit-caret">▾</span></div>
                         <div style="font-size: 0.75em; color: #aaa; margin-top: 2px;">
-                            ${ex.sets} <span style="margin-left: 5px; color: rgba(0, 242, 254, 0.7);">Start: ${ex.startWeight}${unit} | Best: ${currentBest}${unit}</span>
+                            ${fitEsc(ex.sets || '')} · ${subInfo}
                         </div>
                         <div style="display: flex; gap: 4px; margin-top: 8px;">
                             <button onclick="moveFitnessEx(${globalIndex}, -1)" class="fitness-btn-icon">↑</button>
@@ -4202,21 +4328,24 @@
                             <button onclick="deleteFitnessEx(${globalIndex})" class="fitness-btn-icon delete-btn">✕</button>
                         </div>
                     </div>
-                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
+                        ${doneSets.length >= plan.count ? '<span class="fit-today-badge">✓ heute</span>' : ''}
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <input type="number" value="${ex.weight}" step="0.5" class="styled-input" style="width: 70px; padding: 6px; text-align: center; color: #ffffff; font-weight: bold;" onchange="updateFitnessWeight(${globalIndex}, this.value)">
                             <span style="font-size: 0.8em; color: #aaa; font-weight: bold; width: 20px;">${unit.toUpperCase()}</span>
                         </div>
                     </div>
+                    <div class="fit-chips">${chipsHtml}</div>
                 `;
                 container.appendChild(div);
+                fitBindCard(div, ex);
 
                 // Long-Click für OK & UK
                 if (containerId === 'oberkoerper-list' || containerId === 'unterkoerper-list') {
                     let pressTimer;
                     const startPress = (e) => {
                         if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
-                        pressTimer = window.setTimeout(() => openEditExercisePopup(globalIndex), 2000);
+                        pressTimer = window.setTimeout(() => { fitLastLongPress = Date.now(); openEditExercisePopup(globalIndex); }, 2000);
                     };
                     const cancelPress = () => clearTimeout(pressTimer);
                     div.addEventListener('mousedown', startPress);
@@ -4233,6 +4362,7 @@
                     const startPress = (e) => {
                         if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
                         pressTimer = window.setTimeout(() => {
+                            fitLastLongPress = Date.now();
                             if (ex.link) {
                                 window.open(ex.link, '_blank');
                             } else {
@@ -4296,6 +4426,293 @@
             saveFitnessDataToFirebase();
         }
         
+        // ====== Workout-Historie (Satz-Chips + Verlauf) ======
+        let fitLastLongPress = 0;
+        let fitSetCtx = null;      // { exId, d, idx }  idx = null → neuer Satz
+        let fitHistExId = null;
+
+        function fitEsc(str) {
+            return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function fitToday() {
+            const n = new Date();
+            return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+        }
+        function fitDateShort(iso) {
+            const [y, m, d] = iso.split('-').map(Number);
+            const wd = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][new Date(y, m - 1, d).getDay()];
+            return `${wd} ${String(d).padStart(2, '0')}.${String(m).padStart(2, '0')}.`;
+        }
+        function fitNum(v) {
+            const n = Number(v);
+            if (!isFinite(n)) return '–';
+            return String(Math.round(n * 100) / 100).replace('.', ',');
+        }
+        // "3x8", "3 × 10", "3x30sek" → { count: 3, reps: 8 }
+        function fitParsePlan(sets) {
+            const m = String(sets || '').match(/(\d+)\s*[x×*]\s*(\d+)/i);
+            if (m) return { count: Math.min(12, Math.max(1, parseInt(m[1], 10))), reps: parseInt(m[2], 10) };
+            const single = String(sets || '').match(/^\s*(\d+)\s*$/);
+            if (single) return { count: Math.min(12, Math.max(1, parseInt(single[1], 10))), reps: null };
+            return { count: 1, reps: null };
+        }
+        function fitSessions(exId) {
+            const list = fitnessHistory[exId];
+            return Array.isArray(list) ? list : [];
+        }
+        function fitSession(exId, d, create) {
+            let list = fitSessions(exId);
+            let sess = list.find(x => x.d === d);
+            if (!sess && create) {
+                if (!Array.isArray(fitnessHistory[exId])) fitnessHistory[exId] = list = [];
+                sess = { d, s: [] };
+                list.push(sess);
+                list.sort((a, b) => a.d.localeCompare(b.d));
+            }
+            return sess || null;
+        }
+        function fitLastSession(exId, beforeIso) {
+            const list = fitSessions(exId).filter(x => x.d < beforeIso && x.s && x.s.length);
+            return list.length ? list[list.length - 1] : null;
+        }
+        function fitTopWeight(sess) {
+            return Math.max(...sess.s.map(x => Number(x.w) || 0));
+        }
+        function fitWeightLabel(sess) {
+            const ws = sess.s.map(x => Number(x.w) || 0);
+            const lo = Math.min(...ws), hi = Math.max(...ws);
+            return lo === hi ? fitNum(hi) : `${fitNum(lo)}–${fitNum(hi)}`;
+        }
+        function fitApplyBest(ex, w) {
+            const unit = ex.unit || 'kg';
+            if (ex.maxWeight === undefined) ex.maxWeight = parseFloat(ex.startWeight) || w;
+            if (unit === 'cm' ? w < ex.maxWeight : w > ex.maxWeight) ex.maxWeight = w;
+        }
+        function fitCommit() {
+            renderFitnessPlan();
+            if (fitHistExId && document.getElementById('fitHistOverlay').style.display === 'flex') renderFitHistory();
+            saveFitnessDataToFirebase();
+        }
+
+        function fitBindCard(card, ex) {
+            const name = card.querySelector('[data-fit-hist]');
+            if (name) name.addEventListener('click', () => {
+                if (Date.now() - fitLastLongPress < 800) return;
+                openFitHistory(ex.id);
+            });
+            card.querySelectorAll('[data-fit-chip]').forEach(chip => {
+                const idx = parseInt(chip.dataset.fitChip, 10);
+                let timer = null, longFired = false;
+                const start = () => {
+                    longFired = false;
+                    clearTimeout(timer);
+                    timer = setTimeout(() => {
+                        longFired = true;
+                        if (navigator.vibrate) navigator.vibrate(20);
+                        const sess = fitSession(ex.id, fitToday(), false);
+                        const exists = sess && idx < sess.s.length;
+                        openFitSetSheet(ex.id, fitToday(), exists ? idx : null);
+                    }, 500);
+                };
+                const cancel = () => clearTimeout(timer);
+                chip.addEventListener('touchstart', start, { passive: true });
+                chip.addEventListener('touchend', cancel);
+                chip.addEventListener('touchmove', cancel, { passive: true });
+                chip.addEventListener('mousedown', start);
+                chip.addEventListener('mouseup', cancel);
+                chip.addEventListener('mouseleave', cancel);
+                chip.addEventListener('contextmenu', e => e.preventDefault());
+                chip.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (longFired) { longFired = false; return; }
+                    const sess = fitSession(ex.id, fitToday(), false);
+                    if (sess && idx < sess.s.length) {
+                        openFitSetSheet(ex.id, fitToday(), idx);
+                    } else {
+                        fitLogNextSet(ex);
+                    }
+                });
+            });
+        }
+
+        function fitLogNextSet(ex) {
+            const plan = fitParsePlan(ex.sets);
+            const w = Number(ex.weight) || 0;
+            const sess = fitSession(ex.id, fitToday(), true);
+            sess.s.push({ r: plan.reps != null ? plan.reps : 1, w });
+            fitApplyBest(ex, w);
+            if (navigator.vibrate) navigator.vibrate(12);
+            fitCommit();
+        }
+
+        function openFitSetSheet(exId, d, idx) {
+            const ex = fitnessExercises.find(e => e.id === exId);
+            if (!ex) return;
+            const plan = fitParsePlan(ex.sets);
+            const sess = fitSession(exId, d, false);
+            const set = (sess && idx != null) ? sess.s[idx] : null;
+            fitSetCtx = { exId, d, idx: set ? idx : null };
+            const nr = set ? idx + 1 : (sess ? sess.s.length : 0) + 1;
+            document.getElementById('fitSetTitle').textContent = `${ex.name} · Satz ${nr}`;
+            document.getElementById('fitSetSub').textContent = d === fitToday() ? (set ? 'heute · bearbeiten' : 'heute · neuer Satz') : fitDateShort(d);
+            document.getElementById('fitSetUnit').textContent = (ex.unit || 'kg').toUpperCase();
+            document.getElementById('fitSetReps').value = set ? set.r : (plan.reps != null ? plan.reps : 1);
+            document.getElementById('fitSetWeight').value = set ? set.w : (Number(ex.weight) || 0);
+            document.getElementById('fitSetDelete').style.display = set ? '' : 'none';
+            document.getElementById('fitSetOverlay').style.display = 'flex';
+        }
+        function closeFitSetSheet() {
+            document.getElementById('fitSetOverlay').style.display = 'none';
+            fitSetCtx = null;
+        }
+        function fitSaveSetSheet() {
+            if (!fitSetCtx) return;
+            const ex = fitnessExercises.find(e => e.id === fitSetCtx.exId);
+            if (!ex) return closeFitSetSheet();
+            const r = Math.max(0, parseInt(document.getElementById('fitSetReps').value, 10) || 0);
+            const w = parseFloat(String(document.getElementById('fitSetWeight').value).replace(',', '.')) || 0;
+            const sess = fitSession(ex.id, fitSetCtx.d, true);
+            if (fitSetCtx.idx != null && sess.s[fitSetCtx.idx]) {
+                sess.s[fitSetCtx.idx] = { r, w };
+            } else {
+                sess.s.push({ r, w });
+            }
+            fitApplyBest(ex, w);
+            if (fitSetCtx.d === fitToday()) ex.weight = w;
+            closeFitSetSheet();
+            fitCommit();
+        }
+        function fitDeleteSetSheet() {
+            if (!fitSetCtx || fitSetCtx.idx == null) return closeFitSetSheet();
+            const list = fitSessions(fitSetCtx.exId);
+            const sess = list.find(x => x.d === fitSetCtx.d);
+            if (sess) {
+                sess.s.splice(fitSetCtx.idx, 1);
+                if (!sess.s.length) list.splice(list.indexOf(sess), 1);
+            }
+            closeFitSetSheet();
+            fitCommit();
+        }
+
+        function openFitHistory(exId) {
+            fitHistExId = exId;
+            renderFitHistory();
+            document.getElementById('fitHistOverlay').style.display = 'flex';
+        }
+        function fitChartSvg(sessions, unit) {
+            const pts = sessions.map(s => ({ d: s.d, w: fitTopWeight(s) }));
+            const W = 330, H = 120, padL = 30, padR = 10, padT = 12, padB = 20;
+            let lo = Math.min(...pts.map(p => p.w)), hi = Math.max(...pts.map(p => p.w));
+            if (hi === lo) { hi += 1; lo -= 1; }
+            const x = i => padL + (pts.length === 1 ? (W - padL - padR) / 2 : i * (W - padL - padR) / (pts.length - 1));
+            const y = v => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
+            const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p.w).toFixed(1)}`).join(' ');
+            const area = `${line} L${x(pts.length - 1).toFixed(1)} ${H - padB} L${x(0).toFixed(1)} ${H - padB} Z`;
+            const last = pts[pts.length - 1];
+            const first = pts[0];
+            const lbl = (iso) => { const [, m, d] = iso.split('-'); return `${d}.${m}.`; };
+            return `<svg class="fit-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf Top-Satz in ${fitEsc(unit)}">
+                <line x1="${padL}" y1="${y(hi)}" x2="${W - padR}" y2="${y(hi)}" stroke="#2a2a4a" stroke-dasharray="3 4"/>
+                <line x1="${padL}" y1="${y(lo)}" x2="${W - padR}" y2="${y(lo)}" stroke="#3a3a5a"/>
+                <text x="0" y="${y(hi) + 3}" font-size="9" fill="#87879e" font-family="Poppins">${fitNum(hi)}</text>
+                <text x="0" y="${y(lo) + 3}" font-size="9" fill="#87879e" font-family="Poppins">${fitNum(lo)}</text>
+                <path d="${area}" fill="rgba(0,242,254,0.10)"/>
+                <path d="${line}" fill="none" stroke="#00f2fe" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+                ${pts.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p.w).toFixed(1)}" r="${i === pts.length - 1 ? 4.5 : 2.5}" fill="#00f2fe"/>`).join('')}
+                <text x="${padL}" y="${H - 4}" font-size="9" fill="#87879e" font-family="Poppins">${lbl(first.d)}</text>
+                <text x="${W - padR}" y="${H - 4}" font-size="9" fill="#87879e" font-family="Poppins" text-anchor="end">${lbl(last.d)}</text>
+            </svg>`;
+        }
+        function renderFitHistory() {
+            const ex = fitnessExercises.find(e => e.id === fitHistExId);
+            const body = document.getElementById('fitHistBody');
+            if (!ex) { document.getElementById('fitHistOverlay').style.display = 'none'; return; }
+            const unit = ex.unit || 'kg';
+            const plan = fitParsePlan(ex.sets);
+            const sessions = fitSessions(ex.id).filter(s => s.s && s.s.length);
+            document.getElementById('fitHistTitle').textContent = ex.name;
+            document.getElementById('fitHistSub').textContent = sessions.length
+                ? `${sessions.length} Training${sessions.length === 1 ? '' : 's'} seit ${fitDateShort(sessions[0].d).slice(3)}`
+                : (ex.sets || '');
+
+            const start = parseFloat(ex.startWeight) || 0;
+            const best = ex.maxWeight !== undefined ? Number(ex.maxWeight) : start;
+            const diff = best - start;
+            let plus;
+            if (unit !== 'cm' && start > 0) plus = `${diff >= 0 ? '+' : '−'}${fitNum(Math.abs(diff / start * 100).toFixed(1))} %`;
+            else plus = `${diff > 0 ? '+' : diff < 0 ? '−' : '±'}${fitNum(Math.abs(diff))} ${unit}`;
+            const good = unit === 'cm' ? diff < 0 : diff > 0;
+
+            let html = `<div class="fit-stats">
+                <div><small>Start</small><b>${fitNum(start)} ${fitEsc(unit)}</b></div>
+                <div><small>Best</small><b style="color:#00f2fe">${fitNum(best)} ${fitEsc(unit)}</b></div>
+                <div><small>Fortschritt</small><b style="color:${good ? '#4cd97b' : '#ffffff'}">${plus}</b></div>
+            </div>`;
+
+            if (sessions.length >= 2) {
+                html += fitChartSvg(sessions, unit);
+            } else {
+                html += `<div class="fit-hist-empty">${sessions.length ? 'Ab dem zweiten Training erscheint hier die Kurve.' : 'Noch keine Trainings gespeichert.<br>Tippe in der Liste auf die Satz-Kästchen.'}</div>`;
+            }
+
+            if (sessions.length) {
+                html += '<div>';
+                const rev = sessions.slice().reverse();
+                rev.forEach((sess, i) => {
+                    const prev = rev[i + 1];
+                    const top = fitTopWeight(sess);
+                    const up = prev && (unit === 'cm' ? top < fitTopWeight(prev) : top > fitTopWeight(prev));
+                    const reps = sess.s.map((st, si) => {
+                        const short = plan.reps != null && st.r < plan.reps;
+                        return `<button type="button" class="${short ? 'short' : ''}" data-fit-edit="${sess.d}|${si}" aria-label="Satz ${si + 1} vom ${fitDateShort(sess.d)} bearbeiten">${st.r}</button>`;
+                    }).join('');
+                    html += `<div class="fit-hist-row">
+                        <span class="d">${fitDateShort(sess.d)}</span>
+                        <span class="reps">${reps}</span>
+                        <span class="w${up ? ' up' : ''}">${fitWeightLabel(sess)}${up ? ' ↑' : ''}</span>
+                        <button type="button" class="fitness-btn-icon delete-btn" data-fit-del-session="${sess.d}" aria-label="Training vom ${fitDateShort(sess.d)} löschen">✕</button>
+                    </div>`;
+                });
+                html += '</div><div class="fit-hist-hint">Zahl antippen = Satz nachträglich ändern</div>';
+            }
+            body.innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const setOv = document.getElementById('fitSetOverlay');
+            const histOv = document.getElementById('fitHistOverlay');
+            if (!setOv || !histOv) return;
+            setOv.addEventListener('click', e => { if (e.target === setOv) closeFitSetSheet(); });
+            histOv.addEventListener('click', e => {
+                if (e.target === histOv) { histOv.style.display = 'none'; fitHistExId = null; return; }
+                const edit = e.target.closest('[data-fit-edit]');
+                if (edit) {
+                    const [d, si] = edit.dataset.fitEdit.split('|');
+                    openFitSetSheet(fitHistExId, d, parseInt(si, 10));
+                    return;
+                }
+                const del = e.target.closest('[data-fit-del-session]');
+                if (del && confirm(`Training vom ${fitDateShort(del.dataset.fitDelSession)} löschen?`)) {
+                    const list = fitSessions(fitHistExId);
+                    const i = list.findIndex(x => x.d === del.dataset.fitDelSession);
+                    if (i >= 0) list.splice(i, 1);
+                    fitCommit();
+                }
+            });
+            setOv.querySelectorAll('[data-fit-step]').forEach(btn => btn.addEventListener('click', () => {
+                const isReps = btn.dataset.fitStep === 'reps';
+                const input = document.getElementById(isReps ? 'fitSetReps' : 'fitSetWeight');
+                const ex = fitSetCtx && fitnessExercises.find(e => e.id === fitSetCtx.exId);
+                const unit = (ex && ex.unit) || 'kg';
+                const step = isReps ? 1 : (unit === 'kg' ? 2.5 : 1);
+                let v = parseFloat(String(input.value).replace(',', '.')) || 0;
+                v = Math.max(0, Math.round((v + step * Number(btn.dataset.dir)) * 100) / 100);
+                input.value = v;
+            }));
+            document.getElementById('fitSetSave').addEventListener('click', fitSaveSetSheet);
+            document.getElementById('fitSetDelete').addEventListener('click', fitDeleteSetSheet);
+        });
+
         function deleteFitnessEx(index) {
             if(confirm("Übung wirklich löschen?")) {
                 fitnessExercises.splice(index, 1);
