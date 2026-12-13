@@ -2467,7 +2467,7 @@
         .fb-date { flex: 1; text-align: center; display: flex; flex-direction: column; line-height: 1.25; }
         .fb-date b { font-size: 1.05em; }
         .fb-date span { font-size: 0.7em; color: #87879e; }
-        .fb-status { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr 40px; gap: 5px; }
+        .fb-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
         .fb-status button { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 8px 4px; border-radius: 10px; border: 1px solid #45456a; background: transparent; color: #aaaaaa; font: 500 0.75em 'Poppins', sans-serif; cursor: pointer; white-space: nowrap; }
         .fb-status button.is-main { font-weight: 700; font-size: 0.8em; color: #fff; }
         .fb-status button.is-on { background: #00f2fe; border-color: #00f2fe; color: #0a0a1a; font-weight: 700; }
@@ -11447,13 +11447,11 @@
                 // Status-Leiste
                 const status = ses ? ses.s : null;
                 const reason = ses ? ses.reason : null;
-                const moreActive = status === 'off' && FB_MORE_REASONS.some(r => r.id === reason);
                 const statusEl = document.getElementById('fbStatus');
                 statusEl.innerHTML = `<button type="button" class="is-main${status === 'played' ? ' is-on' : ''}" data-fb-status="played">⚽ Gespielt</button>`
-                    + FB_MAIN_REASONS.map(r => `<button type="button" class="${status === 'off' && reason === r.id ? 'is-off-on' : ''}" data-fb-reason="${r.id}">${r.label}</button>`).join('')
-                    + `<button type="button" class="${moreActive ? 'is-off-on' : ''}" data-fb-more="1" aria-label="Weitere Ausfallgründe">⋯</button>`;
+                    + FB_MAIN_REASONS.map(r => `<button type="button" class="${status === 'off' && reason === r.id ? 'is-off-on' : ''}" data-fb-reason="${r.id}">${r.label}</button>`).join('');
                 const moreEl = document.getElementById('fbMore');
-                moreEl.hidden = !(fbMoreOpen || moreActive);
+                moreEl.hidden = false;
                 moreEl.innerHTML = FB_MORE_REASONS.map(r => `<button type="button" class="${status === 'off' && reason === r.id ? 'is-off-on' : ''}" data-fb-reason="${r.id}">${r.label}</button>`).join('');
 
                 const isOff = status === 'off';
