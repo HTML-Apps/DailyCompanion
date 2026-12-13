@@ -2467,13 +2467,13 @@
         .fb-date { flex: 1; text-align: center; display: flex; flex-direction: column; line-height: 1.25; }
         .fb-date b { font-size: 1.05em; }
         .fb-date span { font-size: 0.7em; color: #87879e; }
-        .fb-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-        .fb-status button { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 8px 4px; border-radius: 10px; border: 1px solid #45456a; background: transparent; color: #aaaaaa; font: 500 0.75em 'Poppins', sans-serif; cursor: pointer; white-space: nowrap; }
+        .fb-status { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 0 16px; scroll-padding: 0 16px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%); }
+        .fb-status::-webkit-scrollbar { display: none; }
+        .fb-status button { flex: 0 0 auto; padding: 8px 12px; border-radius: 10px; border: 1px solid #45456a; background: transparent; color: #aaaaaa; font: 500 0.75em 'Poppins', sans-serif; cursor: pointer; white-space: nowrap; }
         .fb-status button.is-main { font-weight: 700; font-size: 0.8em; color: #fff; }
         .fb-status button.is-on { background: #00f2fe; border-color: #00f2fe; color: #0a0a1a; font-weight: 700; }
         .fb-status button.is-off-on { background: rgba(255,107,107,0.16); border-color: #ff6b6b; color: #fff; font-weight: 600; }
-        .fb-status.fb-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .fb-section { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #00f2fe; font-size: 0.74em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+                .fb-section { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #00f2fe; font-size: 0.74em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
         .fb-section small { text-transform: none; letter-spacing: 0; color: #87879e; font-weight: 500; font-size: 1em; }
         .fb-played { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1 1 auto; }
         .fb-players { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6px; row-gap: 2px; overflow-y: auto; min-height: 0; flex: 0 1 auto; align-content: start; }
@@ -11448,11 +11448,18 @@
                 const status = ses ? ses.s : null;
                 const reason = ses ? ses.reason : null;
                 const statusEl = document.getElementById('fbStatus');
+                const statusScroll = statusEl.scrollLeft;
                 statusEl.innerHTML = `<button type="button" class="is-main${status === 'played' ? ' is-on' : ''}" data-fb-status="played">⚽ Gespielt</button>`
-                    + FB_MAIN_REASONS.map(r => `<button type="button" class="${status === 'off' && reason === r.id ? 'is-off-on' : ''}" data-fb-reason="${r.id}">${r.label}</button>`).join('');
+                    + FB_REASONS.map(r => `<button type="button" class="${status === 'off' && reason === r.id ? 'is-off-on' : ''}" data-fb-reason="${r.id}">${r.label}</button>`).join('');
+                statusEl.scrollLeft = statusScroll;
+                const activeTag = statusEl.querySelector('.is-off-on');
+                if (activeTag) {
+                    const l = activeTag.offsetLeft - 16, r = activeTag.offsetLeft + activeTag.offsetWidth + 28 - statusEl.clientWidth;
+                    if (statusEl.scrollLeft > l) statusEl.scrollLeft = l;
+                    else if (statusEl.scrollLeft < r) statusEl.scrollLeft = r;
+                }
                 const moreEl = document.getElementById('fbMore');
-                moreEl.hidden = false;
-                moreEl.innerHTML = FB_MORE_REASONS.map(r => `<button type="button" class="${status === 'off' && reason === r.id ? 'is-off-on' : ''}" data-fb-reason="${r.id}">${r.label}</button>`).join('');
+                moreEl.hidden = true;
 
                 const isOff = status === 'off';
                 document.getElementById('fbPlayed').hidden = isOff;
