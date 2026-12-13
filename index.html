@@ -2501,6 +2501,26 @@
         .fb-off-card span { font-size: 0.75em; color: #87879e; }
         .fb-foot { margin-top: -2px; white-space: nowrap; }
         .fb-foot small { font-size: 0.95em; }
+        .fb-titlerow { display: flex; align-items: center; gap: 10px; }
+        .fb-wrapped-btn { padding: 4px 11px; border-radius: 50px; border: 1px solid rgba(0,242,254,0.5); background: rgba(0,242,254,0.12); color: #bff9fd; font: 600 0.75em 'Poppins', sans-serif; cursor: pointer; white-space: nowrap; }
+        #fbWrappedPopup { width: 95%; max-width: 440px; min-height: auto; max-height: 96vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 20px 16px 14px; background: radial-gradient(120% 60% at 0% 0%, rgba(0,242,254,0.16) 0%, rgba(25,25,45,0.98) 55%), rgba(25,25,45,0.98); }
+        .wr-head { display: flex; flex-direction: column; padding-right: 40px; }
+        .wr-kicker { font-size: 0.7em; color: #00f2fe; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        #fbWrappedPopup h2 { margin: 0 !important; font-size: 1.6em; line-height: 1.15; }
+        .wr-hero { background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%); color: #0a0a1a; border-radius: 15px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; }
+        .wr-hero .big { font-size: 2.6em; font-weight: 700; line-height: 1; }
+        .wr-hero .txt { display: flex; flex-direction: column; font-size: 0.82em; font-weight: 600; line-height: 1.3; }
+        .wr-hero .txt small { font-weight: 500; opacity: 0.75; font-size: 0.95em; }
+        .wr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+        .wr-tile { background: rgba(25,25,45,0.9); border: 3px solid #87879e; border-radius: 15px; padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+        .wr-tile .ico { font-size: 1.1em; }
+        .wr-tile .val { font-size: 1.2em; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .wr-tile .lbl { font-size: 0.72em; color: #00f2fe; font-weight: 600; }
+        .wr-tile .sub { font-size: 0.68em; color: #aaaaaa; line-height: 1.3; }
+        .wr-empty { font-size: 0.85em; color: #87879e; text-align: center; padding: 30px 10px; }
+        .wr-share { padding: 13px; border-radius: 10px; border: none; color: #fff; font: 700 1em 'Poppins', sans-serif; cursor: pointer; background: linear-gradient(45deg, rgb(127 0 5) 0%, rgb(117 36 36) 99%, rgb(81 10 10) 100%); box-shadow: 0 5px 15px rgba(0,0,0,0.4); flex-shrink: 0; }
+        .wr-share:disabled { opacity: 0.5; cursor: default; }
+        .wr-foot { font-size: 0.62em; color: #6f6f88; text-align: center; line-height: 1.35; }
         .fb-saved { font-size: 0.7em; color: #87879e; text-align: center; margin-top: auto; min-height: 1.2em; flex-shrink: 0; }
         .waste-sub { font-size: 0.75em; color: #87879e; }
         .waste-duty {
@@ -4026,7 +4046,7 @@
         <div class="popup" id="footballPopup">
             <span class="close-btn" id="closeFootballBtn">&times;</span>
             <div style="display: flex; flex-direction: column; gap: 2px; padding-right: 40px;">
-                <h2>Fußball</h2>
+                <div class="fb-titlerow"><h2>Fußball</h2><button type="button" class="fb-wrapped-btn" id="fbWrappedBtn">✨ Wrapped</button></div>
                 <span class="fb-sub" id="fbSub"></span>
             </div>
             <div class="fb-datebar">
@@ -4046,6 +4066,20 @@
             </div>
             <div class="fb-off-card" id="fbOffCard" hidden><b id="fbOffTitle"></b><span>Tippe auf „⚽ Gespielt“, falls doch gespielt wurde.</span></div>
             <span class="fb-saved" id="fbSaved"></span>
+        </div>
+    </div>
+
+    <!-- Fußball-Wrapped ✨ -->
+    <div class="overlay" id="fbWrappedOverlay">
+        <div class="popup" id="fbWrappedPopup">
+            <span class="close-btn" id="closeFbWrappedBtn">&times;</span>
+            <div class="wr-head">
+                <span class="wr-kicker">Donnerstagskick</span>
+                <h2 id="wrTitle">Fußball Wrapped</h2>
+            </div>
+            <div id="wrBody"></div>
+            <button type="button" class="wr-share" id="wrShareBtn">📤 Als Bild teilen</button>
+            <span class="wr-foot">Schätzung: 90 min pro Termin · 80 % duschen 3 min à 10 l/min · Wasser 10→38 °C · Enyaq 17 kWh/100 km · 800 kcal pro Abend</span>
         </div>
     </div>
 
@@ -11573,6 +11607,173 @@
                 renderFootball();
                 document.getElementById('footballOverlay').style.display = 'flex';
             }
+            // ====== Fußball-Wrapped ======
+            const WR = { minutes: 90, showerShare: 0.8, showerMin: 3, litersPerMin: 10, deltaT: 28, kwhPer100km: 17, kcalPerGame: 800, tubLiters: 150, pizzaKcal: 900 };
+            const fmtInt = (n) => Math.round(n).toLocaleString('de-DE');
+            const fmtDec = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+            function fbWrappedStats(year) {
+                const f = fbData();
+                const entries = Object.entries(f.sessions).filter(([iso, x]) => x && iso.startsWith(String(year)) && (x.s === 'played' || x.s === 'off')).sort((a, b) => a[0].localeCompare(b[0]));
+                const played = entries.filter(([, x]) => x.s === 'played');
+                const off = entries.length - played.length;
+                const attendees = played.map(([iso, x]) => ({ iso, n: (x.p || []).length + (x.me !== false ? 1 : 0) }));
+                const totalPeople = attendees.reduce((a, b) => a + b.n, 0);
+                const record = attendees.reduce((best, a) => (!best || a.n > best.n ? a : best), null);
+                const meGames = played.filter(([, x]) => x.me !== false).length;
+                const liters = totalPeople * WR.showerShare * WR.showerMin * WR.litersPerMin;
+                const kwh = liters * WR.deltaT * 1.163 / 1000;
+                // Längste Serie: aufeinanderfolgende Donnerstage mit „Gespielt“
+                let bestRun = 0, run = 0, bestMe = 0, runMe = 0, prev = null, prevMe = false;
+                played.forEach(([iso, x]) => {
+                    const consecutive = prev && fbShift(prev, 7) === iso;
+                    run = consecutive ? run + 1 : 1;
+                    const meThere = x.me !== false;
+                    runMe = meThere ? (consecutive && prevMe ? runMe + 1 : 1) : 0;
+                    bestRun = Math.max(bestRun, run);
+                    bestMe = Math.max(bestMe, runMe);
+                    prev = iso; prevMe = meThere;
+                });
+                return {
+                    year, recorded: entries.length, played: played.length, off,
+                    quote: entries.length ? Math.round(played.length / entries.length * 100) : 0,
+                    avgPlayers: played.length ? totalPeople / played.length : 0,
+                    record, meGames,
+                    minutes: played.length * WR.minutes, myMinutes: meGames * WR.minutes,
+                    liters, tubs: liters / WR.tubLiters, kwh, km: kwh / WR.kwhPer100km * 100,
+                    kcal: meGames * WR.kcalPerGame, pizzas: meGames * WR.kcalPerGame / WR.pizzaKcal,
+                    bestRun, bestMe
+                };
+            }
+            function fbWrappedTiles(st) {
+                const rec = st.record ? fbParse(st.record.iso) : null;
+                return [
+                    { ico: '👥', lbl: 'Ø Spieler', val: fmtDec(st.avgPlayers), sub: rec ? `Rekord: ${st.record.n} am ${pad2(rec.getDate())}.${pad2(rec.getMonth() + 1)}.` : '' },
+                    { ico: '⏱️', lbl: 'Minuten gespielt', val: fmtInt(st.minutes), sub: `davon du: ${fmtInt(st.myMinutes)} min` },
+                    { ico: '🚿', lbl: 'Duschwasser', val: `${fmtInt(st.liters)} l`, sub: `≈ ${fmtInt(st.tubs)} Badewannen` },
+                    { ico: '⚡', lbl: 'Warmwasser', val: `${fmtInt(st.kwh)} kWh`, sub: `≈ ${fmtInt(st.km)} km im Enyaq` },
+                    { ico: '🔥', lbl: 'Deine Kalorien', val: `${fmtInt(st.kcal)} kcal`, sub: `≈ ${fmtInt(st.pizzas)} Pizzen` },
+                    { ico: '📈', lbl: 'Längste Serie', val: `${st.bestRun} ${st.bestRun === 1 ? 'Woche' : 'Wochen'}`, sub: `du am Stück: ${st.bestMe}×` }
+                ];
+            }
+            let wrCurrent = null;
+            function openFbWrapped() {
+                const year = (fbDate || fbLatestThursday()).slice(0, 4);
+                const st = fbWrappedStats(year);
+                wrCurrent = st;
+                document.getElementById('wrTitle').textContent = `Fußball Wrapped ${year}`;
+                const body = document.getElementById('wrBody');
+                const share = document.getElementById('wrShareBtn');
+                if (!st.played) {
+                    body.innerHTML = `<div class="wr-empty">Für ${year} ist noch kein gespielter Donnerstag eingetragen.</div>`;
+                    share.disabled = true;
+                } else {
+                    share.disabled = false;
+                    body.innerHTML = `<div class="wr-hero"><span class="big">${st.played}×</span><span class="txt">gekickt in ${year}<small>${st.off} ausgefallen · ${st.quote} % der Donnerstage</small></span></div>
+                        <div class="wr-grid">${fbWrappedTiles(st).map(t => `<div class="wr-tile"><span class="ico">${t.ico}</span><span class="val">${t.val}</span><span class="lbl">${t.lbl}</span><span class="sub">${t.sub}</span></div>`).join('')}</div>`;
+                }
+                document.getElementById('fbWrappedOverlay').style.display = 'flex';
+            }
+
+            function wrRoundRect(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+            }
+            function wrFit(ctx, text, maxW, size, weight) {
+                let s = size;
+                ctx.font = `${weight} ${s}px Poppins, sans-serif`;
+                while (ctx.measureText(text).width > maxW && s > 20) { s -= 2; ctx.font = `${weight} ${s}px Poppins, sans-serif`; }
+            }
+            async function fbWrappedImage(st) {
+                try { await Promise.all([document.fonts.load('700 60px Poppins'), document.fonts.load('500 30px Poppins')]); } catch (e) { /* Fallback-Schrift */ }
+                const W = 1080, H = 1350, P = 64;
+                const c = document.createElement('canvas');
+                c.width = W; c.height = H;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#0a0a1a'; ctx.fillRect(0, 0, W, H);
+                const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 900);
+                glow.addColorStop(0, 'rgba(0,242,254,0.28)'); glow.addColorStop(1, 'rgba(0,242,254,0)');
+                ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+                ctx.textBaseline = 'alphabetic';
+
+                ctx.fillStyle = '#00f2fe'; ctx.font = '700 30px Poppins, sans-serif';
+                ctx.fillText('DONNERSTAGSKICK', P, 110);
+                ctx.fillStyle = '#ffffff'; ctx.font = '700 78px Poppins, sans-serif';
+                ctx.fillText(`Fußball Wrapped ${st.year}`, P, 196);
+
+                // Hero
+                const hy = 240, hh = 200;
+                const hg = ctx.createLinearGradient(P, hy, W - P, hy + hh);
+                hg.addColorStop(0, '#00f2fe'); hg.addColorStop(1, '#4facfe');
+                ctx.fillStyle = hg; wrRoundRect(ctx, P, hy, W - 2 * P, hh, 36); ctx.fill();
+                ctx.fillStyle = '#0a0a1a'; ctx.font = '700 130px Poppins, sans-serif';
+                const big = `${st.played}×`;
+                ctx.fillText(big, P + 40, hy + 148);
+                const bx = P + 40 + ctx.measureText(big).width + 36;
+                ctx.font = '700 44px Poppins, sans-serif'; ctx.fillText(`gekickt in ${st.year}`, bx, hy + 92);
+                ctx.globalAlpha = 0.75; ctx.font = '500 32px Poppins, sans-serif';
+                ctx.fillText(`${st.off} ausgefallen · ${st.quote} % der Donnerstage`, bx, hy + 142);
+                ctx.globalAlpha = 1;
+
+                // Kacheln
+                const tiles = fbWrappedTiles(st);
+                const gap = 28, tw = (W - 2 * P - gap) / 2, th = 230, ty0 = hy + hh + 36;
+                tiles.forEach((t, i) => {
+                    const x = P + (i % 2) * (tw + gap), y = ty0 + Math.floor(i / 2) * (th + gap);
+                    ctx.fillStyle = 'rgba(25,25,45,0.95)'; wrRoundRect(ctx, x, y, tw, th, 32); ctx.fill();
+                    ctx.lineWidth = 6; ctx.strokeStyle = '#87879e'; ctx.stroke();
+                    ctx.font = '44px sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(t.ico, x + 34, y + 70);
+                    wrFit(ctx, t.val, tw - 68, 64, 700); ctx.fillStyle = '#ffffff'; ctx.fillText(t.val, x + 34, y + 142);
+                    ctx.font = '600 30px Poppins, sans-serif'; ctx.fillStyle = '#00f2fe'; ctx.fillText(t.lbl, x + 34, y + 182);
+                    wrFit(ctx, t.sub, tw - 68, 26, 500); ctx.fillStyle = '#aaaaaa'; ctx.fillText(t.sub, x + 34, y + 214);
+                });
+
+                ctx.font = '500 22px Poppins, sans-serif'; ctx.fillStyle = '#6f6f88'; ctx.textAlign = 'center';
+                ctx.fillText('Schätzung: 90 min pro Termin · 80 % duschen 3 min à 10 l/min', W / 2, H - 66);
+                ctx.fillText('Wasser 10 → 38 °C · Enyaq 17 kWh/100 km · 800 kcal pro Abend', W / 2, H - 34);
+                ctx.textAlign = 'left';
+                return await new Promise(res => c.toBlob(res, 'image/png'));
+            }
+            async function shareFbWrapped() {
+                if (!wrCurrent || !wrCurrent.played) return;
+                const btn = document.getElementById('wrShareBtn');
+                btn.disabled = true;
+                const label = btn.textContent;
+                btn.textContent = 'Bild wird erstellt …';
+                try {
+                    const blob = await fbWrappedImage(wrCurrent);
+                    const file = new File([blob], `fussball-wrapped-${wrCurrent.year}.png`, { type: 'image/png' });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        try {
+                            await navigator.share({ files: [file], title: `Fußball Wrapped ${wrCurrent.year}`, text: `⚽ Unser Fußball-Jahr ${wrCurrent.year}` });
+                        } catch (err) {
+                            if (err && err.name !== 'AbortError') throw err;
+                        }
+                    } else {
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(blob);
+                        a.download = file.name;
+                        document.body.appendChild(a); a.click(); a.remove();
+                        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+                    }
+                } catch (err) {
+                    console.error('Wrapped teilen fehlgeschlagen:', err);
+                    alert('Das Bild konnte nicht geteilt werden.');
+                } finally {
+                    btn.textContent = label;
+                    btn.disabled = false;
+                }
+            }
+            document.getElementById('fbWrappedBtn').addEventListener('click', openFbWrapped);
+            document.getElementById('wrShareBtn').addEventListener('click', shareFbWrapped);
+            document.getElementById('closeFbWrappedBtn').addEventListener('click', () => { document.getElementById('fbWrappedOverlay').style.display = 'none'; });
+            document.getElementById('fbWrappedOverlay').addEventListener('click', (e) => { if (e.target.id === 'fbWrappedOverlay') e.target.style.display = 'none'; });
+
             document.getElementById('openFootballBtn').addEventListener('click', openFootballPopup);
             document.getElementById('closeFootballBtn').addEventListener('click', () => { document.getElementById('footballOverlay').style.display = 'none'; });
             document.getElementById('footballOverlay').addEventListener('click', (e) => { if (e.target.id === 'footballOverlay') e.target.style.display = 'none'; });
