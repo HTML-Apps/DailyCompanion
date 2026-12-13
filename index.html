@@ -2452,6 +2452,56 @@
             padding: 20px 18px;
         }
         #wastePopup h2 { margin: 0 !important; font-size: 1.45em; }
+
+        /* ====== Fußball-Tracker ====== */
+        #footballPopup {
+            width: 95%; max-width: 440px; min-height: auto; max-height: 96vh; overflow: hidden;
+            display: flex; flex-direction: column; gap: 10px; padding: 20px 16px 14px;
+        }
+        #footballPopup h2 { margin: 0 !important; font-size: 1.45em; }
+        #footballPopup [hidden] { display: none !important; }
+        .fb-sub { font-size: 0.75em; color: #87879e; }
+        .fb-datebar { display: flex; align-items: center; gap: 8px; }
+        .fb-datebar button { width: 42px; height: 42px; border-radius: 10px; border: 1px solid #45456a; background: #3a3a5a; color: #fff; font-size: 1.1em; cursor: pointer; flex-shrink: 0; }
+        .fb-datebar button:disabled { color: #5a5a7a; cursor: default; }
+        .fb-date { flex: 1; text-align: center; display: flex; flex-direction: column; line-height: 1.25; }
+        .fb-date b { font-size: 1.05em; }
+        .fb-date span { font-size: 0.7em; color: #87879e; }
+        .fb-status { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr 40px; gap: 5px; }
+        .fb-status button { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 8px 4px; border-radius: 10px; border: 1px solid #45456a; background: transparent; color: #aaaaaa; font: 500 0.75em 'Poppins', sans-serif; cursor: pointer; white-space: nowrap; }
+        .fb-status button.is-main { font-weight: 700; font-size: 0.8em; color: #fff; }
+        .fb-status button.is-on { background: #00f2fe; border-color: #00f2fe; color: #0a0a1a; font-weight: 700; }
+        .fb-status button.is-off-on { background: rgba(255,107,107,0.16); border-color: #ff6b6b; color: #fff; font-weight: 600; }
+        .fb-status.fb-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .fb-section { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #00f2fe; font-size: 0.74em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .fb-section small { text-transform: none; letter-spacing: 0; color: #87879e; font-weight: 500; font-size: 1em; }
+        .fb-played { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1 1 auto; }
+        .fb-players { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6px; row-gap: 2px; overflow-y: auto; min-height: 0; flex: 0 1 auto; align-content: start; }
+        .fb-player { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px; border: none; background: transparent; color: #aaaaaa; font: 400 0.82em 'Poppins', sans-serif; text-align: left; cursor: pointer; min-width: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        .fb-player .box { width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid #5a5a7a; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: 700; }
+        .fb-player .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .fb-player .cnt { font-size: 0.82em; color: #87879e; }
+        .fb-player.is-on { background: rgba(0,242,254,0.08); color: #fff; font-weight: 600; }
+        .fb-player.is-on .box { background: #00f2fe; border: none; color: #0a0a1a; }
+        .fb-empty { grid-column: 1 / -1; font-size: 0.8em; color: #87879e; padding: 8px 2px; }
+        .fb-add { align-self: flex-start; background: none; border: none; padding: 2px 0; color: #00f2fe; font: 600 0.78em 'Poppins', sans-serif; cursor: pointer; }
+        .fb-me { padding: 4px 10px; border-radius: 50px; border: 1px solid #45456a; background: transparent; color: #87879e; font: 600 1em 'Poppins', sans-serif; text-transform: none; letter-spacing: 0; cursor: pointer; }
+        .fb-me.is-on { border-color: #4cd97b; color: #4cd97b; background: rgba(76,217,123,0.1); }
+        .fb-score { display: flex; gap: 3px; height: 42px; flex-shrink: 0; }
+        .fb-score button { flex: 1; min-width: 0; border: none; border-radius: 2px; padding: 0; color: #0a0a1a; font: 700 0.85em 'Poppins', sans-serif; cursor: pointer; opacity: 0.55; transition: opacity 0.15s, transform 0.12s; }
+        .fb-score button:first-child { border-radius: 9px 0 0 9px; }
+        .fb-score button:last-child { border-radius: 0 9px 9px 0; }
+        .fb-score button.lit { opacity: 1; }
+        .fb-score button.dim { opacity: 0.22; }
+        .fb-score button.sel { box-shadow: 0 0 0 2px #fff; position: relative; z-index: 1; }
+        .fb-score button:active { transform: scale(0.94); }
+        .fb-score.is-disabled button { opacity: 0.12; cursor: default; }
+        .fb-off-card { background: rgba(25,25,45,0.9); border: 3px solid #87879e; border-radius: 15px; padding: 18px 14px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+        .fb-off-card b { font-size: 1.15em; }
+        .fb-off-card span { font-size: 0.75em; color: #87879e; }
+        .fb-foot { margin-top: -2px; white-space: nowrap; }
+        .fb-foot small { font-size: 0.95em; }
+        .fb-saved { font-size: 0.7em; color: #87879e; text-align: center; margin-top: auto; min-height: 1.2em; flex-shrink: 0; }
         .waste-sub { font-size: 0.75em; color: #87879e; }
         .waste-duty {
             display: inline-flex;
@@ -3596,7 +3646,7 @@
                 <div class="quick-menu-grid">
                     <p id="closeAllOverlaysBtn" style="padding: 0px; margin: 0px; font-family: Poppins; font-weight: bold; cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='#00f2fe'" onmouseout="this.style.color='white'">Schnellzugriff</p>
                     <button class="quick-menu-btn" data-target="sleepTimeLabel" data-overlay="sleepAnalysisOverlay">😴 Schlafanalyse</button>
-                    <button class="quick-menu-btn" data-target="painMapBtn" data-overlay="painMapOverlay">🗺️ Schmerzkarte</button>
+                    <button class="quick-menu-btn" id="openFootballBtn">⚽ Fußball</button>
                     <button class="quick-menu-btn" data-target="openExpenseTrigger" data-overlay="expenseOverlay">💶 Ausgabentracker</button>
                     <button type="button" id="openExpenseTrigger" hidden aria-hidden="true"></button>
                     <button class="quick-menu-btn" data-target="openFitnessTrackerBtn" data-overlay="fitnessOverlay">🏋️ Workout-Plan</button>
@@ -3968,6 +4018,34 @@
                 <button type="button" class="is-import" id="wasteImportBtn">Plan laden</button>
             </div>
             <input type="file" id="wasteFileInput" accept="application/pdf,.pdf" hidden>
+        </div>
+    </div>
+
+    <!-- Fußball-Tracker ⚽ -->
+    <div class="overlay" id="footballOverlay">
+        <div class="popup" id="footballPopup">
+            <span class="close-btn" id="closeFootballBtn">&times;</span>
+            <div style="display: flex; flex-direction: column; gap: 2px; padding-right: 40px;">
+                <h2>Fußball</h2>
+                <span class="fb-sub" id="fbSub"></span>
+            </div>
+            <div class="fb-datebar">
+                <button type="button" id="fbPrev" aria-label="Vorheriger Donnerstag">‹</button>
+                <div class="fb-date"><b id="fbDateMain"></b><span id="fbDateSub"></span></div>
+                <button type="button" id="fbNext" aria-label="Nächster Donnerstag">›</button>
+            </div>
+            <div class="fb-status" id="fbStatus"></div>
+            <div class="fb-status fb-more" id="fbMore" hidden></div>
+            <div class="fb-played" id="fbPlayed">
+                <div class="fb-section"><span id="fbDabei">Dabei</span><small id="fbYearHint"></small></div>
+                <div class="fb-players" id="fbPlayers"></div>
+                <button type="button" class="fb-add" id="fbAddPlayer">+ Spieler hinzufügen</button>
+                <div class="fb-section"><span>Mein Score</span><button type="button" class="fb-me" id="fbMe">✓ Ich dabei</button></div>
+                <div class="fb-score" id="fbScore"></div>
+                <div class="fb-section fb-foot"><small id="fbAvg"></small><small>Name halten = umbenennen</small></div>
+            </div>
+            <div class="fb-off-card" id="fbOffCard" hidden><b id="fbOffTitle"></b><span>Tippe auf „⚽ Gespielt“, falls doch gespielt wurde.</span></div>
+            <span class="fb-saved" id="fbSaved"></span>
         </div>
     </div>
 
@@ -11292,6 +11370,268 @@
                 syncWasteReminders();
             }
             document.getElementById('openWasteBtn').addEventListener('click', openWastePopup);
+
+            // ====== Fußball-Tracker (donnerstags 18:00–19:30) ======
+            const FB_MAIN_REASONS = [{ id: 'wetter', label: '🌧 Wetter' }, { id: 'zuwenig', label: '👥 Zu wenige' }];
+            const FB_MORE_REASONS = [{ id: 'feiertag', label: '🎄 Feiertag' }, { id: 'platz', label: '🏟️ Platz belegt' }, { id: 'sonst', label: '✏️ Sonstiges' }];
+            const FB_REASONS = [...FB_MAIN_REASONS, ...FB_MORE_REASONS];
+            let fbDate = null;
+            let fbMoreOpen = false;
+            let fbSaveTimer = null;
+            let fbLongPressAt = 0;
+
+            function fbData() {
+                if (!userSettings.football || typeof userSettings.football !== 'object') userSettings.football = {};
+                const f = userSettings.football;
+                if (!Array.isArray(f.players)) f.players = [];
+                if (!f.sessions || typeof f.sessions !== 'object') f.sessions = {};
+                return f;
+            }
+            function fbIso(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+            function fbParse(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+            function fbLatestThursday() {
+                const d = new Date(); d.setHours(0, 0, 0, 0);
+                d.setDate(d.getDate() - ((d.getDay() - 4 + 7) % 7));
+                return fbIso(d);
+            }
+            function fbShift(iso, days) { const d = fbParse(iso); d.setDate(d.getDate() + days); return fbIso(d); }
+            function fbKw(iso) {
+                const d = fbParse(iso);
+                const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+                const day = t.getUTCDay() || 7;
+                t.setUTCDate(t.getUTCDate() + 4 - day);
+                const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+                return Math.ceil(((t - y0) / 86400000 + 1) / 7);
+            }
+            function fbSession(create) {
+                const f = fbData();
+                let ses = f.sessions[fbDate];
+                if (!ses && create) ses = f.sessions[fbDate] = { s: null, reason: null, p: [], me: true, score: null };
+                if (ses && !Array.isArray(ses.p)) ses.p = [];
+                return ses || null;
+            }
+            function fbMarkPlayed(ses) {
+                if (ses.s !== 'played') { ses.s = 'played'; ses.reason = null; }
+            }
+            function fbYearStats(year, excludeIso) {
+                const f = fbData();
+                const counts = {};
+                let played = 0, off = 0, me = 0;
+                Object.entries(f.sessions).forEach(([iso, ses]) => {
+                    if (!iso.startsWith(String(year)) || !ses) return;
+                    if (ses.s === 'off') { off++; return; }
+                    if (ses.s !== 'played') return;
+                    played++;
+                    if (ses.me !== false) me++;
+                    if (iso === excludeIso) return;
+                    (ses.p || []).forEach(id => { counts[id] = (counts[id] || 0) + 1; });
+                });
+                return { counts, played, off, me };
+            }
+            function fbScoreColor(i) { return `hsl(${(i - 1) * 12}, 70%, 50%)`; }
+
+            function renderFootball() {
+                const f = fbData();
+                const ses = fbSession(false);
+                const latest = fbLatestThursday();
+                const year = fbDate.slice(0, 4);
+                const d = fbParse(fbDate);
+
+                document.getElementById('fbDateMain').textContent = `Do ${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}`;
+                document.getElementById('fbDateSub').textContent = `18:00–19:30 · KW ${fbKw(fbDate)}${fbDate === latest ? ' · zuletzt' : ''}`;
+                document.getElementById('fbNext').disabled = fbDate >= latest;
+
+                const all = fbYearStats(year, null);
+                document.getElementById('fbSub').textContent = `${year}: ${all.played} gespielt · ${all.off} ausgefallen · ich ${all.me}×`;
+
+                // Status-Leiste
+                const status = ses ? ses.s : null;
+                const reason = ses ? ses.reason : null;
+                const moreActive = status === 'off' && FB_MORE_REASONS.some(r => r.id === reason);
+                const statusEl = document.getElementById('fbStatus');
+                statusEl.innerHTML = `<button type="button" class="is-main${status === 'played' ? ' is-on' : ''}" data-fb-status="played">⚽ Gespielt</button>`
+                    + FB_MAIN_REASONS.map(r => `<button type="button" class="${status === 'off' && reason === r.id ? 'is-off-on' : ''}" data-fb-reason="${r.id}">${r.label}</button>`).join('')
+                    + `<button type="button" class="${moreActive ? 'is-off-on' : ''}" data-fb-more="1" aria-label="Weitere Ausfallgründe">⋯</button>`;
+                const moreEl = document.getElementById('fbMore');
+                moreEl.hidden = !(fbMoreOpen || moreActive);
+                moreEl.innerHTML = FB_MORE_REASONS.map(r => `<button type="button" class="${status === 'off' && reason === r.id ? 'is-off-on' : ''}" data-fb-reason="${r.id}">${r.label}</button>`).join('');
+
+                const isOff = status === 'off';
+                document.getElementById('fbPlayed').hidden = isOff;
+                document.getElementById('fbPlayed').style.display = isOff ? 'none' : '';
+                document.getElementById('fbOffCard').hidden = !isOff;
+                if (isOff) {
+                    const r = FB_REASONS.find(x => x.id === reason);
+                    document.getElementById('fbOffTitle').textContent = `Ausgefallen${r ? ' · ' + r.label : ''}`;
+                }
+
+                // Spieler
+                const sel = new Set(ses ? ses.p : []);
+                const order = fbYearStats(year, fbDate).counts;
+                const visible = f.players.filter(pl => !pl.hidden || sel.has(pl.id));
+                visible.sort((a, b) => (order[b.id] || 0) - (order[a.id] || 0) || a.name.localeCompare(b.name, 'de'));
+                const playersEl = document.getElementById('fbPlayers');
+                if (!visible.length) {
+                    playersEl.innerHTML = '<div class="fb-empty">Noch keine Spieler. Tippe auf „+ Spieler hinzufügen“ – mehrere Namen gehen mit Komma.</div>';
+                } else {
+                    playersEl.innerHTML = visible.map(pl => {
+                        const on = sel.has(pl.id);
+                        const cnt = (order[pl.id] || 0) + (on && status === 'played' ? 1 : 0);
+                        return `<button type="button" class="fb-player${on ? ' is-on' : ''}" data-fb-player="${escapeHtml(pl.id)}" aria-pressed="${on}"><span class="box">${on ? '✓' : ''}</span><span class="name">${escapeHtml(pl.name)}</span><span class="cnt">${cnt}×</span></button>`;
+                    }).join('');
+                }
+                const me = !ses || ses.me !== false;
+                document.getElementById('fbDabei').textContent = `Dabei · ${me ? 'Ich + ' : ''}${sel.size}`;
+                document.getElementById('fbYearHint').textContent = `Zahl = Teilnahmen ${year}`;
+
+                // Ich + Score
+                const meBtn = document.getElementById('fbMe');
+                meBtn.classList.toggle('is-on', me);
+                meBtn.textContent = me ? '✓ Ich dabei' : 'Ich nicht dabei';
+                meBtn.setAttribute('aria-pressed', String(me));
+                const score = ses && me ? ses.score : null;
+                const scoreEl = document.getElementById('fbScore');
+                scoreEl.classList.toggle('is-disabled', !me);
+                scoreEl.innerHTML = Array.from({ length: 10 }, (_, k) => {
+                    const i = k + 1;
+                    const cls = score == null ? '' : (i === score ? 'lit sel' : (i < score ? 'lit' : 'dim'));
+                    return `<button type="button" class="${cls}" style="background:${fbScoreColor(i)}" data-fb-score="${i}" aria-label="Score ${i}" aria-pressed="${i === score}" ${me ? '' : 'disabled'}>${i}</button>`;
+                }).join('');
+
+                const mine = Object.entries(f.sessions)
+                    .filter(([iso, x]) => x && x.s === 'played' && x.me !== false && x.score != null && iso <= fbDate)
+                    .sort((a, b) => a[0].localeCompare(b[0])).slice(-5).map(([, x]) => x.score);
+                document.getElementById('fbAvg').textContent = mine.length
+                    ? `Ø letzte ${mine.length}: ${(mine.reduce((a, b) => a + b, 0) / mine.length).toFixed(1).replace('.', ',')}`
+                    : '';
+            }
+
+            function fbChanged() {
+                const ses = fbSession(false);
+                if (ses && !ses.s && !ses.p.length && ses.score == null) delete fbData().sessions[fbDate];
+                renderFootball();
+                clearTimeout(fbSaveTimer);
+                document.getElementById('fbSaved').textContent = '… speichert';
+                fbSaveTimer = setTimeout(fbSave, 500);
+            }
+            async function fbSave() {
+                const el = document.getElementById('fbSaved');
+                try {
+                    const football = JSON.parse(JSON.stringify(fbData()));
+                    try {
+                        await settingsDocRef().update({ football });
+                    } catch (err) {
+                        await settingsDocRef().set({ football }, { merge: true });
+                    }
+                    el.textContent = `✓ Gespeichert ${formatTime(new Date())}`;
+                } catch (err) {
+                    console.error('Fußball speichern fehlgeschlagen:', err);
+                    el.textContent = '⚠ Nicht gespeichert – bitte erneut versuchen';
+                }
+            }
+            function fbAddPlayers() {
+                const input = prompt('Name des Spielers (mehrere mit Komma trennen):');
+                if (!input) return;
+                const f = fbData();
+                const names = input.split(',').map(n => n.trim()).filter(Boolean);
+                if (!names.length) return;
+                const ses = fbSession(true);
+                names.forEach((name, i) => {
+                    let pl = f.players.find(x => x.name.toLowerCase() === name.toLowerCase());
+                    if (pl) { delete pl.hidden; }
+                    else { pl = { id: `p${Date.now().toString(36)}${i}`, name }; f.players.push(pl); }
+                    if (!ses.p.includes(pl.id)) ses.p.push(pl.id);
+                });
+                fbMarkPlayed(ses);
+                fbChanged();
+            }
+            function fbEditPlayer(id) {
+                const f = fbData();
+                const pl = f.players.find(x => x.id === id);
+                if (!pl) return;
+                const name = prompt('Name ändern (leer lassen = aus der Liste ausblenden):', pl.name);
+                if (name === null) return;
+                if (name.trim()) { pl.name = name.trim(); delete pl.hidden; }
+                else if (confirm(`${pl.name} ausblenden? Bisherige Teilnahmen bleiben gespeichert.`)) {
+                    pl.hidden = true;
+                    const ses = fbSession(false);
+                    if (ses) ses.p = ses.p.filter(x => x !== id);
+                }
+                fbChanged();
+            }
+            function openFootballPopup() {
+                if (!auth.currentUser) { alert('🔓 Bitte melden Sie sich an, um den Fußball-Tracker zu nutzen.'); return; }
+                document.getElementById('quickMenuOverlay').style.display = 'none';
+                fbDate = fbLatestThursday();
+                fbMoreOpen = false;
+                document.getElementById('fbSaved').textContent = '';
+                renderFootball();
+                document.getElementById('footballOverlay').style.display = 'flex';
+            }
+            document.getElementById('openFootballBtn').addEventListener('click', openFootballPopup);
+            document.getElementById('closeFootballBtn').addEventListener('click', () => { document.getElementById('footballOverlay').style.display = 'none'; });
+            document.getElementById('footballOverlay').addEventListener('click', (e) => { if (e.target.id === 'footballOverlay') e.target.style.display = 'none'; });
+            document.getElementById('fbPrev').addEventListener('click', () => { fbDate = fbShift(fbDate, -7); fbMoreOpen = false; renderFootball(); });
+            document.getElementById('fbNext').addEventListener('click', () => { if (fbDate < fbLatestThursday()) { fbDate = fbShift(fbDate, 7); fbMoreOpen = false; renderFootball(); } });
+            document.getElementById('fbAddPlayer').addEventListener('click', fbAddPlayers);
+            document.getElementById('fbMe').addEventListener('click', () => {
+                const ses = fbSession(true);
+                ses.me = ses.me === false;
+                if (!ses.me) ses.score = null;
+                fbMarkPlayed(ses);
+                fbChanged();
+            });
+            document.getElementById('footballPopup').addEventListener('click', (e) => {
+                const st = e.target.closest('[data-fb-status]');
+                if (st) { fbMarkPlayed(fbSession(true)); fbMoreOpen = false; fbChanged(); return; }
+                const more = e.target.closest('[data-fb-more]');
+                if (more) { fbMoreOpen = !fbMoreOpen; renderFootball(); return; }
+                const rs = e.target.closest('[data-fb-reason]');
+                if (rs) {
+                    const ses = fbSession(true);
+                    if (ses.s === 'off' && ses.reason === rs.dataset.fbReason) { ses.s = null; ses.reason = null; }
+                    else { ses.s = 'off'; ses.reason = rs.dataset.fbReason; }
+                    fbChanged();
+                    return;
+                }
+                const pb = e.target.closest('[data-fb-player]');
+                if (pb) {
+                    if (Date.now() - fbLongPressAt < 700) return;
+                    const ses = fbSession(true);
+                    const id = pb.dataset.fbPlayer;
+                    ses.p = ses.p.includes(id) ? ses.p.filter(x => x !== id) : [...ses.p, id];
+                    fbMarkPlayed(ses);
+                    fbChanged();
+                    return;
+                }
+                const sc = e.target.closest('[data-fb-score]');
+                if (sc && !sc.disabled) {
+                    const ses = fbSession(true);
+                    const v = Number(sc.dataset.fbScore);
+                    ses.score = ses.score === v ? null : v;
+                    ses.me = true;
+                    fbMarkPlayed(ses);
+                    fbChanged();
+                }
+            });
+            (function bindFootballLongPress() {
+                const list = document.getElementById('fbPlayers');
+                let timer = null;
+                const start = (e) => {
+                    const pb = e.target.closest('[data-fb-player]');
+                    if (!pb) return;
+                    clearTimeout(timer);
+                    timer = setTimeout(() => { fbLongPressAt = Date.now(); if (navigator.vibrate) navigator.vibrate(20); fbEditPlayer(pb.dataset.fbPlayer); }, 600);
+                };
+                const cancel = () => clearTimeout(timer);
+                list.addEventListener('touchstart', start, { passive: true });
+                list.addEventListener('touchend', cancel);
+                list.addEventListener('touchmove', cancel, { passive: true });
+                list.addEventListener('mousedown', start);
+                list.addEventListener('mouseup', cancel);
+                list.addEventListener('mouseleave', cancel);
+                list.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-fb-player]')) e.preventDefault(); });
+            })();
             document.getElementById('closeWasteBtn').addEventListener('click', () => { document.getElementById('wasteOverlay').style.display = 'none'; });
             document.getElementById('wasteOverlay').addEventListener('click', (e) => { if (e.target.id === 'wasteOverlay') e.target.style.display = 'none'; });
             document.getElementById('wasteSettingsBtn').addEventListener('click', () => {
