@@ -2514,10 +2514,14 @@
         #wrBody { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
         .wr-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8px; margin-top: 8px; flex: 1 1 auto; }
         .wr-tile { justify-content: center; }
-        .wr-tile { background: rgba(25,25,45,0.9); border: 3px solid #87879e; border-radius: 15px; padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+        .wr-tile { background: rgba(25,25,45,0.9); border: 3px solid #87879e; border-radius: 15px; padding: 8px 11px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
         .wr-tile .ico { font-size: 1.1em; }
         .wr-tile .val { font-size: 1.2em; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .wr-tile .lbl { font-size: 0.72em; color: #00f2fe; font-weight: 600; }
+        .wr-tile .lbl { font-size: 0.72em; color: #00f2fe; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .wr-podium { gap: 2px; }
+        .wr-podium .row { display: flex; align-items: center; gap: 6px; font-size: 0.8em; line-height: 1.35; }
+        .wr-podium .row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .wr-podium .row b { font-weight: 700; }
         .wr-tile .sub { font-size: 0.68em; color: #aaaaaa; line-height: 1.3; }
         .wr-empty { font-size: 0.85em; color: #87879e; text-align: center; padding: 30px 10px; }
         .wr-share { padding: 13px; border-radius: 10px; border: none; color: #fff; font: 700 1em 'Poppins', sans-serif; cursor: pointer; background: linear-gradient(45deg, rgb(127 0 5) 0%, rgb(117 36 36) 99%, rgb(81 10 10) 100%); box-shadow: 0 5px 15px rgba(0,0,0,0.4); flex-shrink: 0; }
@@ -4081,7 +4085,7 @@
             </div>
             <div id="wrBody"></div>
             <button type="button" class="wr-share" id="wrShareBtn">📤 Als Bild teilen</button>
-            <span class="wr-foot">Schätzung: 90 min pro Termin · 80 % duschen 3 min à 10 l/min · Wasser 10→38 °C · Enyaq 17 kWh/100 km · 800 kcal pro Abend</span>
+            <span class="wr-foot">Schätzung: 90 min pro Termin · 7 km pro Spieler · 80 % duschen 3 min à 10 l/min · Wasser 10→38 °C · Enyaq 17 kWh/100 km · 800 kcal pro Abend</span>
         </div>
     </div>
 
@@ -11415,6 +11419,7 @@
             let fbMoreOpen = false;
             let fbSaveTimer = null;
             let fbLongPressAt = 0;
+            let fbOrderFrozen = null;
 
             function fbData() {
                 if (!userSettings.football || typeof userSettings.football !== 'object') userSettings.football = {};
@@ -11509,15 +11514,25 @@
                 // Spieler
                 const sel = new Set(ses ? ses.p : []);
                 const order = fbYearStats(year, fbDate).counts;
-                const visible = f.players.filter(pl => !pl.hidden || sel.has(pl.id));
-                visible.sort((a, b) => (order[b.id] || 0) - (order[a.id] || 0) || a.name.localeCompare(b.name, 'de'));
+                const shownCount = (pl) => (order[pl.id] || 0) + (sel.has(pl.id) && status === 'played' ? 1 : 0);
+                let visible = f.players.filter(pl => !pl.hidden || sel.has(pl.id));
+                // Nach der angezeigten Häufigkeit sortieren. Während man auf einem Datum
+                // Namen antippt, bleibt die Reihenfolge stehen (sonst springen die Zeilen).
+                const frozen = fbOrderFrozen && fbOrderFrozen.date === fbDate
+                    && fbOrderFrozen.ids.length === visible.length && visible.every(pl => fbOrderFrozen.ids.includes(pl.id));
+                if (frozen) {
+                    visible.sort((a, b) => fbOrderFrozen.ids.indexOf(a.id) - fbOrderFrozen.ids.indexOf(b.id));
+                } else {
+                    visible.sort((a, b) => shownCount(b) - shownCount(a) || a.name.localeCompare(b.name, 'de'));
+                    fbOrderFrozen = { date: fbDate, ids: visible.map(pl => pl.id) };
+                }
                 const playersEl = document.getElementById('fbPlayers');
                 if (!visible.length) {
                     playersEl.innerHTML = '<div class="fb-empty">Noch keine Spieler. Tippe auf „+ Spieler hinzufügen“ – mehrere Namen gehen mit Komma.</div>';
                 } else {
                     playersEl.innerHTML = visible.map(pl => {
                         const on = sel.has(pl.id);
-                        const cnt = (order[pl.id] || 0) + (on && status === 'played' ? 1 : 0);
+                        const cnt = shownCount(pl);
                         return `<button type="button" class="fb-player${on ? ' is-on' : ''}" data-fb-player="${escapeHtml(pl.id)}" aria-pressed="${on}"><span class="box">${on ? '✓' : ''}</span><span class="name">${escapeHtml(pl.name)}</span><span class="cnt">${cnt}×</span></button>`;
                     }).join('');
                 }
@@ -11605,12 +11620,13 @@
                 document.getElementById('quickMenuOverlay').style.display = 'none';
                 fbDate = fbLatestThursday();
                 fbMoreOpen = false;
+                fbOrderFrozen = null;
                 document.getElementById('fbSaved').textContent = '';
                 renderFootball();
                 document.getElementById('footballOverlay').style.display = 'flex';
             }
             // ====== Fußball-Wrapped ======
-            const WR = { minutes: 90, showerShare: 0.8, showerMin: 3, litersPerMin: 10, deltaT: 28, kwhPer100km: 17, kcalPerGame: 800, tubLiters: 150, pizzaKcal: 900 };
+            const WR = { kmPerGame: 7, minutes: 90, showerShare: 0.8, showerMin: 3, litersPerMin: 10, deltaT: 28, kwhPer100km: 17, kcalPerGame: 800, tubLiters: 150, pizzaKcal: 900 };
             const fmtInt = (n) => Math.round(n).toLocaleString('de-DE');
             const fmtDec = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -11636,7 +11652,16 @@
                     bestMe = Math.max(bestMe, runMe);
                     prev = iso; prevMe = meThere;
                 });
+                const playerCounts = {};
+                played.forEach(([, x]) => (x.p || []).forEach(id => { playerCounts[id] = (playerCounts[id] || 0) + 1; }));
+                const top = Object.entries(playerCounts)
+                    .map(([id, n]) => ({ n, name: (f.players.find(pl => pl.id === id) || {}).name }))
+                    .filter(x => x.name)
+                    .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'de'))
+                    .slice(0, 3);
+                const teamKm = totalPeople * WR.kmPerGame;
                 return {
+                    top, teamKm, myKm: meGames * WR.kmPerGame,
                     year, recorded: entries.length, played: played.length, off,
                     quote: entries.length ? Math.round(played.length / entries.length * 100) : 0,
                     avgPlayers: played.length ? totalPeople / played.length : 0,
@@ -11647,10 +11672,20 @@
                     bestRun, bestMe
                 };
             }
+            // Straßenkilometer ab Neunkirchen (Saar), grob gerundet
+            const WR_PLACES = [['Saarbrücken', 25], ['Straßburg', 160], ['Paris', 380], ['Berlin', 720], ['Rom', 1250], ['Lissabon', 2200], ['Istanbul', 2500], ['Moskau', 2700]];
+            function wrDistanceText(km) {
+                let hit = null;
+                WR_PLACES.forEach(pl => { if (km >= pl[1]) hit = pl; });
+                return hit ? `≈ bis ${hit[0]}` : '';
+            }
             function fbWrappedTiles(st) {
                 const rec = st.record ? fbParse(st.record.iso) : null;
+                const medals = ['🥇', '🥈', '🥉'];
                 return [
+                    { ico: '🏆', lbl: 'Treueste', podium: st.top.map((t, i) => ({ medal: medals[i], name: t.name, n: t.n })) },
                     { ico: '👥', lbl: 'Ø Spieler', val: fmtDec(st.avgPlayers), sub: rec ? `Rekord: ${st.record.n} am ${pad2(rec.getDate())}.${pad2(rec.getMonth() + 1)}.` : '' },
+                    { ico: '🏃', lbl: 'Gelaufen (Team)', val: `${fmtInt(st.teamKm)} km`, sub: `du: ${fmtInt(st.myKm)} km${wrDistanceText(st.teamKm) ? ' · ' + wrDistanceText(st.teamKm) : ''}` },
                     { ico: '⏱️', lbl: 'Minuten gespielt', val: fmtInt(st.minutes), sub: `davon du: ${fmtInt(st.myMinutes)} min` },
                     { ico: '🚿', lbl: 'Duschwasser', val: `${fmtInt(st.liters)} l`, sub: `≈ ${fmtInt(st.tubs)} Badewannen` },
                     { ico: '⚡', lbl: 'Warmwasser', val: `${fmtInt(st.kwh)} kWh`, sub: `≈ ${fmtInt(st.km)} km im Enyaq` },
@@ -11672,7 +11707,9 @@
                 } else {
                     share.disabled = false;
                     body.innerHTML = `<div class="wr-hero"><span class="big">${st.played}×</span><span class="txt">gekickt in ${year}<small>${st.off} ausgefallen · ${st.quote} % der Donnerstage</small></span></div>
-                        <div class="wr-grid">${fbWrappedTiles(st).map(t => `<div class="wr-tile"><span class="ico">${t.ico}</span><span class="val">${t.val}</span><span class="lbl">${t.lbl}</span><span class="sub">${t.sub}</span></div>`).join('')}</div>`;
+                        <div class="wr-grid">${fbWrappedTiles(st).map(t => t.podium
+                            ? `<div class="wr-tile wr-podium"><span class="lbl">${t.ico} ${t.lbl}</span>${t.podium.length ? t.podium.map(r => `<span class="row"><span>${r.medal}</span><span class="nm">${escapeHtml(r.name)}</span><b>${r.n}×</b></span>`).join('') : '<span class="sub">noch keine Mitspieler</span>'}</div>`
+                            : `<div class="wr-tile"><span class="lbl">${t.ico} ${t.lbl}</span><span class="val">${t.val}</span><span class="sub">${t.sub}</span></div>`).join('')}</div>`;
                 }
                 document.getElementById('fbWrappedOverlay').style.display = 'flex';
             }
@@ -11693,7 +11730,7 @@
             }
             async function fbWrappedImage(st) {
                 try { await Promise.all([document.fonts.load('700 60px Poppins'), document.fonts.load('500 30px Poppins')]); } catch (e) { /* Fallback-Schrift */ }
-                const W = 1080, H = 1350, P = 64;
+                const W = 1080, H = 1540, P = 64;
                 const c = document.createElement('canvas');
                 c.width = W; c.height = H;
                 const ctx = c.getContext('2d');
@@ -11724,19 +11761,34 @@
 
                 // Kacheln
                 const tiles = fbWrappedTiles(st);
-                const gap = 28, tw = (W - 2 * P - gap) / 2, th = 230, ty0 = hy + hh + 36;
+                const gap = 24, tw = (W - 2 * P - gap) / 2, th = 216, ty0 = hy + hh + 32;
                 tiles.forEach((t, i) => {
                     const x = P + (i % 2) * (tw + gap), y = ty0 + Math.floor(i / 2) * (th + gap);
                     ctx.fillStyle = 'rgba(25,25,45,0.95)'; wrRoundRect(ctx, x, y, tw, th, 32); ctx.fill();
                     ctx.lineWidth = 6; ctx.strokeStyle = '#87879e'; ctx.stroke();
-                    ctx.font = '44px sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(t.ico, x + 34, y + 70);
-                    wrFit(ctx, t.val, tw - 68, 64, 700); ctx.fillStyle = '#ffffff'; ctx.fillText(t.val, x + 34, y + 142);
-                    ctx.font = '600 30px Poppins, sans-serif'; ctx.fillStyle = '#00f2fe'; ctx.fillText(t.lbl, x + 34, y + 182);
-                    wrFit(ctx, t.sub, tw - 68, 26, 500); ctx.fillStyle = '#aaaaaa'; ctx.fillText(t.sub, x + 34, y + 214);
+                    ctx.font = '600 32px Poppins, sans-serif'; ctx.fillStyle = '#00f2fe';
+                    ctx.fillText(`${t.ico} ${t.lbl}`, x + 34, y + 60);
+                    if (t.podium) {
+                        if (!t.podium.length) {
+                            ctx.font = '500 28px Poppins, sans-serif'; ctx.fillStyle = '#aaaaaa'; ctx.fillText('noch keine Mitspieler', x + 34, y + 120);
+                        }
+                        t.podium.forEach((r, k) => {
+                            const ry = y + 112 + k * 40;
+                            ctx.font = '30px sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(r.medal, x + 34, ry);
+                            const cnt = `${r.n}×`;
+                            ctx.font = '700 32px Poppins, sans-serif';
+                            const cw = ctx.measureText(cnt).width;
+                            ctx.fillText(cnt, x + tw - 34 - cw, ry);
+                            wrFit(ctx, r.name, tw - 34 - 82 - cw - 16, 32, 600); ctx.fillStyle = '#ffffff'; ctx.fillText(r.name, x + 82, ry);
+                        });
+                        return;
+                    }
+                    wrFit(ctx, t.val, tw - 68, 64, 700); ctx.fillStyle = '#ffffff'; ctx.fillText(t.val, x + 34, y + 136);
+                    wrFit(ctx, t.sub, tw - 68, 28, 500); ctx.fillStyle = '#aaaaaa'; ctx.fillText(t.sub, x + 34, y + 182);
                 });
 
                 ctx.font = '500 22px Poppins, sans-serif'; ctx.fillStyle = '#6f6f88'; ctx.textAlign = 'center';
-                ctx.fillText('Schätzung: 90 min pro Termin · 80 % duschen 3 min à 10 l/min', W / 2, H - 66);
+                ctx.fillText('Schätzung: 90 min pro Termin · 7 km pro Spieler · 80 % duschen 3 min à 10 l/min', W / 2, H - 66);
                 ctx.fillText('Wasser 10 → 38 °C · Enyaq 17 kWh/100 km · 800 kcal pro Abend', W / 2, H - 34);
                 ctx.textAlign = 'left';
                 return await new Promise(res => c.toBlob(res, 'image/png'));
