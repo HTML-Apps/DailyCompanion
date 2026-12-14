@@ -27,7 +27,7 @@
     <!-- ====== ENDE: Flatpickr Bibliotheken ====== -->
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800;1,900&display=swap');
         
 
         body {
@@ -2527,6 +2527,42 @@
         .wr-share { padding: 13px; border-radius: 10px; border: none; color: #fff; font: 700 1em 'Poppins', sans-serif; cursor: pointer; background: linear-gradient(45deg, rgb(127 0 5) 0%, rgb(117 36 36) 99%, rgb(81 10 10) 100%); box-shadow: 0 5px 15px rgba(0,0,0,0.4); flex-shrink: 0; }
         .wr-share:disabled { opacity: 0.5; cursor: default; }
         .wr-foot { font-size: 0.62em; color: #6f6f88; text-align: center; line-height: 1.35; }
+        /* ====== McFit / Gym-Wrapped (McFit-Gelb auf Schiefer) ====== */
+        #gymPopup {
+            width: 98%; max-width: none; min-height: 0; height: 99vh; height: 99dvh; max-height: none; overflow-y: auto;
+            display: flex; flex-direction: column; padding: 0; gap: 0; background: #232d38; border-color: #2f3b48; color: #fff;
+        }
+        #gymPopup .close-btn { color: #232d38; }
+        .gym-hero { position: relative; overflow: hidden; flex-shrink: 0; padding: 20px 18px 16px; color: #232d38; background: linear-gradient(135deg, #fff200 0%, #ffd400 55%, #f5b400 100%); }
+        .gym-hero-deco { position: absolute; right: -50px; top: -30px; width: 210px; height: 240px; background: rgba(255,255,255,0.22); transform: skewX(-18deg); pointer-events: none; }
+        .gym-kicker { position: relative; font: 700 0.95em 'Barlow Condensed', sans-serif; letter-spacing: 3px; text-transform: uppercase; opacity: 0.85; }
+        .gym-title { position: relative; display: flex; align-items: center; gap: 10px; padding-right: 36px; }
+        .gym-title > span:first-child { font: italic 900 2.3em/0.95 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+        .gym-year-nav { display: flex; gap: 4px; }
+        .gym-year-nav button { width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid rgba(35,45,56,0.45); background: transparent; color: #232d38; font-size: 1em; font-weight: 700; cursor: pointer; padding: 0; }
+        .gym-year-nav button:disabled { opacity: 0.25; cursor: default; }
+        .gym-big { position: relative; display: flex; align-items: flex-end; gap: 10px; margin-top: 10px; }
+        .gym-big .num { font: italic 900 5.4em/0.82 'Barlow Condensed', sans-serif; }
+        .gym-big .lbl { display: flex; flex-direction: column; font: italic 800 1.4em/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; padding-bottom: 4px; }
+        .gym-big .lbl small { font: normal 600 0.7em 'Barlow Condensed', sans-serif; letter-spacing: 1px; }
+        .gym-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 16px 6px; flex: 1 1 auto; grid-auto-rows: 1fr; }
+        .gym-tile { background: #2c3845; border-left: 4px solid #ffe500; padding: 8px 10px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+        .gym-tile .lbl { font-size: 0.66em; color: #c4cbd3; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .gym-tile .val { font: italic 800 1.7em/1.05 'Barlow Condensed', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .gym-tile .sub { font-size: 0.64em; color: #a3adb8; line-height: 1.3; }
+        .gym-months-wrap { padding: 4px 16px 8px; flex-shrink: 0; }
+        .gym-cap { font-size: 0.66em; color: #c4cbd3; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .gym-months { display: flex; gap: 4px; height: 86px; align-items: flex-end; }
+        .gym-months > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 100%; }
+        .gym-months .n { font-size: 0.55em; color: #c4cbd3; }
+        .gym-months .bar { width: 100%; background: #ffe500; transform: skewX(-8deg); min-height: 2px; }
+        .gym-months .bar.top { background: #ffffff; }
+        .gym-months .bar.zero { background: #3a4757; }
+        .gym-months .m { font-size: 0.55em; color: #8d98a5; }
+        .gym-share { margin: 0 16px 8px; padding: 13px; border-radius: 10px; border: none; background: linear-gradient(135deg, #fff200 0%, #ffd400 60%, #f5b400 100%); color: #232d38; font: italic 800 1.25em 'Barlow Condensed', sans-serif; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; flex-shrink: 0; }
+        .gym-share:disabled { opacity: 0.5; cursor: default; }
+        .gym-foot { font-size: 0.6em; color: #7d8894; text-align: center; padding: 0 16px 12px; line-height: 1.35; flex-shrink: 0; }
+
         .fb-saved { font-size: 0.7em; color: #87879e; text-align: center; margin-top: auto; min-height: 1.2em; flex-shrink: 0; }
         .waste-sub { font-size: 0.75em; color: #87879e; }
         .waste-duty {
@@ -3671,7 +3707,7 @@
             
                 <div class="quick-menu-grid">
                     <p id="closeAllOverlaysBtn" style="padding: 0px; margin: 0px; font-family: Poppins; font-weight: bold; cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='#00f2fe'" onmouseout="this.style.color='white'">Schnellzugriff</p>
-                    <button class="quick-menu-btn" data-target="sleepTimeLabel" data-overlay="sleepAnalysisOverlay">😴 Schlafanalyse</button>
+                    <button class="quick-menu-btn" id="openGymBtn">🏋🏻 McFit</button>
                     <button class="quick-menu-btn" id="openFootballBtn">⚽ Fußball</button>
                     <button class="quick-menu-btn" data-target="openExpenseTrigger" data-overlay="expenseOverlay">💶 Ausgabentracker</button>
                     <button type="button" id="openExpenseTrigger" hidden aria-hidden="true"></button>
@@ -4086,6 +4122,26 @@
             <div id="wrBody"></div>
             <button type="button" class="wr-share" id="wrShareBtn">📤 Als Bild teilen</button>
             <span class="wr-foot">Schätzung: 90 min pro Termin · 7 km pro Spieler · 80 % duschen 3 min à 10 l/min · Wasser 10→38 °C · Enyaq 17 kWh/100 km · 800 kcal pro Abend</span>
+        </div>
+    </div>
+
+    <!-- McFit / Gym-Wrapped 🏋🏻 -->
+    <div class="overlay" id="gymOverlay">
+        <div class="popup" id="gymPopup">
+            <span class="close-btn" id="closeGymBtn">&times;</span>
+            <div class="gym-hero">
+                <div class="gym-hero-deco" aria-hidden="true"></div>
+                <span class="gym-kicker">Deine McFit-Besuche</span>
+                <div class="gym-title"><span id="gymTitle">Gym Wrapped</span><span class="gym-year-nav"><button type="button" id="gymPrevYear" aria-label="Vorheriges Jahr">‹</button><button type="button" id="gymNextYear" aria-label="Nächstes Jahr">›</button></span></div>
+                <div class="gym-big"><span class="num" id="gymVisits">–</span><span class="lbl">Besuche<small id="gymPerWeek"></small></span></div>
+            </div>
+            <div class="gym-tiles" id="gymTiles"></div>
+            <div class="gym-months-wrap">
+                <span class="gym-cap">Besuche pro Monat</span>
+                <div class="gym-months" id="gymMonths"></div>
+            </div>
+            <button type="button" class="gym-share" id="gymShareBtn">📤 Als Bild teilen</button>
+            <span class="gym-foot">Gezählt: Tage mit 🏋🏻 · Schätzung: 5 min duschen à 10 l/min · Wasser 10→38 °C · Enyaq ≈ 1.965 kg, 17 kWh/100 km</span>
         </div>
     </div>
 
@@ -11829,6 +11885,217 @@
             document.getElementById('fbWrappedOverlay').addEventListener('click', (e) => { if (e.target.id === 'fbWrappedOverlay') e.target.style.display = 'none'; });
 
             document.getElementById('openFootballBtn').addEventListener('click', openFootballPopup);
+
+            // ====== McFit / Gym-Wrapped ======
+            const GYM = { sport: 'Fitnessstudio', showerMin: 5, litersPerMin: 10, deltaT: 28, kwhPer100km: 17, enyaqKg: 1965, tubLiters: 150 };
+            const GYM_DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+            let gymEntries = null;
+            let gymYear = new Date().getFullYear();
+            let gymCurrent = null;
+
+            function gymIsoWeekKey(dt) {
+                const t = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()));
+                const day = t.getUTCDay() || 7;
+                t.setUTCDate(t.getUTCDate() + 4 - day);
+                const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+                return t.getUTCFullYear() * 100 + Math.ceil(((t - y0) / 86400000 + 1) / 7);
+            }
+            function gymWorkoutStats(year) {
+                // Bewegtes Gewicht aus der Satz-Historie (nur kg-Übungen)
+                const exs = (typeof fitnessExercises !== 'undefined' && Array.isArray(fitnessExercises)) ? fitnessExercises : [];
+                const hist = (typeof fitnessHistory !== 'undefined' && fitnessHistory) ? fitnessHistory : {};
+                let kg = 0, sets = 0, firstLog = null;
+                let best = null;
+                exs.forEach(ex => {
+                    if ((ex.unit || 'kg') !== 'kg') return;
+                    const sessions = (hist[ex.id] || []).filter(x => x && x.d && x.d.startsWith(String(year)) && x.s && x.s.length);
+                    sessions.forEach(x => {
+                        if (!firstLog || x.d < firstLog) firstLog = x.d;
+                        x.s.forEach(st => { kg += (Number(st.r) || 0) * (Number(st.w) || 0); sets++; });
+                    });
+                    // Fortschritt: erstes vs. bestes Top-Gewicht im Jahr, sonst Start → Bestwert
+                    let from, to, scope;
+                    if (sessions.length >= 2) {
+                        const tops = sessions.map(x => Math.max(...x.s.map(st => Number(st.w) || 0)));
+                        from = tops[0]; to = Math.max(...tops); scope = 'year';
+                    } else {
+                        from = parseFloat(ex.startWeight) || 0;
+                        to = ex.maxWeight !== undefined ? Number(ex.maxWeight) : from; scope = 'start';
+                    }
+                    if (from > 0 && to > from) {
+                        const pct = (to - from) / from * 100;
+                        if (!best || pct > best.pct) best = { pct, name: ex.name, from, to, scope };
+                    }
+                });
+                return { kg, sets, firstLog, best };
+            }
+            function gymStats(year) {
+                const visits = (gymEntries || []).filter(e => e.dateObj.getFullYear() === year
+                    && Array.isArray(e.selectedSports) && e.selectedSports.includes(GYM.sport));
+                const now = new Date();
+                const yearStart = new Date(year, 0, 1);
+                const yearEnd = year === now.getFullYear() ? now : new Date(year, 11, 31);
+                const weeks = Math.max(1, (yearEnd - yearStart) / (7 * 86400000));
+                const months = Array(12).fill(0);
+                const days = Array(7).fill(0);
+                const weekSet = new Set();
+                visits.forEach(e => { months[e.dateObj.getMonth()]++; days[e.dateObj.getDay()]++; weekSet.add(gymIsoWeekKey(e.dateObj)); });
+                // Längste Serie: aufeinanderfolgende Kalenderwochen mit mind. 1 Besuch
+                const sortedWeeks = [...weekSet].sort((a, b) => a - b);
+                let bestRun = 0, run = 0, prevMonday = null;
+                sortedWeeks.forEach(k => {
+                    const e = visits.find(v => gymIsoWeekKey(v.dateObj) === k).dateObj;
+                    const monday = new Date(e.getFullYear(), e.getMonth(), e.getDate() - ((e.getDay() + 6) % 7));
+                    run = prevMonday && Math.round((monday - prevMonday) / 86400000) === 7 ? run + 1 : 1;
+                    bestRun = Math.max(bestRun, run);
+                    prevMonday = monday;
+                });
+                const favIdx = days.indexOf(Math.max(...days));
+                const liters = visits.length * GYM.showerMin * GYM.litersPerMin;
+                const kwh = liters * GYM.deltaT * 1.163 / 1000;
+                return {
+                    year, visits: visits.length, perWeek: visits.length / weeks, months, bestRun,
+                    favDay: visits.length ? GYM_DAYS[favIdx] : '–', favCount: days[favIdx] || 0,
+                    liters, tubs: liters / GYM.tubLiters, kwh, km: kwh / GYM.kwhPer100km * 100,
+                    work: gymWorkoutStats(year)
+                };
+            }
+            function gymTiles(st) {
+                const w = st.work;
+                const dd = (iso) => { const [, m, d] = iso.split('-'); return `${d}.${m}.`; };
+                const tons = w.kg >= 10000 ? `${fmtInt(w.kg / 1000)} t` : `${fmtInt(w.kg)} kg`;
+                return [
+                    { lbl: '🏋️ Bewegt', val: w.kg ? tons : '–', sub: w.kg ? `≈ ${fmtDec(w.kg / GYM.enyaqKg)} Enyaqs${w.firstLog ? ' · seit ' + dd(w.firstLog) : ''}` : 'per Satz-Kästchen im Workout-Plan' },
+                    { lbl: '📈 Fortschritt', val: w.best ? `+${fmtInt(w.best.pct)} %` : '–', sub: w.best ? `${w.best.name} ${fmtNum(w.best.from)} → ${fmtNum(w.best.to)} kg` : 'noch kein Vergleich' },
+                    { lbl: '🔥 Längste Serie', val: `${st.bestRun} Wo.`, sub: 'jede Woche im Studio' },
+                    { lbl: '📅 Lieblingstag', val: st.favDay, sub: st.favCount ? `${st.favCount} Besuche` : '' },
+                    { lbl: '🚿 Duschwasser', val: `${fmtInt(st.liters)} l`, sub: `≈ ${fmtInt(st.tubs)} Badewannen` },
+                    { lbl: '⚡ Warmwasser', val: `${fmtInt(st.kwh)} kWh`, sub: `≈ ${fmtInt(st.km)} km im Enyaq` }
+                ];
+            }
+            function fmtNum(v) { return String(Math.round(Number(v) * 100) / 100).replace('.', ','); }
+
+            function renderGym() {
+                const st = gymStats(gymYear);
+                gymCurrent = st;
+                const years = new Set((gymEntries || []).map(e => e.dateObj.getFullYear()));
+                document.getElementById('gymTitle').textContent = `Gym Wrapped ${gymYear}`;
+                document.getElementById('gymPrevYear').disabled = !years.has(gymYear - 1);
+                document.getElementById('gymNextYear').disabled = gymYear >= new Date().getFullYear();
+                document.getElementById('gymVisits').textContent = st.visits;
+                document.getElementById('gymPerWeek').textContent = `Ø ${fmtDec(st.perWeek)} pro Woche`;
+                document.getElementById('gymTiles').innerHTML = gymTiles(st).map(t =>
+                    `<div class="gym-tile"><span class="lbl">${t.lbl}</span><span class="val">${escapeHtml(String(t.val))}</span><span class="sub">${escapeHtml(t.sub)}</span></div>`).join('');
+                const mx = Math.max(1, ...st.months);
+                document.getElementById('gymMonths').innerHTML = st.months.map((m, i) =>
+                    `<div><span class="n">${m || ''}</span><div class="bar${m === 0 ? ' zero' : (m === mx ? ' top' : '')}" style="height:${Math.max(2, Math.round(m / mx * 58))}px"></div><span class="m">${'JFMAMJJASOND'[i]}</span></div>`).join('');
+                document.getElementById('gymShareBtn').disabled = !st.visits;
+            }
+            async function openGymPopup() {
+                if (!auth.currentUser) { alert('🔓 Bitte melden Sie sich an.'); return; }
+                document.getElementById('quickMenuOverlay').style.display = 'none';
+                gymYear = new Date().getFullYear();
+                document.getElementById('gymVisits').textContent = '…';
+                document.getElementById('gymOverlay').style.display = 'flex';
+                try {
+                    gymEntries = await loadReportEntries();
+                } catch (err) {
+                    console.error('McFit-Daten laden fehlgeschlagen:', err);
+                    gymEntries = [];
+                }
+                renderGym();
+            }
+
+            async function gymImage(st) {
+                try { await Promise.all([document.fonts.load('italic 900 80px "Barlow Condensed"'), document.fonts.load('italic 800 60px "Barlow Condensed"'), document.fonts.load('600 30px Poppins')]); } catch (e) { /* Fallback */ }
+                const W = 1080, H = 1540, P = 60;
+                const BC = '"Barlow Condensed", Poppins, sans-serif';
+                const c = document.createElement('canvas');
+                c.width = W; c.height = H;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#232d38'; ctx.fillRect(0, 0, W, H);
+                // Hero
+                const heroH = 470;
+                const g = ctx.createLinearGradient(0, 0, W, heroH);
+                g.addColorStop(0, '#fff200'); g.addColorStop(0.55, '#ffd400'); g.addColorStop(1, '#f5b400');
+                ctx.fillStyle = g; ctx.fillRect(0, 0, W, heroH);
+                ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.22)';
+                ctx.beginPath(); ctx.moveTo(W - 330, 0); ctx.lineTo(W + 40, 0); ctx.lineTo(W - 80, heroH); ctx.lineTo(W - 450, heroH); ctx.closePath(); ctx.fill(); ctx.restore();
+                ctx.fillStyle = '#232d38';
+                ctx.font = `700 34px ${BC}`; ctx.globalAlpha = 0.85;
+                ctx.fillText('DEINE MCFIT-BESUCHE', P, 92); ctx.globalAlpha = 1;
+                let tfs = 104; ctx.font = `italic 900 ${tfs}px ${BC}`;
+                while (ctx.measureText(`GYM WRAPPED ${st.year}`).width > W - 2 * P && tfs > 50) { tfs -= 2; ctx.font = `italic 900 ${tfs}px ${BC}`; }
+                ctx.fillText(`GYM WRAPPED ${st.year}`, P, 190);
+                ctx.font = `italic 900 250px ${BC}`;
+                const num = String(st.visits);
+                ctx.fillText(num, P - 6, 420);
+                const nx = P + ctx.measureText(num).width + 24;
+                ctx.font = `italic 800 64px ${BC}`; ctx.fillText('BESUCHE', nx, 350);
+                ctx.font = `600 40px ${BC}`; ctx.fillText(`Ø ${fmtDec(st.perWeek)} PRO WOCHE`, nx, 400);
+                // Kacheln
+                const tiles = gymTiles(st);
+                const gap = 22, tw = (W - 2 * P - gap) / 2, th = 196, y0 = heroH + 40;
+                tiles.forEach((t, i) => {
+                    const x = P + (i % 2) * (tw + gap), y = y0 + Math.floor(i / 2) * (th + gap);
+                    ctx.fillStyle = '#2c3845'; ctx.fillRect(x, y, tw, th);
+                    ctx.fillStyle = '#ffe500'; ctx.fillRect(x, y, 9, th);
+                    ctx.fillStyle = '#c4cbd3'; ctx.font = '600 28px Poppins, sans-serif'; ctx.fillText(t.lbl.toUpperCase(), x + 34, y + 54);
+                    ctx.fillStyle = '#ffffff';
+                    let fs = 84; ctx.font = `italic 800 ${fs}px ${BC}`;
+                    while (ctx.measureText(String(t.val)).width > tw - 60 && fs > 30) { fs -= 2; ctx.font = `italic 800 ${fs}px ${BC}`; }
+                    ctx.fillText(String(t.val), x + 34, y + 134);
+                    ctx.fillStyle = '#a3adb8'; wrFit(ctx, t.sub, tw - 60, 27, 500); ctx.fillText(t.sub, x + 34, y + 174);
+                });
+                // Monate
+                const my = y0 + 3 * (th + gap) + 30;
+                ctx.fillStyle = '#c4cbd3'; ctx.font = '600 28px Poppins, sans-serif'; ctx.fillText('BESUCHE PRO MONAT', P, my);
+                const mx = Math.max(1, ...st.months);
+                const bw = (W - 2 * P - 11 * 12) / 12, baseY = my + 200;
+                st.months.forEach((m, i) => {
+                    const x = P + i * (bw + 12), h = Math.max(4, Math.round(m / mx * 140));
+                    ctx.fillStyle = m === 0 ? '#3a4757' : (m === mx ? '#ffffff' : '#ffe500');
+                    ctx.beginPath(); ctx.moveTo(x + 10, baseY - h); ctx.lineTo(x + bw + 10, baseY - h); ctx.lineTo(x + bw, baseY); ctx.lineTo(x, baseY); ctx.closePath(); ctx.fill();
+                    ctx.textAlign = 'center';
+                    if (m) { ctx.fillStyle = '#c4cbd3'; ctx.font = '600 24px Poppins, sans-serif'; ctx.fillText(String(m), x + bw / 2 + 5, baseY - h - 10); }
+                    ctx.fillStyle = '#8d98a5'; ctx.font = '600 24px Poppins, sans-serif'; ctx.fillText('JFMAMJJASOND'[i], x + bw / 2, baseY + 32);
+                    ctx.textAlign = 'left';
+                });
+                ctx.fillStyle = '#7d8894'; ctx.font = '500 22px Poppins, sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('Schätzung: 5 min duschen à 10 l/min · Wasser 10 → 38 °C · Enyaq ≈ 1.965 kg, 17 kWh/100 km', W / 2, H - 36);
+                ctx.textAlign = 'left';
+                return await new Promise(res => c.toBlob(res, 'image/png'));
+            }
+            async function shareGym() {
+                if (!gymCurrent || !gymCurrent.visits) return;
+                const btn = document.getElementById('gymShareBtn');
+                const label = btn.textContent;
+                btn.disabled = true; btn.textContent = 'Bild wird erstellt …';
+                try {
+                    const blob = await gymImage(gymCurrent);
+                    const file = new File([blob], `gym-wrapped-${gymCurrent.year}.png`, { type: 'image/png' });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        try { await navigator.share({ files: [file], title: `Gym Wrapped ${gymCurrent.year}`, text: `🏋🏻 Mein Gym-Jahr ${gymCurrent.year}` }); }
+                        catch (err) { if (err && err.name !== 'AbortError') throw err; }
+                    } else {
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(blob); a.download = file.name;
+                        document.body.appendChild(a); a.click(); a.remove();
+                        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+                    }
+                } catch (err) {
+                    console.error('Gym-Wrapped teilen fehlgeschlagen:', err);
+                    alert('Das Bild konnte nicht geteilt werden.');
+                } finally {
+                    btn.textContent = label; btn.disabled = false;
+                }
+            }
+            document.getElementById('openGymBtn').addEventListener('click', openGymPopup);
+            document.getElementById('closeGymBtn').addEventListener('click', () => { document.getElementById('gymOverlay').style.display = 'none'; });
+            document.getElementById('gymOverlay').addEventListener('click', (e) => { if (e.target.id === 'gymOverlay') e.target.style.display = 'none'; });
+            document.getElementById('gymPrevYear').addEventListener('click', () => { gymYear--; renderGym(); });
+            document.getElementById('gymNextYear').addEventListener('click', () => { if (gymYear < new Date().getFullYear()) { gymYear++; renderGym(); } });
+            document.getElementById('gymShareBtn').addEventListener('click', shareGym);
             document.getElementById('closeFootballBtn').addEventListener('click', () => { document.getElementById('footballOverlay').style.display = 'none'; });
             document.getElementById('footballOverlay').addEventListener('click', (e) => { if (e.target.id === 'footballOverlay') e.target.style.display = 'none'; });
             document.getElementById('fbPrev').addEventListener('click', () => { fbDate = fbShift(fbDate, -7); fbMoreOpen = false; renderFootball(); });
