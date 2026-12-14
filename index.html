@@ -4141,7 +4141,7 @@
                 <div class="gym-months" id="gymMonths"></div>
             </div>
             <button type="button" class="gym-share" id="gymShareBtn">📤 Als Bild teilen</button>
-            <span class="gym-foot">Gezählt: Tage mit 🏋🏻 · Schätzung: 5 min duschen à 10 l/min · Wasser 10→38 °C · Enyaq ≈ 1.965 kg, 17 kWh/100 km</span>
+            <span class="gym-foot">Gezählt: Tage mit 🏋🏻 · Schätzung: 3 min duschen à 10 l/min · Wasser 10→38 °C · Enyaq ≈ 1.965 kg, 17 kWh/100 km</span>
         </div>
     </div>
 
@@ -11887,7 +11887,7 @@
             document.getElementById('openFootballBtn').addEventListener('click', openFootballPopup);
 
             // ====== McFit / Gym-Wrapped ======
-            const GYM = { sport: 'Fitnessstudio', showerMin: 5, litersPerMin: 10, deltaT: 28, kwhPer100km: 17, enyaqKg: 1965, tubLiters: 150 };
+            const GYM = { sport: 'Fitnessstudio', showerMin: 3, litersPerMin: 10, deltaT: 28, kwhPer100km: 17, enyaqKg: 1965, tubLiters: 150 };
             const GYM_DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
             let gymEntries = null;
             let gymYear = new Date().getFullYear();
@@ -12062,7 +12062,7 @@
                     ctx.textAlign = 'left';
                 });
                 ctx.fillStyle = '#7d8894'; ctx.font = '500 22px Poppins, sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText('Schätzung: 5 min duschen à 10 l/min · Wasser 10 → 38 °C · Enyaq ≈ 1.965 kg, 17 kWh/100 km', W / 2, H - 36);
+                ctx.fillText('Schätzung: 3 min duschen à 10 l/min · Wasser 10 → 38 °C · Enyaq ≈ 1.965 kg, 17 kWh/100 km', W / 2, H - 36);
                 ctx.textAlign = 'left';
                 return await new Promise(res => c.toBlob(res, 'image/png'));
             }
