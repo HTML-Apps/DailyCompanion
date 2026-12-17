@@ -2563,6 +2563,47 @@
         .gym-share:disabled { opacity: 0.5; cursor: default; }
         .gym-foot { font-size: 0.6em; color: #7d8894; text-align: center; padding: 0 16px 12px; line-height: 1.35; flex-shrink: 0; }
 
+        /* ====== Abrechnung NK ====== */
+        #nkPopup { width: 98%; max-width: none; min-height: 0; height: 99vh; height: 99dvh; max-height: none; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 20px 14px 12px; }
+        #nkPopup h2 { margin: 0 !important; font-size: 1.45em; }
+        .nk-provider { align-self: flex-start; background: none; border: none; padding: 0; color: #87879e; font: 400 0.75em 'Poppins', sans-serif; cursor: pointer; text-align: left; }
+        .nk-provider b { color: #00f2fe; font-weight: 600; }
+        .nk-open { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 10px 12px; background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.45); flex-shrink: 0; }
+        .nk-open.is-clear { background: rgba(76,217,123,0.1); border-color: rgba(76,217,123,0.45); }
+        .nk-open-txt { flex: 1; display: flex; flex-direction: column; }
+        .nk-open-txt span { font-size: 0.72em; color: #ffb3b3; }
+        .nk-open.is-clear .nk-open-txt span { color: #a6efc0; }
+        .nk-open-txt b { font-size: 1.7em; line-height: 1.1; }
+        .nk-paid-all { padding: 9px 12px; border-radius: 10px; border: none; color: #fff; font: 700 0.78em 'Poppins', sans-serif; cursor: pointer; background: linear-gradient(45deg, rgb(127 0 5) 0%, rgb(117 36 36) 99%, rgb(81 10 10) 100%); box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
+        .nk-paid-all[hidden] { display: none; }
+        .nk-entry { background: #2a2a4a; border: 1px solid #45456a; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+        .nk-entry-row { display: flex; gap: 8px; align-items: center; }
+        .nk-amount { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 4px; border-bottom: 2px solid #00f2fe; padding: 2px 4px; }
+        .nk-amount input { flex: 1; min-width: 0; width: 100%; background: transparent; border: none; outline: none; color: #fff; font: 700 1.5em 'Poppins', sans-serif; padding: 0; }
+        .nk-amount input::placeholder { color: #5a5a7a; }
+        .nk-amount span { color: #87879e; }
+        .nk-date { position: relative; padding: 7px 10px; border-radius: 9px; background: #19192d; border: 1px solid #45456a; font-size: 0.78em; white-space: nowrap; cursor: pointer; }
+        .nk-date input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+        .nk-add { width: 44px; height: 40px; border-radius: 10px; border: none; color: #fff; font-size: 1.3em; font-weight: 700; cursor: pointer; flex-shrink: 0; background: linear-gradient(45deg, rgb(127 0 5) 0%, rgb(117 36 36) 99%, rgb(81 10 10) 100%); box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
+        .nk-cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 0 10px; }
+        .nk-cats::-webkit-scrollbar { display: none; }
+        .nk-cats button { flex: 0 0 auto; padding: 7px 11px; border-radius: 50px; border: none; font: 600 0.76em 'Poppins', sans-serif; white-space: nowrap; cursor: pointer; }
+        .nk-hint { font-size: 0.66em; color: #87879e; }
+        .nk-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
+        .nk-month { display: flex; justify-content: space-between; align-items: baseline; color: #00f2fe; font-size: 0.74em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 10px 0 2px; }
+        .nk-month small { text-transform: none; letter-spacing: 0; color: #87879e; font-weight: 500; font-size: 1em; }
+        .nk-row { display: flex; align-items: center; gap: 9px; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        .nk-ico { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 0.85em; flex-shrink: 0; }
+        .nk-row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+        .nk-row-txt b { font-size: 0.84em; font-weight: 600; }
+        .nk-row-txt span { font-size: 0.66em; color: #87879e; }
+        .nk-amt { font-weight: 700; font-size: 0.9em; white-space: nowrap; }
+        .nk-amt.neg { color: #4cd97b; }
+        .nk-st { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: 700; cursor: pointer; flex-shrink: 0; padding: 0; box-sizing: border-box; }
+        .nk-st.paid { background: rgba(76,217,123,0.15); color: #4cd97b; border: none; }
+        .nk-st.open { background: transparent; color: #ff6b6b; border: 1.5px solid #ff6b6b; font-size: 0.72em; }
+        .nk-foot { font-size: 0.68em; color: #87879e; text-align: center; flex-shrink: 0; }
+
         .fb-saved { font-size: 0.7em; color: #87879e; text-align: center; margin-top: auto; min-height: 1.2em; flex-shrink: 0; }
         .waste-sub { font-size: 0.75em; color: #87879e; }
         .waste-duty {
@@ -3716,7 +3757,7 @@
                     <button class="quick-menu-btn" data-target="biologika-countdown" data-overlay="bloodValuesOverlay">🩸 Blutwerte</button>
                     <button class="quick-menu-btn" id="openRheumaReportBtn">📋 Rheuma-Bericht</button>
                     <button class="quick-menu-btn" data-target="openSearchBtn" data-overlay="searchOverlay">🔍 Notizsuche</button>
-                    <button class="quick-menu-btn" data-target="statsBtn" data-overlay="statsOverlay">📊 Statistiken</button>
+                    <button class="quick-menu-btn" id="openNkBtn">🧾 Abrechnung NK</button>
                     <button class="quick-menu-btn" onclick="exportDailyEntries(); document.getElementById('quickMenuOverlay').style.display='none';">💾 Datenexport</button>
                     <button class="quick-menu-btn" id="openWasteBtn">🗑️ Müllplan</button>
                 </div>
@@ -4142,6 +4183,32 @@
             </div>
             <button type="button" class="gym-share" id="gymShareBtn">📤 Als Bild teilen</button>
             <span class="gym-foot">Gezählt: Tage mit 🏋🏻 · Schätzung: 3 min duschen à 10 l/min · Wasser 10→38 °C · Enyaq ≈ 1.965 kg, 17 kWh/100 km</span>
+        </div>
+    </div>
+
+    <!-- Abrechnung NK (Strom & Wärmepumpe) 🧾 -->
+    <div class="overlay" id="nkOverlay">
+        <div class="popup" id="nkPopup">
+            <span class="close-btn" id="closeNkBtn">&times;</span>
+            <div style="display: flex; flex-direction: column; gap: 2px; padding-right: 40px;">
+                <h2>Abrechnung NK</h2>
+                <button type="button" class="nk-provider" id="nkProvider" aria-label="Anbieter ändern"></button>
+            </div>
+            <div class="nk-open" id="nkOpenCard">
+                <div class="nk-open-txt"><span id="nkOpenLbl">Offen bei Julia</span><b id="nkOpenSum">0,00 €</b></div>
+                <button type="button" class="nk-paid-all" id="nkPaidAll">Alles beglichen</button>
+            </div>
+            <div class="nk-entry">
+                <div class="nk-entry-row">
+                    <label class="nk-amount"><input type="text" id="nkAmount" inputmode="decimal" placeholder="0,00" autocomplete="off" aria-label="Betrag in Euro"><span>€</span></label>
+                    <label class="nk-date"><span id="nkDateLbl">📅 heute</span><input type="date" id="nkDate" aria-label="Datum"></label>
+                    <button type="button" class="nk-add" id="nkAdd" aria-label="Buchung hinzufügen">+</button>
+                </div>
+                <div class="nk-cats" id="nkCats"></div>
+                <span class="nk-hint" id="nkHint">Betrag wird aus der letzten Buchung der Kategorie vorgeschlagen</span>
+            </div>
+            <div class="nk-list" id="nkList"></div>
+            <span class="nk-foot" id="nkSaved">🔒 antippen = beglichen · lang drücken = löschen</span>
         </div>
     </div>
 
@@ -12096,6 +12163,225 @@
             document.getElementById('gymPrevYear').addEventListener('click', () => { gymYear--; renderGym(); });
             document.getElementById('gymNextYear').addEventListener('click', () => { if (gymYear < new Date().getFullYear()) { gymYear++; renderGym(); } });
             document.getElementById('gymShareBtn').addEventListener('click', shareGym);
+
+            // ====== Abrechnung NK (Haushaltsstrom & Wärmepumpe) ======
+            const NK_CATS = [
+                { id: 'strom', label: 'Strom', ico: '⚡', col: '#c9c9d6', bg: 'rgba(201,201,214,0.14)' },
+                { id: 'wp', label: 'WP', ico: '♨️', col: '#5fb4ff', bg: 'rgba(95,180,255,0.15)' },
+                { id: 'gutschrift', label: 'Gutschrift', ico: '↩', col: '#4cd97b', bg: 'rgba(76,217,123,0.15)', negative: true },
+                { id: 'forderung', label: 'Forderung', ico: '📄', col: '#7fd3f5', bg: 'rgba(127,211,245,0.15)' },
+                { id: 'gebuehr', label: 'Gebühr', ico: '⚠', col: '#f5a623', bg: 'rgba(245,166,35,0.15)' }
+            ];
+            const NK_MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+            // Übernahme aus „Nebenkosten-NK.xlsx“ (ohne GetYourGuide und Getränke)
+            const NK_SEED = 'KEW / varys|1|2025-01-02:60:s;2025-02-03:60:s;2025-02-10:160:w;2025-02-19:320:w;2025-03-03:60:s;2025-03-17:160:w;2025-04-01:60:s;2025-04-15:160:w;2025-05-05:60:s;2025-05-15:160:w;2025-06-03:60:s;2025-06-16:160:w;2025-07-02:60:s;2025-07-16:160:w;2025-07-22:17.86:g;2025-08-01:60:s;2025-08-15:175.07:w;2025-09-01:60:s;2025-09-15:175.07:w;2025-10-02:60:s;2025-10-15:175.07:w;2025-11-03:60:s;2025-11-17:175.07:w;2025-12-15:175.07:w;2026-01-02:56.69:s;2026-01-15:175.07:w;2026-02-02:61:s;2026-02-17:175.07:w;2026-03-02:61:s;2026-03-16:175.07:w;2026-04-01:61:s;2026-04-15:175.07:w;2026-05-02:61:s;2026-05-15:175.07:w;2026-06-02:61:s;2026-06-17:175.07:w;2026-07-23:-102.91:c;2026-07-23:-161.4:c'
+                + '#Vattenfall / varys|0|2026-08-01:63:s;2026-08-17:129.99:w;2026-09-01:63:s;2026-09-15:129.99:w;2026-10-01:63:s;2026-10-15:129.99:w;2026-11-03:100:s;2026-11-16:129.99:w'
+                + '#KEW / varys|0|2026-11-26:97.86:f';
+            const NK_SEED_CAT = { s: 'strom', w: 'wp', g: 'gebuehr', c: 'gutschrift', f: 'forderung' };
+            let nkCat = 'strom';
+            let nkSuggested = true;
+            let nkSaveTimer = null;
+            let nkLongAt = 0;
+
+            function nkData() {
+                if (!userSettings.nebenkosten || typeof userSettings.nebenkosten !== 'object') userSettings.nebenkosten = {};
+                const n = userSettings.nebenkosten;
+                if (!Array.isArray(n.entries)) {
+                    n.entries = [];
+                    let k = 0;
+                    NK_SEED.split('#').forEach(block => {
+                        const [prov, paid, rows] = block.split('|');
+                        rows.split(';').forEach(r => {
+                            const [d, amt, c] = r.split(':');
+                            n.entries.push({ id: `nk${Date.now().toString(36)}${k++}`, d, amt: Number(amt), cat: NK_SEED_CAT[c], paid: paid === '1', prov });
+                        });
+                    });
+                    n.provider = 'Vattenfall / varys';
+                    n.seeded = true;
+                    nkQueueSave();
+                }
+                if (!n.provider) n.provider = 'Vattenfall / varys';
+                return n;
+            }
+            const nkCatOf = (id) => NK_CATS.find(c => c.id === id) || NK_CATS[0];
+            const nkEur = (v) => `${v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+            const nkInput = (v) => Math.abs(v).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\./g, '');
+            function nkTodayIso() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+            function nkShortProv(p) { return String(p || '').split(/[\s/]/)[0]; }
+
+            function nkSuggest() {
+                if (!nkSuggested && document.getElementById('nkAmount').value.trim()) return;
+                const last = nkData().entries.filter(e => e.cat === nkCat).sort((a, b) => b.d.localeCompare(a.d))[0];
+                document.getElementById('nkAmount').value = last ? nkInput(last.amt) : '';
+                nkSuggested = true;
+            }
+            function nkUpdateDateLbl() {
+                const v = document.getElementById('nkDate').value;
+                const lbl = document.getElementById('nkDateLbl');
+                if (!v || v === nkTodayIso()) { lbl.textContent = '📅 heute'; return; }
+                const [, m, d] = v.split('-');
+                lbl.textContent = `📅 ${d}.${m}.`;
+            }
+            function renderNk() {
+                const n = nkData();
+                document.getElementById('nkProvider').innerHTML = `${escapeHtml(n.provider)} · <b>Anbieter ändern</b>`;
+                const open = n.entries.filter(e => !e.paid);
+                const openSum = open.reduce((a, e) => a + e.amt, 0);
+                const card = document.getElementById('nkOpenCard');
+                card.classList.toggle('is-clear', !open.length);
+                document.getElementById('nkOpenLbl').textContent = open.length ? `Offen bei Julia · ${open.length} Posten` : 'Julia hat alles beglichen';
+                document.getElementById('nkOpenSum').textContent = nkEur(openSum);
+                document.getElementById('nkPaidAll').hidden = !open.length;
+
+                document.getElementById('nkCats').innerHTML = NK_CATS.map(c => {
+                    const on = c.id === nkCat;
+                    return `<button type="button" data-nk-cat="${c.id}" aria-pressed="${on}" style="${on ? `background:${c.col};color:#0a0a1a;font-weight:700` : `background:${c.bg};color:${c.col}`}">${c.ico} ${c.label}</button>`;
+                }).join('');
+                document.getElementById('nkHint').textContent = nkCatOf(nkCat).negative
+                    ? 'Gutschrift: Betrag positiv eingeben, wird automatisch abgezogen'
+                    : 'Betrag wird aus der letzten Buchung der Kategorie vorgeschlagen';
+
+                const groups = new Map();
+                n.entries.slice().sort((a, b) => b.d.localeCompare(a.d) || (b.id > a.id ? 1 : -1)).forEach(e => {
+                    const key = e.d.slice(0, 7);
+                    if (!groups.has(key)) groups.set(key, []);
+                    groups.get(key).push(e);
+                });
+                // aktuellen Monat immer zeigen, auch wenn leer
+                const nowKey = nkTodayIso().slice(0, 7);
+                if (!groups.has(nowKey)) groups.set(nowKey, []);
+                const keys = [...groups.keys()].sort((a, b) => b.localeCompare(a));
+                document.getElementById('nkList').innerHTML = keys.map(key => {
+                    const list = groups.get(key);
+                    const [y, m] = key.split('-');
+                    const sum = list.reduce((a, e) => a + e.amt, 0);
+                    return `<div class="nk-month"><span>${NK_MONTHS[Number(m) - 1]} ${y}</span><small>${nkEur(sum)}</small></div>` + list.map(e => {
+                        const c = nkCatOf(e.cat);
+                        const [, mm, dd] = e.d.split('-');
+                        const prov = e.prov && e.prov !== n.provider ? ` · ${escapeHtml(nkShortProv(e.prov))}` : '';
+                        return `<div class="nk-row" data-nk-row="${e.id}">
+                            <span class="nk-ico" style="background:${c.bg};color:${c.col}">${c.ico}</span>
+                            <span class="nk-row-txt"><b>${c.label}</b><span>${dd}.${mm}.${prov}</span></span>
+                            <span class="nk-amt${e.amt < 0 ? ' neg' : ''}">${nkEur(e.amt)}</span>
+                            <button type="button" class="nk-st ${e.paid ? 'paid' : 'open'}" data-nk-toggle="${e.id}" aria-label="${e.paid ? 'Beglichen – als offen markieren' : 'Offen – als beglichen markieren'}">${e.paid ? '✓' : '🔒'}</button>
+                        </div>`;
+                    }).join('');
+                }).join('');
+            }
+            function nkQueueSave() {
+                clearTimeout(nkSaveTimer);
+                const el = document.getElementById('nkSaved');
+                if (el) el.textContent = '… speichert';
+                nkSaveTimer = setTimeout(nkSave, 500);
+            }
+            async function nkSave() {
+                const el = document.getElementById('nkSaved');
+                try {
+                    const nebenkosten = JSON.parse(JSON.stringify(userSettings.nebenkosten));
+                    try { await settingsDocRef().update({ nebenkosten }); }
+                    catch (err) { await settingsDocRef().set({ nebenkosten }, { merge: true }); }
+                    el.textContent = `✓ Gespeichert ${formatTime(new Date())} · lang drücken = löschen`;
+                } catch (err) {
+                    console.error('NK speichern fehlgeschlagen:', err);
+                    el.textContent = '⚠ Nicht gespeichert – bitte erneut versuchen';
+                }
+            }
+            function nkChanged() { renderNk(); nkQueueSave(); }
+            function nkAdd() {
+                const raw = document.getElementById('nkAmount').value.trim().replace(/\s|€/g, '');
+                const num = parseFloat(raw.includes(',') ? raw.replace(/\./g, '').replace(',', '.') : raw);
+                if (!isFinite(num) || num === 0) { document.getElementById('nkAmount').focus(); return; }
+                const c = nkCatOf(nkCat);
+                const amt = Math.round((c.negative ? -Math.abs(num) : num) * 100) / 100;
+                const n = nkData();
+                n.entries.push({ id: `nk${Date.now().toString(36)}`, d: document.getElementById('nkDate').value || nkTodayIso(), amt, cat: nkCat, paid: false, prov: n.provider });
+                if (navigator.vibrate) navigator.vibrate(12);
+                document.getElementById('nkAmount').value = '';
+                nkSuggested = true;
+                document.getElementById('nkDate').value = nkTodayIso();
+                nkUpdateDateLbl();
+                nkChanged();
+                nkSuggest();
+            }
+            function openNkPopup() {
+                if (!auth.currentUser) { alert('🔓 Bitte melden Sie sich an.'); return; }
+                document.getElementById('quickMenuOverlay').style.display = 'none';
+                nkData();
+                nkCat = 'strom';
+                nkSuggested = true;
+                document.getElementById('nkAmount').value = '';
+                document.getElementById('nkDate').value = nkTodayIso();
+                nkUpdateDateLbl();
+                renderNk();
+                nkSuggest();
+                document.getElementById('nkList').scrollTop = 0;
+                document.getElementById('nkOverlay').style.display = 'flex';
+            }
+            document.getElementById('openNkBtn').addEventListener('click', openNkPopup);
+            document.getElementById('closeNkBtn').addEventListener('click', () => { document.getElementById('nkOverlay').style.display = 'none'; });
+            document.getElementById('nkOverlay').addEventListener('click', (e) => { if (e.target.id === 'nkOverlay') e.target.style.display = 'none'; });
+            document.getElementById('nkAdd').addEventListener('click', nkAdd);
+            document.getElementById('nkAmount').addEventListener('input', () => { nkSuggested = false; });
+            document.getElementById('nkAmount').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); nkAdd(); } });
+            document.getElementById('nkAmount').addEventListener('focus', (e) => { if (nkSuggested) e.target.select(); });
+            document.getElementById('nkDate').addEventListener('change', nkUpdateDateLbl);
+            document.getElementById('nkProvider').addEventListener('click', () => {
+                const n = nkData();
+                const v = prompt('Aktueller Anbieter (gilt für neue Buchungen):', n.provider);
+                if (v && v.trim()) { n.provider = v.trim(); nkChanged(); }
+            });
+            document.getElementById('nkPaidAll').addEventListener('click', () => {
+                const n = nkData();
+                const open = n.entries.filter(e => !e.paid);
+                if (!open.length) return;
+                if (!confirm(`${open.length} offene Posten (${nkEur(open.reduce((a, e) => a + e.amt, 0))}) als von Julia beglichen markieren?`)) return;
+                open.forEach(e => { e.paid = true; });
+                nkChanged();
+            });
+            document.getElementById('nkCats').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-nk-cat]');
+                if (!b) return;
+                nkCat = b.dataset.nkCat;
+                renderNk();
+                nkSuggest();
+            });
+            (function bindNkList() {
+                const list = document.getElementById('nkList');
+                let timer = null;
+                list.addEventListener('click', (e) => {
+                    const t = e.target.closest('[data-nk-toggle]');
+                    if (!t || Date.now() - nkLongAt < 700) return;
+                    const entry = nkData().entries.find(x => x.id === t.dataset.nkToggle);
+                    if (!entry) return;
+                    entry.paid = !entry.paid;
+                    if (navigator.vibrate) navigator.vibrate(10);
+                    nkChanged();
+                });
+                const start = (e) => {
+                    const row = e.target.closest('[data-nk-row]');
+                    if (!row) return;
+                    clearTimeout(timer);
+                    timer = setTimeout(() => {
+                        nkLongAt = Date.now();
+                        const n = nkData();
+                        const entry = n.entries.find(x => x.id === row.dataset.nkRow);
+                        if (!entry) return;
+                        const [y, m, d] = entry.d.split('-');
+                        if (confirm(`${nkCatOf(entry.cat).label} vom ${d}.${m}.${y} (${nkEur(entry.amt)}) löschen?`)) {
+                            n.entries = n.entries.filter(x => x.id !== entry.id);
+                            nkChanged();
+                        }
+                    }, 650);
+                };
+                const cancel = () => clearTimeout(timer);
+                list.addEventListener('touchstart', start, { passive: true });
+                list.addEventListener('touchend', cancel);
+                list.addEventListener('touchmove', cancel, { passive: true });
+                list.addEventListener('mousedown', start);
+                list.addEventListener('mouseup', cancel);
+                list.addEventListener('mouseleave', cancel);
+                list.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-nk-row]')) e.preventDefault(); });
+            })();
             document.getElementById('closeFootballBtn').addEventListener('click', () => { document.getElementById('footballOverlay').style.display = 'none'; });
             document.getElementById('footballOverlay').addEventListener('click', (e) => { if (e.target.id === 'footballOverlay') e.target.style.display = 'none'; });
             document.getElementById('fbPrev').addEventListener('click', () => { fbDate = fbShift(fbDate, -7); fbMoreOpen = false; renderFootball(); });
