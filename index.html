@@ -12255,8 +12255,13 @@
                 if (!n.provider) n.provider = 'Vattenfall / varys';
                 if (!Array.isArray(n.prices) || !n.prices.length) n.prices = NK_DEFAULT_PRICE.map(x => ({ ...x }));
                 if (!Array.isArray(n.settlements)) n.settlements = [];
+                if (!(n.share > 0 && n.share <= 1)) n.share = 0.5;
                 return n;
             }
+            const nkShare = () => nkData().share;
+            const nkSharePct = () => `${Math.round(nkShare() * 100)} %`;
+            // Julias Anteil: erst Enyaq-Ladestrom abziehen (nur deiner), dann Anteil (Standard 50 %)
+            const nkJulia = (openSum, carEur) => Math.round((openSum - carEur) * nkShare() * 100) / 100;
             function nkPriceAt(iso) {
                 const list = nkData().prices.slice().sort((a, b) => a.from.localeCompare(b.from));
                 let p = list[0].price;
@@ -12345,13 +12350,13 @@
                 card.classList.toggle('is-clear', !open.length);
                 document.getElementById('nkOpenLbl').textContent = open.length ? `Offen bei Julia · ${open.length} Posten` : 'Julia hat alles beglichen';
                 const car = open.length ? nkCarCalc() : null;
-                const pay = car ? Math.round((openSum - car.eur) * 100) / 100 : openSum;
+                const pay = nkJulia(openSum, car ? car.eur : 0);
                 document.getElementById('nkOpenSum').textContent = nkEur(pay);
                 if (open.length) document.getElementById('nkOpenLbl').textContent = `Julia zahlt · ${open.length} Posten`;
                 document.getElementById('nkPaidAll').hidden = !open.length;
                 const split = document.getElementById('nkOpenSplit');
-                split.hidden = !(car && (car.eur > 0 || nkReadingsState === 'loading'));
-                document.getElementById('nkSplitAbs').textContent = `Abschläge ${nkEur(openSum)}`;
+                split.hidden = !open.length;
+                document.getElementById('nkSplitAbs').textContent = `Abschläge ${nkEur(openSum)} · Anteil ${nkSharePct()}`;
                 document.getElementById('nkSplitCar').textContent = nkReadingsState === 'loading' ? '🚗 Ladestrom wird geladen …' : `🚗 Enyaq ${nkEur(-(car ? car.eur : 0))}`;
 
                 document.getElementById('nkCats').innerHTML = NK_CATS.map(c => {
@@ -12458,7 +12463,8 @@
                 const openSum = Math.round(open.reduce((a, e) => a + e.amt, 0) * 100) / 100;
                 const start = nkPeriodStart();
                 const car = nkCarCalc();
-                const total = Math.round((openSum - car.eur) * 100) / 100;
+                const net = Math.round((openSum - car.eur) * 100) / 100;
+                const total = nkJulia(openSum, car.eur);
                 const price = nkPriceAt(nkTodayIso());
                 document.getElementById('nkSettleRange').textContent = `${nkDateDe(start.at)} – ${nkDateDe(new Date().toISOString())}`;
                 let meters;
@@ -12482,13 +12488,15 @@
                     ${meters}
                     <div class="nk-calc"><span>${nkKwh(car.kwh)} × <button type="button" id="nkPriceBtn" aria-label="Strompreis ändern">${nkPriceTxt(price)}</button></span><b>${nkEur(-car.eur)}</b></div>
                     <div class="sep"></div>
+                    <div class="row"><span>Gemeinsame Kosten</span><b>${nkEur(net)}</b></div>
+                    <div class="nk-calc"><span>davon Julias Anteil <button type="button" id="nkShareBtn" aria-label="Anteil ändern">${nkSharePct()}</button></span></div>
                     <div class="nk-total"><span style="font-weight:600">Julia zahlt</span><b>${nkEur(total)}</b></div>
                     <div class="nk-actions">
                         <button type="button" class="send" id="nkSend" ${open.length ? '' : 'disabled'}>📤 An Julia senden</button>
                         <button type="button" class="go" id="nkSettleGo" ${open.length ? '' : 'disabled'}>✓ Abrechnen</button>
                     </div>
                     <span class="nk-src" style="text-align:center">„Abrechnen“ setzt die ${open.length} Posten auf beglichen${car.meterTo != null ? ' und merkt sich ' + nkKwh(car.meterTo) + ' als neuen Startstand' : ''}.</span>
-                    ${hist.length ? `<div class="cap"><span>Frühere Abrechnungen</span></div><div class="nk-hist">${hist.map(h => `<div><span>${nkDateDe(h.at)}</span><span>${nkEur(h.total)} <span class="car">· 🚗 ${nkEur(-h.carEur)}</span></span></div>`).join('')}</div>` : ''}`;
+                    ${hist.length ? `<div class="cap"><span>Frühere Abrechnungen</span><small>Julias Anteil</small></div><div class="nk-hist">${hist.map(h => `<div><span>${nkDateDe(h.at)}</span><span>${nkEur(h.total)} <span class="car">· 🚗 ${nkEur(-h.carEur)}</span></span></div>`).join('')}</div>` : ''}`;
                 const mf = document.getElementById('nkMFrom'), mt = document.getElementById('nkMTo');
                 const readM = (el) => { const v = parseFloat(String(el.value).replace(/\./g, '').replace(',', '.')); return isFinite(v) ? v : null; };
                 [mf, mt].forEach(el => el && el.addEventListener('change', () => { nkManual = { from: readM(mf), to: readM(mt) }; renderNkSettle(); renderNk(); }));
@@ -12502,7 +12510,8 @@
                 const lines = open.map(e => `${nkDateDe(e.d).slice(0, 6)} ${nkCatOf(e.cat).label}: ${nkEur(e.amt)}`);
                 return `Stromabrechnung ${nkDateDe(start.at)} – ${nkDateDe(new Date().toISOString())}\n\n${lines.join('\n')}\n\nAbschläge gesamt: ${nkEur(openSum)}\n`
                     + `Abzug Enyaq-Ladestrom: ${nkKwh(car.kwh)} × ${nkPriceTxt(nkPriceAt(nkTodayIso()))} = ${nkEur(-car.eur)}\n`
-                    + `\nZu zahlen: ${nkEur(Math.round((openSum - car.eur) * 100) / 100)}`;
+                    + `Gemeinsame Kosten: ${nkEur(Math.round((openSum - car.eur) * 100) / 100)}\n`
+                    + `\nDein Anteil (${nkSharePct()}): ${nkEur(nkJulia(openSum, car.eur))}`;
             }
             function openNkSettle() {
                 if (nkReadingsState === 'idle' || nkReadingsState === 'error') nkLoadReadings();
@@ -12513,6 +12522,16 @@
             document.getElementById('nkSettleOverlay').addEventListener('click', async (e) => {
                 const ov = document.getElementById('nkSettleOverlay');
                 if (e.target === ov) { ov.style.display = 'none'; return; }
+                if (e.target.closest('#nkShareBtn')) {
+                    const v = prompt('Julias Anteil an den gemeinsamen Kosten in %:', String(Math.round(nkShare() * 100)));
+                    if (v === null) return;
+                    const pct = parseFloat(v.replace(',', '.'));
+                    if (!(pct > 0 && pct <= 100)) { alert('Bitte einen Wert zwischen 1 und 100 eingeben.'); return; }
+                    nkData().share = Math.round(pct) / 100;
+                    nkChanged();
+                    renderNkSettle();
+                    return;
+                }
                 if (e.target.closest('#nkPriceBtn')) {
                     const n = nkData();
                     const cur = nkPriceAt(nkTodayIso());
@@ -12544,10 +12563,10 @@
                     if (!open.length) return;
                     const car = nkCarCalc();
                     const openSum = Math.round(open.reduce((a, x) => a + x.amt, 0) * 100) / 100;
-                    const total = Math.round((openSum - car.eur) * 100) / 100;
-                    if (!confirm(`Abrechnen: Julia zahlt ${nkEur(total)} (Abschläge ${nkEur(openSum)}, Enyaq ${nkEur(-car.eur)}). ${open.length} Posten auf beglichen setzen?`)) return;
+                    const total = nkJulia(openSum, car.eur);
+                    if (!confirm(`Abrechnen: Julia zahlt ${nkEur(total)} (${nkSharePct()} von ${nkEur(openSum)} − Enyaq ${nkEur(car.eur)}). ${open.length} Posten auf beglichen setzen?`)) return;
                     const start = nkPeriodStart();
-                    n.settlements.push({ id: `st${Date.now().toString(36)}`, at: new Date().toISOString(), from: start.at, entryIds: open.map(x => x.id), abschlaege: openSum, kwh: car.kwh, carEur: car.eur, total, meterFrom: car.meterFrom, meterTo: car.meterTo, source: car.source, price: nkPriceAt(nkTodayIso()) });
+                    n.settlements.push({ id: `st${Date.now().toString(36)}`, at: new Date().toISOString(), from: start.at, entryIds: open.map(x => x.id), abschlaege: openSum, kwh: car.kwh, carEur: car.eur, share: nkShare(), total, meterFrom: car.meterFrom, meterTo: car.meterTo, source: car.source, price: nkPriceAt(nkTodayIso()) });
                     open.forEach(x => { x.paid = true; });
                     nkManual = null;
                     nkChanged();
