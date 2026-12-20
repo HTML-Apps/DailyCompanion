@@ -2369,6 +2369,40 @@
         }
         #rheumaPrintArea, #rheumaPrintArea * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         #rheumaPrintArea { font-family: 'Poppins', sans-serif; color: #19192d; background: #ffffff; font-size: 11px; line-height: 1.45; }
+        /* NK-Bericht (Variante B, One-Pager) */
+        .nkr { color: #1d1d2b; font-size: 11.5px; }
+        .nkr-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+        .nkr-head h1 { margin: 0; font-size: 22px; font-weight: 700; }
+        .nkr-head span { color: #777; }
+        .nkr-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+        .nkr-kpi { background: #f5f6fa; border-radius: 9px; padding: 10px 12px; }
+        .nkr-kpi small { display: block; font-size: 9.5px; color: #777; }
+        .nkr-kpi b { display: block; font-size: 19px; }
+        .nkr-kpi em { display: block; font-style: normal; font-size: 9px; color: #999; }
+        .nkr-kpi.car b { color: #7b55d6; }
+        .nkr-kpi.main { background: #0a7f8c; color: #fff; }
+        .nkr-kpi.main small, .nkr-kpi.main em { color: rgba(255,255,255,0.85); }
+        .nkr-chart { border: 1px solid #ececf2; border-radius: 9px; padding: 10px 12px; margin-bottom: 14px; }
+        .nkr-chart-head { display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 6px; }
+        .nkr-chart-head span { color: #777; }
+        .nkr-chart-head i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; vertical-align: -1px; margin-left: 8px; }
+        .nkr-bars { display: flex; gap: 8px; height: 160px; align-items: flex-end; }
+        .nkr-bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 100%; }
+        .nkr-bar .lbl { font-size: 9px; color: #555; }
+        .nkr-bar .pair { display: flex; gap: 3px; align-items: flex-end; width: 72%; }
+        .nkr-bar .pair div { flex: 1; border-radius: 3px 3px 0 0; }
+        .nkr-bar .m { font-size: 9.5px; color: #777; }
+        .nkr table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+        .nkr th { text-align: right; font-size: 8.5px; text-transform: uppercase; color: #555; border-bottom: 2px solid #1d1d2b; padding: 4px 6px; }
+        .nkr td { text-align: right; padding: 4px 6px; border-bottom: 1px solid #ececf2; }
+        .nkr th:first-child, .nkr td:first-child { text-align: left; }
+        .nkr tr.sum td { font-weight: 700; border-top: 2px solid #1d1d2b; border-bottom: none; }
+        .nkr td.car { color: #7b55d6; }
+        .nkr td.neg { color: #2e9b57; }
+        .nkr-notes { margin-top: 10px; font-size: 9.5px; color: #777; line-height: 1.6; }
+        .nkr-posts { margin-top: 14px; }
+        .nkr-posts h2 { font-size: 11px; margin: 0 0 4px; }
+        .nkr-foot { margin-top: 16px; display: flex; justify-content: space-between; font-size: 8.5px; color: #999; }
         .rp-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 3px solid #19192d; padding-bottom: 10px; margin-bottom: 14px; }
         .rp-kicker { font-size: 9px; font-weight: 600; color: #00838a; text-transform: uppercase; letter-spacing: 1.5px; }
         .rp-header h1 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; color: #19192d; }
@@ -2607,6 +2641,8 @@
         .nk-st { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: 700; cursor: pointer; flex-shrink: 0; padding: 0; box-sizing: border-box; }
         .nk-st.paid { background: rgba(76,217,123,0.15); color: #4cd97b; border: none; }
         .nk-st.open { background: transparent; color: #ff6b6b; border: 1.5px solid #ff6b6b; font-size: 0.72em; }
+        .nk-report-btn { width: 40px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.2); font-size: 1.05em; cursor: pointer; padding: 0; flex-shrink: 0; }
+        .nk-report-btn[hidden] { display: none; }
         .nk-settle { gap: 10px; }
         #nkSettleBody { display: flex; flex-direction: column; gap: 10px; }
         .nk-settle .row { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.85em; gap: 10px; }
@@ -2628,9 +2664,9 @@
         .nk-total { display: flex; justify-content: space-between; align-items: baseline; }
         .nk-total b { font-size: 1.8em; }
         .nk-src { font-size: 0.66em; color: #87879e; }
-        .nk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .nk-actions { display: grid; grid-template-columns: 0.8fr 1fr 1.15fr; gap: 6px; }
         .nk-actions button { padding: 12px 8px; border-radius: 10px; font: 600 0.84em 'Poppins', sans-serif; cursor: pointer; }
-        .nk-actions .send { border: 1px solid #45456a; background: #3a3a5a; color: #fff; }
+        .nk-actions .send, .nk-actions .pdf { border: 1px solid #45456a; background: #3a3a5a; color: #fff; }
         .nk-actions .go { border: none; color: #fff; font-weight: 700; background: linear-gradient(45deg, rgb(127 0 5) 0%, rgb(117 36 36) 99%, rgb(81 10 10) 100%); box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
         .nk-actions button:disabled { opacity: 0.45; cursor: default; }
         .nk-hist { display: flex; flex-direction: column; }
@@ -4233,6 +4269,7 @@
             <div class="nk-open" id="nkOpenCard">
                 <div class="nk-open-main">
                     <div class="nk-open-txt"><span id="nkOpenLbl">Offen bei Julia</span><b id="nkOpenSum">0,00 €</b></div>
+                    <button type="button" class="nk-report-btn" id="nkReportBtn" aria-label="PDF-Bericht erstellen" title="PDF-Bericht">📄</button>
                     <button type="button" class="nk-paid-all" id="nkPaidAll">Abrechnen</button>
                 </div>
                 <div class="nk-open-split" id="nkOpenSplit" hidden><span id="nkSplitAbs"></span><span class="car" id="nkSplitCar"></span></div>
@@ -12354,6 +12391,7 @@
                 document.getElementById('nkOpenSum').textContent = nkEur(pay);
                 if (open.length) document.getElementById('nkOpenLbl').textContent = `Julia zahlt · ${open.length} Posten`;
                 document.getElementById('nkPaidAll').hidden = !open.length;
+                document.getElementById('nkReportBtn').hidden = !(open.length || n.settlements.length);
                 const split = document.getElementById('nkOpenSplit');
                 split.hidden = !open.length;
                 document.getElementById('nkSplitAbs').textContent = `Abschläge ${nkEur(openSum)} · Anteil ${nkSharePct()}`;
@@ -12492,7 +12530,8 @@
                     <div class="nk-calc"><span>davon Julias Anteil <button type="button" id="nkShareBtn" aria-label="Anteil ändern">${nkSharePct()}</button></span></div>
                     <div class="nk-total"><span style="font-weight:600">Julia zahlt</span><b>${nkEur(total)}</b></div>
                     <div class="nk-actions">
-                        <button type="button" class="send" id="nkSend" ${open.length ? '' : 'disabled'}>📤 An Julia senden</button>
+                        <button type="button" class="pdf" id="nkPdf" ${open.length ? '' : 'disabled'}>📄 PDF</button>
+                        <button type="button" class="send" id="nkSend" ${open.length ? '' : 'disabled'}>📤 Senden</button>
                         <button type="button" class="go" id="nkSettleGo" ${open.length ? '' : 'disabled'}>✓ Abrechnen</button>
                     </div>
                     <span class="nk-src" style="text-align:center">„Abrechnen“ setzt die ${open.length} Posten auf beglichen${car.meterTo != null ? ' und merkt sich ' + nkKwh(car.meterTo) + ' als neuen Startstand' : ''}.</span>
@@ -12513,6 +12552,105 @@
                     + `Gemeinsame Kosten: ${nkEur(Math.round((openSum - car.eur) * 100) / 100)}\n`
                     + `\nDein Anteil (${nkSharePct()}): ${nkEur(nkJulia(openSum, car.eur))}`;
             }
+            // ====== PDF-Bericht (Variante B) ======
+            function nkReportSource() {
+                const n = nkData();
+                const open = n.entries.filter(e => !e.paid);
+                if (open.length) {
+                    const car = nkCarCalc();
+                    const start = nkPeriodStart();
+                    return { entries: open, fromAt: start.at, toAt: new Date().toISOString(), car, share: nkShare(), price: nkPriceAt(nkTodayIso()), status: 'offen' };
+                }
+                const last = n.settlements.slice().sort((a, b) => a.at.localeCompare(b.at)).pop();
+                if (!last) return null;
+                const ids = new Set(last.entryIds || []);
+                return {
+                    entries: n.entries.filter(e => ids.has(e.id)), fromAt: last.from, toAt: last.at,
+                    car: { source: last.source, kwh: last.kwh, eur: last.carEur, meterFrom: last.meterFrom, meterTo: last.meterTo },
+                    share: last.share || 0.5, price: last.price || nkPriceAt(last.at), status: 'abgerechnet'
+                };
+            }
+            function renderNkReportHtml(src) {
+                const fmt2 = (v) => Number(v).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const f2 = (v) => v ? (v < 0 ? '−' : '') + fmt2(Math.abs(v)) : '–';
+                const kwh1 = (v) => Number(v).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+                const fromMs = Date.parse(src.fromAt), toMs = Date.parse(src.toAt);
+                // Monate im Zeitraum
+                const months = [];
+                const d0 = new Date(fromMs), d1 = new Date(toMs);
+                for (let d = new Date(d0.getFullYear(), d0.getMonth(), 1); d <= d1; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+                    months.push({ key: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`, label: NK_MONTHS[d.getMonth()], strom: 0, wp: 0, other: 0, kwh: 0, car: 0 });
+                }
+                const byKey = (k) => months.find(m => m.key === k);
+                src.entries.forEach(e => {
+                    let m = byKey(e.d.slice(0, 7));
+                    if (!m) { m = { key: e.d.slice(0, 7), label: NK_MONTHS[Number(e.d.slice(5, 7)) - 1], strom: 0, wp: 0, other: 0, kwh: 0, car: 0 }; months.push(m); }
+                    if (e.cat === 'strom') m.strom += e.amt; else if (e.cat === 'wp') m.wp += e.amt; else m.other += e.amt;
+                });
+                months.sort((a, b) => a.key.localeCompare(b.key));
+                // Enyaq je Monat aus den Zählerständen (nur wenn automatisch erfasst)
+                let perMonthCar = false;
+                if (src.car.source === 'auto' && nkReadingsState === 'ok') {
+                    nkReadings.filter(r => { const t = Date.parse(r.date); return t > fromMs && t <= toMs; }).forEach(r => {
+                        const m = byKey(r.date.slice(0, 7));
+                        if (m) { m.kwh += r.kwh; m.car += r.kwh * nkPriceAt(r.date); }
+                    });
+                    const sumCar = months.reduce((a, m) => a + m.car, 0);
+                    perMonthCar = Math.abs(sumCar - src.car.eur) < 0.05;
+                    if (!perMonthCar) months.forEach(m => { m.kwh = 0; m.car = 0; });
+                }
+                const share = src.share;
+                months.forEach(m => { m.abs = m.strom + m.wp + m.other; m.julia = perMonthCar ? (m.abs - m.car) * share : m.abs * share; });
+                const tot = months.reduce((a, m) => ({ strom: a.strom + m.strom, wp: a.wp + m.wp, other: a.other + m.other, abs: a.abs + m.abs }), { strom: 0, wp: 0, other: 0, abs: 0 });
+                const carEur = Math.round(src.car.eur * 100) / 100;
+                const net = Math.round((tot.abs - carEur) * 100) / 100;
+                const julia = Math.round(net * share * 100) / 100;
+                const pct = `${Math.round(share * 100)} %`;
+                const maxBar = Math.max(1, ...months.map(m => Math.max(m.abs, m.car)));
+                const bars = months.map(m => `<div class="nkr-bar"><span class="lbl">${m.abs || m.car ? fmt2(perMonthCar ? (m.abs - m.car) * share : m.abs * share) + ' €' : ''}</span>
+                    <div class="pair"><div style="height:${Math.max(0, Math.round(m.abs / maxBar * 130))}px;background:#c7d7f5"></div><div style="height:${Math.round(m.car / maxBar * 130)}px;background:#9b7be0"></div></div>
+                    <span class="m">${m.label.slice(0, 3)}</span></div>`).join('');
+                const rows = months.map(m => `<tr><td>${m.label} ${m.key.slice(0, 4)}</td><td>${f2(m.strom)}</td><td>${f2(m.wp)}</td><td class="${m.other < 0 ? 'neg' : ''}">${f2(m.other)}</td><td class="car">${perMonthCar && m.kwh ? kwh1(m.kwh) : '–'}</td><td class="car">${perMonthCar && m.car ? '−' + fmt2(m.car) : '–'}</td><td><b>${fmt2(m.julia)}</b></td></tr>`).join('');
+                const manualRow = !perMonthCar && carEur ? `<tr><td>Enyaq-Ladestrom gesamt</td><td></td><td></td><td></td><td class="car">${kwh1(src.car.kwh)}</td><td class="car">−${fmt2(carEur)}</td><td><b>−${fmt2(carEur * share)}</b></td></tr>` : '';
+                const others = src.entries.filter(e => !['strom', 'wp'].includes(e.cat)).sort((a, b) => a.d.localeCompare(b.d));
+                const provs = [...new Set(src.entries.map(e => nkShortProv(e.prov)).filter(Boolean))].join(' / ');
+                const range = `${nkDateDe(src.fromAt).slice(0, 6)} – ${nkDateDe(src.toAt)}`;
+                return `<div class="nkr">
+                    <div class="nkr-head"><h1>Stromkosten-Bericht</h1><span>${range}</span></div>
+                    <div class="nkr-kpis">
+                        <div class="nkr-kpi"><small>Abschläge &amp; Rechnungen</small><b>${fmt2(tot.abs)} €</b><em>${src.entries.length} Posten${provs ? ' · ' + escapeHtml(provs) : ''}</em></div>
+                        <div class="nkr-kpi car"><small>Enyaq-Ladestrom</small><b>${carEur ? '−' + fmt2(carEur) : '0,00'} €</b><em>${kwh1(src.car.kwh || 0)} kWh × ${String(src.price).replace('.', ',')} €</em></div>
+                        <div class="nkr-kpi main"><small>Julia zahlt (${pct})</small><b>${fmt2(julia)} €</b><em>von ${fmt2(net)} € gemeinsam · ${src.status}</em></div>
+                    </div>
+                    <div class="nkr-chart">
+                        <div class="nkr-chart-head"><b>Pro Monat</b><span><i style="background:#c7d7f5"></i> Abschläge <i style="background:#9b7be0"></i> Enyaq &nbsp; Zahl = Julias Anteil</span></div>
+                        <div class="nkr-bars">${bars}</div>
+                    </div>
+                    <table><thead><tr><th>Monat</th><th>Strom</th><th>WP</th><th>Sonstiges</th><th>Enyaq kWh</th><th>Enyaq €</th><th>Julia</th></tr></thead>
+                        <tbody>${rows}${manualRow}<tr class="sum"><td>Summe</td><td>${fmt2(tot.strom)}</td><td>${fmt2(tot.wp)}</td><td>${f2(tot.other)}</td><td class="car">${kwh1(src.car.kwh || 0)}</td><td class="car">${carEur ? '−' + fmt2(carEur) : '–'}</td><td>${fmt2(julia)}</td></tr></tbody></table>
+                    <div class="nkr-notes">
+                        Enyaq: Zähler HRDTS88${src.car.meterFrom != null && src.car.meterTo != null ? `, Stand ${kwh1(src.car.meterFrom)} → ${kwh1(src.car.meterTo)} kWh` : ''} · nur Ladungen zuhause · Arbeitspreis ${String(src.price).replace('.', ',')} €/kWh<br>
+                        Rechnung: (Abschläge ${fmt2(tot.abs)} € − Enyaq ${fmt2(carEur)} €) × ${pct} = ${fmt2(julia)} €
+                        ${others.length ? '<br>Sonstiges: ' + others.map(e => `${nkCatOf(e.cat).label} ${nkShortProv(e.prov)} vom ${nkDateDe(e.d)} (${nkEur(e.amt)})`).join(' · ') : ''}
+                    </div>
+                    <div class="nkr-foot"><span>Daily Companion · Abrechnung NK</span><span>erstellt ${nkDateDe(new Date().toISOString())}</span></div>
+                </div>`;
+            }
+            async function printNkReport() {
+                if (nkReadingsState === 'idle' || nkReadingsState === 'loading') { try { await nkLoadReadings(); } catch (e) { } }
+                const src = nkReportSource();
+                if (!src) { alert('Noch keine Posten für einen Bericht.'); return; }
+                const area = document.getElementById('rheumaPrintArea');
+                area.innerHTML = renderNkReportHtml(src);
+                const oldTitle = document.title;
+                document.title = `Stromkosten-Bericht ${nkDateDe(src.fromAt)} - ${nkDateDe(src.toAt)}`;
+                const restore = () => { document.title = oldTitle; window.removeEventListener('afterprint', restore); };
+                window.addEventListener('afterprint', restore);
+                window.print();
+                setTimeout(restore, 3000);
+            }
+            document.getElementById('nkReportBtn').addEventListener('click', printNkReport);
+
             function openNkSettle() {
                 if (nkReadingsState === 'idle' || nkReadingsState === 'error') nkLoadReadings();
                 renderNkSettle();
@@ -12549,6 +12687,7 @@
                     renderNkSettle();
                     return;
                 }
+                if (e.target.closest('#nkPdf')) { printNkReport(); return; }
                 if (e.target.closest('#nkSend')) {
                     const text = nkSettleText();
                     try {
