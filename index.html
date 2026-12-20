@@ -2570,6 +2570,11 @@
         .nk-provider b { color: #00f2fe; font-weight: 600; }
         .nk-open { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 10px 12px; background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.45); flex-shrink: 0; }
         .nk-open.is-clear { background: rgba(76,217,123,0.1); border-color: rgba(76,217,123,0.45); }
+        .nk-open { flex-direction: column; align-items: stretch; gap: 4px; }
+        .nk-open-main { display: flex; align-items: center; gap: 10px; }
+        .nk-open-split { display: flex; justify-content: space-between; font-size: 0.7em; color: #c9c9d6; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 5px; }
+        .nk-open-split[hidden] { display: none; }
+        .nk-open-split .car { color: #b18cff; }
         .nk-open-txt { flex: 1; display: flex; flex-direction: column; }
         .nk-open-txt span { font-size: 0.72em; color: #ffb3b3; }
         .nk-open.is-clear .nk-open-txt span { color: #a6efc0; }
@@ -2602,6 +2607,37 @@
         .nk-st { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: 700; cursor: pointer; flex-shrink: 0; padding: 0; box-sizing: border-box; }
         .nk-st.paid { background: rgba(76,217,123,0.15); color: #4cd97b; border: none; }
         .nk-st.open { background: transparent; color: #ff6b6b; border: 1.5px solid #ff6b6b; font-size: 0.72em; }
+        .nk-settle { gap: 10px; }
+        #nkSettleBody { display: flex; flex-direction: column; gap: 10px; }
+        .nk-settle .row { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.85em; gap: 10px; }
+        .nk-settle .row span { color: #aaaaaa; }
+        .nk-settle .sep { height: 1px; background: rgba(255,255,255,0.08); }
+        .nk-settle .cap { display: flex; justify-content: space-between; align-items: baseline; color: #00f2fe; font-size: 0.74em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .nk-settle .cap small { text-transform: none; letter-spacing: 0; color: #87879e; font-weight: 500; font-size: 1em; }
+        .nk-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .nk-meter { background: #2a2a4a; border: 1px solid #45456a; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; min-width: 0; }
+        .nk-meter.now { border-color: #00f2fe; }
+        .nk-meter small { font-size: 0.66em; color: #87879e; }
+        .nk-meter.now small:first-child { color: #00f2fe; }
+        .nk-meter b { font-size: 1.05em; }
+        .nk-meter input { width: 100%; box-sizing: border-box; background: transparent; border: none; border-bottom: 1px solid #45456a; color: #fff; font: 700 1.05em 'Poppins', sans-serif; padding: 2px 0; outline: none; }
+        .nk-calc { display: flex; align-items: center; gap: 8px; font-size: 0.82em; }
+        .nk-calc span { flex: 1; color: #c9c9d6; }
+        .nk-calc button { background: none; border: none; border-bottom: 1px dashed #00f2fe; color: #c9c9d6; font: inherit; padding: 0; cursor: pointer; }
+        .nk-calc b { color: #b18cff; }
+        .nk-total { display: flex; justify-content: space-between; align-items: baseline; }
+        .nk-total b { font-size: 1.8em; }
+        .nk-src { font-size: 0.66em; color: #87879e; }
+        .nk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .nk-actions button { padding: 12px 8px; border-radius: 10px; font: 600 0.84em 'Poppins', sans-serif; cursor: pointer; }
+        .nk-actions .send { border: 1px solid #45456a; background: #3a3a5a; color: #fff; }
+        .nk-actions .go { border: none; color: #fff; font-weight: 700; background: linear-gradient(45deg, rgb(127 0 5) 0%, rgb(117 36 36) 99%, rgb(81 10 10) 100%); box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
+        .nk-actions button:disabled { opacity: 0.45; cursor: default; }
+        .nk-hist { display: flex; flex-direction: column; }
+        .nk-hist div { display: flex; justify-content: space-between; gap: 8px; padding: 6px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.8em; }
+        .nk-hist div:last-child { border-bottom: none; }
+        .nk-hist span:first-child { color: #87879e; }
+        .nk-hist .car { color: #b18cff; }
         .nk-foot { font-size: 0.68em; color: #87879e; text-align: center; flex-shrink: 0; }
 
         .fb-saved { font-size: 0.7em; color: #87879e; text-align: center; margin-top: auto; min-height: 1.2em; flex-shrink: 0; }
@@ -4195,8 +4231,11 @@
                 <button type="button" class="nk-provider" id="nkProvider" aria-label="Anbieter ändern"></button>
             </div>
             <div class="nk-open" id="nkOpenCard">
-                <div class="nk-open-txt"><span id="nkOpenLbl">Offen bei Julia</span><b id="nkOpenSum">0,00 €</b></div>
-                <button type="button" class="nk-paid-all" id="nkPaidAll">Alles beglichen</button>
+                <div class="nk-open-main">
+                    <div class="nk-open-txt"><span id="nkOpenLbl">Offen bei Julia</span><b id="nkOpenSum">0,00 €</b></div>
+                    <button type="button" class="nk-paid-all" id="nkPaidAll">Abrechnen</button>
+                </div>
+                <div class="nk-open-split" id="nkOpenSplit" hidden><span id="nkSplitAbs"></span><span class="car" id="nkSplitCar"></span></div>
             </div>
             <div class="nk-entry">
                 <div class="nk-entry-row">
@@ -4209,6 +4248,15 @@
             </div>
             <div class="nk-list" id="nkList"></div>
             <span class="nk-foot" id="nkSaved">🔒 antippen = beglichen · lang drücken = löschen</span>
+        </div>
+    </div>
+
+    <!-- Abrechnung NK: Abrechnen mit Julia (Bottom-Sheet) -->
+    <div class="overlay fit-sheet-overlay" id="nkSettleOverlay">
+        <div class="fit-sheet nk-settle" role="dialog" aria-labelledby="nkSettleTitle">
+            <div class="fit-sheet-handle"></div>
+            <div class="fit-sheet-head"><b id="nkSettleTitle">Abrechnen</b><span id="nkSettleRange"></span></div>
+            <div id="nkSettleBody"></div>
         </div>
     </div>
 
@@ -12178,6 +12226,10 @@
                 + '#Vattenfall / varys|0|2026-08-01:63:s;2026-08-17:129.99:w;2026-09-01:63:s;2026-09-15:129.99:w;2026-10-01:63:s;2026-10-15:129.99:w;2026-11-03:100:s;2026-11-16:129.99:w'
                 + '#KEW / varys|0|2026-11-26:97.86:f';
             const NK_SEED_CAT = { s: 'strom', w: 'wp', g: 'gebuehr', c: 'gutschrift', f: 'forderung' };
+            const NK_DEFAULT_PRICE = [{ from: '2026-01-01', price: 0.307 }];
+            let nkReadings = null;          // Ladungen zuhause aus EnyaqStrom (null = noch nicht geladen)
+            let nkReadingsState = 'idle';   // idle | loading | ok | empty | error
+            let nkManual = null;            // manuelle Zählerstände, falls keine Daten aus EnyaqStrom
             let nkCat = 'strom';
             let nkSuggested = true;
             let nkSaveTimer = null;
@@ -12201,7 +12253,69 @@
                     nkQueueSave();
                 }
                 if (!n.provider) n.provider = 'Vattenfall / varys';
+                if (!Array.isArray(n.prices) || !n.prices.length) n.prices = NK_DEFAULT_PRICE.map(x => ({ ...x }));
+                if (!Array.isArray(n.settlements)) n.settlements = [];
                 return n;
+            }
+            function nkPriceAt(iso) {
+                const list = nkData().prices.slice().sort((a, b) => a.from.localeCompare(b.from));
+                let p = list[0].price;
+                list.forEach(x => { if (x.from <= iso.slice(0, 10)) p = x.price; });
+                return p;
+            }
+            const nkKwh = (v) => `${Number(v).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kWh`;
+            const nkPriceTxt = (p) => `${p.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 4 })} €/kWh`;
+            const nkDateDe = (iso) => { const [y, m, d] = iso.slice(0, 10).split('-'); return `${d}.${m}.${y}`; };
+
+            async function nkLoadReadings() {
+                if (nkReadingsState === 'loading') return;
+                nkReadingsState = 'loading';
+                try {
+                    const snap = await db.collection('enyaqStrom').doc(auth.currentUser.uid).collection('readings').get();
+                    const list = [];
+                    snap.forEach(d => {
+                        const r = d.data();
+                        if (!r || !r.date) return;
+                        if (r.place && r.place !== 'home') return;   // nur Zuhause-Ladungen über den eigenen Zähler
+                        list.push({ date: String(r.date), total: Number(r.totalReading) || 0, kwh: Number(r.consumedSinceLast) || 0 });
+                    });
+                    list.sort((a, b) => a.date.localeCompare(b.date));
+                    nkReadings = list;
+                    nkReadingsState = list.length ? 'ok' : 'empty';
+                } catch (err) {
+                    console.warn('EnyaqStrom-Zählerstände nicht lesbar:', err);
+                    nkReadings = [];
+                    nkReadingsState = 'error';
+                }
+                if (document.getElementById('nkOverlay').style.display === 'flex') renderNk();
+                if (document.getElementById('nkSettleOverlay').style.display === 'flex') renderNkSettle();
+            }
+            // Beginn des aktuellen Abrechnungszeitraums
+            function nkPeriodStart() {
+                const n = nkData();
+                const last = n.settlements.slice().sort((a, b) => a.at.localeCompare(b.at)).pop();
+                if (last) return { at: last.at, meter: last.meterTo };
+                const open = n.entries.filter(e => !e.paid).map(e => e.d).sort();
+                return { at: (open[0] || nkTodayIso()) + 'T00:00:00', meter: null };
+            }
+            // Ladestrom im aktuellen Zeitraum (aus EnyaqStrom oder manuell)
+            function nkCarCalc() {
+                const start = nkPeriodStart();
+                if (nkReadingsState === 'ok') {
+                    const startMs = Date.parse(start.at);
+                    const inP = nkReadings.filter(r => Date.parse(r.date) > startMs);
+                    const before = nkReadings.filter(r => Date.parse(r.date) <= startMs).pop();
+                    const kwh = inP.reduce((a, r) => a + r.kwh, 0);
+                    const eur = inP.reduce((a, r) => a + r.kwh * nkPriceAt(r.date), 0);
+                    const meterFrom = start.meter != null ? start.meter : (before ? before.total : (inP[0] ? Math.round((inP[0].total - inP[0].kwh) * 10) / 10 : null));
+                    const last = inP[inP.length - 1] || before;
+                    return { source: 'auto', kwh: Math.round(kwh * 10) / 10, eur: Math.round(eur * 100) / 100, meterFrom, meterTo: last ? last.total : meterFrom, lastDate: last ? last.date : null, count: inP.length };
+                }
+                const m = nkManual || {};
+                const from = m.from != null ? m.from : start.meter;
+                const to = m.to;
+                const kwh = from != null && to != null && to >= from ? Math.round((to - from) * 10) / 10 : 0;
+                return { source: 'manual', kwh, eur: Math.round(kwh * nkPriceAt(nkTodayIso()) * 100) / 100, meterFrom: from, meterTo: to, lastDate: null, count: 0 };
             }
             const nkCatOf = (id) => NK_CATS.find(c => c.id === id) || NK_CATS[0];
             const nkEur = (v) => `${v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
@@ -12230,8 +12344,15 @@
                 const card = document.getElementById('nkOpenCard');
                 card.classList.toggle('is-clear', !open.length);
                 document.getElementById('nkOpenLbl').textContent = open.length ? `Offen bei Julia · ${open.length} Posten` : 'Julia hat alles beglichen';
-                document.getElementById('nkOpenSum').textContent = nkEur(openSum);
+                const car = open.length ? nkCarCalc() : null;
+                const pay = car ? Math.round((openSum - car.eur) * 100) / 100 : openSum;
+                document.getElementById('nkOpenSum').textContent = nkEur(pay);
+                if (open.length) document.getElementById('nkOpenLbl').textContent = `Julia zahlt · ${open.length} Posten`;
                 document.getElementById('nkPaidAll').hidden = !open.length;
+                const split = document.getElementById('nkOpenSplit');
+                split.hidden = !(car && (car.eur > 0 || nkReadingsState === 'loading'));
+                document.getElementById('nkSplitAbs').textContent = `Abschläge ${nkEur(openSum)}`;
+                document.getElementById('nkSplitCar').textContent = nkReadingsState === 'loading' ? '🚗 Ladestrom wird geladen …' : `🚗 Enyaq ${nkEur(-(car ? car.eur : 0))}`;
 
                 document.getElementById('nkCats').innerHTML = NK_CATS.map(c => {
                     const on = c.id === nkCat;
@@ -12307,6 +12428,7 @@
                 if (!auth.currentUser) { alert('🔓 Bitte melden Sie sich an.'); return; }
                 document.getElementById('quickMenuOverlay').style.display = 'none';
                 nkData();
+                if (nkReadingsState !== 'loading') nkLoadReadings();
                 nkCat = 'strom';
                 nkSuggested = true;
                 document.getElementById('nkAmount').value = '';
@@ -12330,13 +12452,107 @@
                 const v = prompt('Aktueller Anbieter (gilt für neue Buchungen):', n.provider);
                 if (v && v.trim()) { n.provider = v.trim(); nkChanged(); }
             });
-            document.getElementById('nkPaidAll').addEventListener('click', () => {
+            function renderNkSettle() {
                 const n = nkData();
                 const open = n.entries.filter(e => !e.paid);
-                if (!open.length) return;
-                if (!confirm(`${open.length} offene Posten (${nkEur(open.reduce((a, e) => a + e.amt, 0))}) als von Julia beglichen markieren?`)) return;
-                open.forEach(e => { e.paid = true; });
-                nkChanged();
+                const openSum = Math.round(open.reduce((a, e) => a + e.amt, 0) * 100) / 100;
+                const start = nkPeriodStart();
+                const car = nkCarCalc();
+                const total = Math.round((openSum - car.eur) * 100) / 100;
+                const price = nkPriceAt(nkTodayIso());
+                document.getElementById('nkSettleRange').textContent = `${nkDateDe(start.at)} – ${nkDateDe(new Date().toISOString())}`;
+                let meters;
+                if (car.source === 'auto') {
+                    meters = `<div class="nk-meters">
+                        <div class="nk-meter"><small>Stand letzte Abrechnung</small><b>${car.meterFrom != null ? nkKwh(car.meterFrom) : '–'}</b><small>${nkDateDe(start.at)}</small></div>
+                        <div class="nk-meter now"><small>Stand heute</small><b>${car.meterTo != null ? nkKwh(car.meterTo) : '–'}</b><small>aus EnyaqStrom${car.lastDate ? ' · ' + nkDateDe(car.lastDate).slice(0, 6) : ''}</small></div>
+                    </div>`;
+                } else {
+                    meters = `<div class="nk-meters">
+                        <div class="nk-meter"><small>Stand letzte Abrechnung</small><input type="text" inputmode="decimal" id="nkMFrom" value="${car.meterFrom != null ? String(car.meterFrom).replace('.', ',') : ''}" placeholder="kWh" aria-label="Zählerstand letzte Abrechnung"></div>
+                        <div class="nk-meter now"><small>Stand heute</small><input type="text" inputmode="decimal" id="nkMTo" value="${car.meterTo != null ? String(car.meterTo).replace('.', ',') : ''}" placeholder="kWh" aria-label="Zählerstand heute"></div>
+                    </div>
+                    <span class="nk-src">${nkReadingsState === 'loading' ? 'Lade Zählerstände aus EnyaqStrom …' : (nkReadingsState === 'error' ? 'EnyaqStrom nicht erreichbar – Zählerstände bitte eintippen.' : 'Keine Zählerstände in EnyaqStrom – bitte eintippen.')}</span>`;
+                }
+                const hist = n.settlements.slice().sort((a, b) => b.at.localeCompare(a.at)).slice(0, 4);
+                document.getElementById('nkSettleBody').innerHTML = `
+                    <div class="row"><span>${open.length} offene Posten</span><b>${nkEur(openSum)}</b></div>
+                    <div class="sep"></div>
+                    <div class="cap"><span>🚗 Enyaq-Zähler</span><small>${car.source === 'auto' ? car.count + ' Ladungen zuhause' : 'manuell'}</small></div>
+                    ${meters}
+                    <div class="nk-calc"><span>${nkKwh(car.kwh)} × <button type="button" id="nkPriceBtn" aria-label="Strompreis ändern">${nkPriceTxt(price)}</button></span><b>${nkEur(-car.eur)}</b></div>
+                    <div class="sep"></div>
+                    <div class="nk-total"><span style="font-weight:600">Julia zahlt</span><b>${nkEur(total)}</b></div>
+                    <div class="nk-actions">
+                        <button type="button" class="send" id="nkSend" ${open.length ? '' : 'disabled'}>📤 An Julia senden</button>
+                        <button type="button" class="go" id="nkSettleGo" ${open.length ? '' : 'disabled'}>✓ Abrechnen</button>
+                    </div>
+                    <span class="nk-src" style="text-align:center">„Abrechnen“ setzt die ${open.length} Posten auf beglichen${car.meterTo != null ? ' und merkt sich ' + nkKwh(car.meterTo) + ' als neuen Startstand' : ''}.</span>
+                    ${hist.length ? `<div class="cap"><span>Frühere Abrechnungen</span></div><div class="nk-hist">${hist.map(h => `<div><span>${nkDateDe(h.at)}</span><span>${nkEur(h.total)} <span class="car">· 🚗 ${nkEur(-h.carEur)}</span></span></div>`).join('')}</div>` : ''}`;
+                const mf = document.getElementById('nkMFrom'), mt = document.getElementById('nkMTo');
+                const readM = (el) => { const v = parseFloat(String(el.value).replace(/\./g, '').replace(',', '.')); return isFinite(v) ? v : null; };
+                [mf, mt].forEach(el => el && el.addEventListener('change', () => { nkManual = { from: readM(mf), to: readM(mt) }; renderNkSettle(); renderNk(); }));
+            }
+            function nkSettleText() {
+                const n = nkData();
+                const open = n.entries.filter(e => !e.paid).sort((a, b) => a.d.localeCompare(b.d));
+                const openSum = open.reduce((a, e) => a + e.amt, 0);
+                const car = nkCarCalc();
+                const start = nkPeriodStart();
+                const lines = open.map(e => `${nkDateDe(e.d).slice(0, 6)} ${nkCatOf(e.cat).label}: ${nkEur(e.amt)}`);
+                return `Stromabrechnung ${nkDateDe(start.at)} – ${nkDateDe(new Date().toISOString())}\n\n${lines.join('\n')}\n\nAbschläge gesamt: ${nkEur(openSum)}\n`
+                    + `Abzug Enyaq-Ladestrom: ${nkKwh(car.kwh)} × ${nkPriceTxt(nkPriceAt(nkTodayIso()))} = ${nkEur(-car.eur)}\n`
+                    + `\nZu zahlen: ${nkEur(Math.round((openSum - car.eur) * 100) / 100)}`;
+            }
+            function openNkSettle() {
+                if (nkReadingsState === 'idle' || nkReadingsState === 'error') nkLoadReadings();
+                renderNkSettle();
+                document.getElementById('nkSettleOverlay').style.display = 'flex';
+            }
+            document.getElementById('nkPaidAll').addEventListener('click', openNkSettle);
+            document.getElementById('nkSettleOverlay').addEventListener('click', async (e) => {
+                const ov = document.getElementById('nkSettleOverlay');
+                if (e.target === ov) { ov.style.display = 'none'; return; }
+                if (e.target.closest('#nkPriceBtn')) {
+                    const n = nkData();
+                    const cur = nkPriceAt(nkTodayIso());
+                    const v = prompt('Strompreis in €/kWh (Arbeitspreis Haushaltsstrom):', String(cur).replace('.', ','));
+                    if (v === null) return;
+                    const price = parseFloat(v.replace(',', '.'));
+                    if (!isFinite(price) || price <= 0 || price > 2) { alert('Bitte einen Preis wie 0,307 eingeben.'); return; }
+                    const fromDe = prompt('Gilt ab (TT.MM.JJJJ):', nkDateDe(nkTodayIso()));
+                    if (fromDe === null) return;
+                    const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(fromDe.trim());
+                    if (!m) { alert('Bitte das Datum als TT.MM.JJJJ eingeben.'); return; }
+                    const from = `${m[3]}-${pad2(m[2])}-${pad2(m[1])}`;
+                    n.prices = n.prices.filter(x => x.from !== from).concat({ from, price });
+                    nkChanged();
+                    renderNkSettle();
+                    return;
+                }
+                if (e.target.closest('#nkSend')) {
+                    const text = nkSettleText();
+                    try {
+                        if (navigator.share) await navigator.share({ title: 'Stromabrechnung', text });
+                        else { await navigator.clipboard.writeText(text); alert('Aufstellung kopiert – jetzt in WhatsApp einfügen.'); }
+                    } catch (err) { if (err && err.name !== 'AbortError') alert('Teilen nicht möglich.'); }
+                    return;
+                }
+                if (e.target.closest('#nkSettleGo')) {
+                    const n = nkData();
+                    const open = n.entries.filter(x => !x.paid);
+                    if (!open.length) return;
+                    const car = nkCarCalc();
+                    const openSum = Math.round(open.reduce((a, x) => a + x.amt, 0) * 100) / 100;
+                    const total = Math.round((openSum - car.eur) * 100) / 100;
+                    if (!confirm(`Abrechnen: Julia zahlt ${nkEur(total)} (Abschläge ${nkEur(openSum)}, Enyaq ${nkEur(-car.eur)}). ${open.length} Posten auf beglichen setzen?`)) return;
+                    const start = nkPeriodStart();
+                    n.settlements.push({ id: `st${Date.now().toString(36)}`, at: new Date().toISOString(), from: start.at, entryIds: open.map(x => x.id), abschlaege: openSum, kwh: car.kwh, carEur: car.eur, total, meterFrom: car.meterFrom, meterTo: car.meterTo, source: car.source, price: nkPriceAt(nkTodayIso()) });
+                    open.forEach(x => { x.paid = true; });
+                    nkManual = null;
+                    nkChanged();
+                    ov.style.display = 'none';
+                }
             });
             document.getElementById('nkCats').addEventListener('click', (e) => {
                 const b = e.target.closest('[data-nk-cat]');
