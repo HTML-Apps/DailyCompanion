@@ -5761,7 +5761,7 @@
             const user = auth.currentUser;
             if (!isEntryWriter(user) || !currentEntryId) { disarmAutoSave(); return; }
             const { dataToSave, missingFields } = buildEntryData(user);
-            if (missingFields.length) { disarmAutoSave(); return; }
+            if (missingFields.length && autoPartialEntryId !== currentEntryId) { disarmAutoSave(); return; }
             autoSaveArmed = true;
             lastSavedSnapshot = entrySnapshot(dataToSave);
             if (justSaved) setAutoSaveState('saved', clockNow()); else setAutoSaveState('idle');
@@ -5784,7 +5784,8 @@
             const entryId = currentEntryId;
             // Daten sofort (synchron) einsammeln – auch wenn danach das Datum gewechselt wird
             const { dataToSave, missingFields } = buildEntryData(user);
-            if (missingFields.length) {
+            // Automatisch angelegter Tageseintrag: auch unvollständig weiterspeichern
+            if (missingFields.length && autoPartialEntryId !== entryId) {
                 setAutoSaveState('warn', missingFields);
                 return;
             }
@@ -5806,6 +5807,80 @@
             }
         }
         // Ausstehende Änderung sofort speichern (vor Datumswechsel / beim Schließen)
+        // ====== Neuer Tag: Wochentags-Profil automatisch laden & speichern ======
+        let autoPartialEntryId = null;   // Eintrag, der auch unvollständig automatisch gespeichert werden darf
+        let todayModeKey = null;         // Tag, der beim Start als „heute“ geöffnet wurde
+        const dayKeyOf = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+
+        async function loadOrCreateToday(user) {
+            currentEditingDate = new Date();
+            todayModeKey = dayKeyOf(currentEditingDate);
+            updateSleepTimeLabel();
+            const now = currentEditingDate;
+            const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+            const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+            const findToday = () => db.collection("dailyEntries").where("userId", "==", user.uid)
+                .where("date", ">=", startOfDay).where("date", "<=", endOfDay).limit(1).get();
+
+            const snapshot = await findToday();
+            if (!snapshot.empty) {
+                console.log("Eintrag für heute gefunden. Lade Daten...");
+                const doc = snapshot.docs[0];
+                currentEntryId = doc.id;
+                if (doc.data().autoCreatedFromProfile) autoPartialEntryId = doc.id;
+                fillFormWithData(doc.data());
+                armAutoSave();
+                return;
+            }
+            resetForm();
+            if (!isEntryWriter(user)) return;
+            currentEditingDate = new Date();
+            todayModeKey = dayKeyOf(currentEditingDate);
+
+            // Wochentags-Profil eintragen …
+            await applyDefaults();
+            // … und sofort als Tageseintrag speichern (kein „Speichern“ mehr nötig)
+            const again = await findToday();   // falls z. B. der Kalorientracker inzwischen angelegt hat
+            if (!again.empty) {
+                currentEntryId = again.docs[0].id;
+            }
+            const { dataToSave } = buildEntryData(user);
+            dataToSave.autoCreatedFromProfile = true;
+            if (currentEntryId) {
+                await db.collection("dailyEntries").doc(currentEntryId).set(dataToSave, { merge: true });
+            } else {
+                dataToSave.date = firebase.firestore.Timestamp.fromDate(currentEditingDate);
+                const docRef = await db.collection("dailyEntries").add(dataToSave);
+                currentEntryId = docRef.id;
+            }
+            autoPartialEntryId = currentEntryId;
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = "Eintrag aktualisieren";
+            submitBtn.style.background = "linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%)";
+            armAutoSave(true);
+            const profile = profileForDate(currentEditingDate);
+            const wdLong = currentEditingDate.toLocaleDateString('de-DE', { weekday: 'long' });
+            showMiniToast(`📋 Profil „${profile ? profile.name : 'Standard'}“ für ${wdLong} geladen & gespeichert`);
+        }
+
+        // App lief über Mitternacht weiter (PWA im Hintergrund): beim Zurückkehren auf den neuen Tag wechseln
+        document.addEventListener('visibilitychange', async () => {
+            if (document.visibilityState !== 'visible') return;
+            const user = auth.currentUser;
+            if (!user || !todayModeKey) return;
+            const nowKey = dayKeyOf(new Date());
+            if (nowKey === todayModeKey) return;
+            // Nur wechseln, wenn noch der damalige „Heute“-Tag offen ist (kein bewusst gewähltes anderes Datum)
+            if (!currentEditingDate || dayKeyOf(currentEditingDate) !== todayModeKey) { todayModeKey = null; return; }
+            try {
+                flushAutoSave();
+                await loadOrCreateToday(user);
+                try { await refreshPainMapState(); } catch (e) { /* Karte optional */ }
+            } catch (e) {
+                console.error("Tageswechsel fehlgeschlagen:", e);
+            }
+        });
+
         function flushAutoSave() {
             if (!autoSaveTimer) return;
             clearTimeout(autoSaveTimer);
@@ -13287,7 +13362,7 @@
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                         // Ist der heutige Tag schon vollständig gespeichert, nichts überschreiben
                         if (autoSaveArmed) {
-                            showMiniToast('✅ Heute ist schon vollständig eingetragen');
+                            if (autoPartialEntryId !== currentEntryId) showMiniToast('✅ Heute ist schon eingetragen');
                         } else {
                             applyDefaults();
                         }
@@ -13310,24 +13385,9 @@
                     if (signInButton) signInButton.style.display = 'none';
                     if (userInfoDiv) userInfoDiv.style.display = 'none'; // NEU: User-Info ausblenden
 
-                    currentEditingDate = new Date();
-                    updateSleepTimeLabel();
-
-                    const now = new Date();
-                    const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-                    const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
-
                     try {
-                        const snapshot = await db.collection("dailyEntries").where("userId", "==", user.uid).where("date", ">=", startOfDay).where("date", "<=", endOfDay).limit(1).get();
-                        if (!snapshot.empty) {
-                            console.log("Eintrag für heute gefunden. Lade Daten...");
-                            const doc = snapshot.docs[0];
-                            currentEntryId = doc.id;
-                            fillFormWithData(doc.data());
-                            armAutoSave();
-                        } else {
-                            resetForm(); 
-                        }
+                        // Heutigen Eintrag laden – oder neuen Tag mit Wochentags-Profil anlegen
+                        await loadOrCreateToday(user);
                         
                         // NEU: Karte direkt beim Login (für Desktop) initialisieren
                         await refreshPainMapState();
