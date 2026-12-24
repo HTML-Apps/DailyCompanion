@@ -2676,6 +2676,53 @@
         .nk-hist .car { color: #b18cff; }
         .nk-foot { font-size: 0.68em; color: #87879e; text-align: center; flex-shrink: 0; }
 
+        /* ====== Schmerzmittel-Auswertung ====== */
+        .pm-stats-label { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .pm-stats-label span { font-size: 0.6em; opacity: 0.55; vertical-align: middle; }
+        #pmPopup { width: 98%; max-width: none; min-height: 0; height: 99vh; height: 99dvh; max-height: none; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 20px 14px 12px; }
+        #pmPopup h2 { margin: 0 !important; font-size: 1.45em; }
+        .pm-sub { font-size: 0.75em; color: #87879e; }
+        .pm-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+        .pm-chips::-webkit-scrollbar { display: none; }
+        .pm-chips button { flex: 0 0 auto; padding: 6px 11px; border-radius: 50px; border: 1px solid #45456a; background: transparent; color: #aaaaaa; font: 500 0.74em 'Poppins', sans-serif; cursor: pointer; white-space: nowrap; }
+        .pm-chips button.on { background: #00f2fe; border-color: #00f2fe; color: #0a0a1a; font-weight: 700; }
+        .pm-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex-shrink: 0; }
+        .pm-tile { background: rgba(25,25,45,0.9); border: 3px solid #87879e; border-radius: 15px; padding: 9px 12px; display: flex; flex-direction: column; min-width: 0; }
+        .pm-tile small { font-size: 0.7em; color: #87879e; }
+        .pm-tile b { font-size: 1.75em; line-height: 1.1; }
+        .pm-tile b small { font-size: 0.45em; font-weight: 500; }
+        .pm-tile em { font-style: normal; font-size: 0.66em; color: #aaaaaa; }
+        .pm-tile em.good { color: #4cd97b; }
+        .pm-tile em.bad { color: #ff9b9b; }
+        .pm-bio { display: flex; align-items: center; gap: 12px; background: rgba(177,140,255,0.1); border: 1px solid rgba(177,140,255,0.5); border-radius: 14px; padding: 9px 12px; flex-shrink: 0; }
+        .pm-bio .ico { width: 38px; height: 38px; border-radius: 12px; background: rgba(177,140,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.15em; flex-shrink: 0; }
+        .pm-bio .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+        .pm-bio .txt span { font-size: 0.72em; color: #d4c2ff; }
+        .pm-bio .txt b { font-size: 1em; }
+        .pm-bio .in { font-size: 0.7em; color: #b18cff; font-weight: 700; text-align: right; white-space: nowrap; }
+        .pm-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.66em; color: #aaaaaa; flex-shrink: 0; }
+        .pm-legend span { display: flex; align-items: center; gap: 4px; }
+        .pm-legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+        .pm-legend b { color: #fff; font-weight: 600; }
+        .pm-cals { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+        .pm-cal { background: #2a2a4a; border: 1px solid #45456a; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+        .pm-cal-head { display: flex; justify-content: space-between; font-size: 0.78em; }
+        .pm-cal-head span { color: #aaaaaa; }
+        .pm-cal-head .bio { color: #b18cff; }
+        .pm-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+        .pm-grid .wd { font-size: 0.55em; color: #5a5a7a; text-align: center; }
+        .pm-day { height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.64em; color: #87879e; border: none; background: transparent; padding: 0; font-family: 'Poppins', sans-serif; position: relative; }
+        .pm-day.has { cursor: pointer; }
+        .pm-day.nsaid { color: #0a0a1a; font-weight: 700; }
+        .pm-day.bio { box-shadow: inset 0 0 0 2px #b18cff; color: #fff; font-weight: 700; }
+        .pm-day.nsaid.bio { box-shadow: inset 0 0 0 2px #b18cff, 0 0 0 1px #b18cff; }
+        .pm-day.multi::after { content: ''; position: absolute; top: 2px; right: 3px; width: 4px; height: 4px; border-radius: 50%; background: #0a0a1a; }
+        .pm-day.none { color: #c9c9d6; }
+        .pm-day.out { color: #3a3a55; }
+        .pm-day.today { outline: 1.5px solid #ffffff; outline-offset: -1px; }
+        .pm-day.due { box-shadow: inset 0 0 0 1.5px #b18cff; color: #b18cff; border-radius: 50%; border: 1px dashed transparent; }
+        .pm-foot { font-size: 0.66em; color: #87879e; text-align: center; flex-shrink: 0; }
+
         .fb-saved { font-size: 0.7em; color: #87879e; text-align: center; margin-top: auto; min-height: 1.2em; flex-shrink: 0; }
         .waste-sub { font-size: 0.75em; color: #87879e; }
         .waste-duty {
@@ -3057,7 +3104,7 @@
                 </div>
 
                 <div class="category-item">
-                    <label>Schmerzmittel</label>
+                    <label id="painmedStatsLabel" class="pm-stats-label" role="button" tabindex="0" title="Auswertung öffnen">Schmerzmittel <span aria-hidden="true">📊</span></label>
                     <div class="painmed-options-group">
                         <label class="sport-checkbox"> <input type="checkbox" id="painmedIbu" data-painmed-type="active" data-painmed-name="IBU">
                             <span class="icon">IBU 400</span>
@@ -4294,6 +4341,30 @@
             <div class="fit-sheet-handle"></div>
             <div class="fit-sheet-head"><b id="nkSettleTitle">Abrechnen</b><span id="nkSettleRange"></span></div>
             <div id="nkSettleBody"></div>
+        </div>
+    </div>
+
+    <!-- Schmerzmittel-Auswertung 💊 -->
+    <div class="overlay" id="pmOverlay">
+        <div class="popup" id="pmPopup">
+            <span class="close-btn" id="closePmBtn">&times;</span>
+            <div style="display: flex; flex-direction: column; gap: 2px; padding-right: 40px;">
+                <h2>Schmerzmittel</h2>
+                <span class="pm-sub">Häufigkeit · NSAID und Biologika getrennt</span>
+            </div>
+            <div class="pm-chips" id="pmChips"></div>
+            <div class="pm-tiles">
+                <div class="pm-tile"><small>💊 NSAID-Tage</small><b id="pmNsaid">–</b><em id="pmNsaidSub"></em></div>
+                <div class="pm-tile"><small>🌿 NSAID-frei</small><b id="pmFree">–</b><em id="pmFreeSub"></em></div>
+            </div>
+            <div class="pm-bio" id="pmBio">
+                <span class="ico">💉</span>
+                <div class="txt"><span id="pmBioLast"></span><b id="pmBioNext"></b></div>
+                <span class="in" id="pmBioIn"></span>
+            </div>
+            <div class="pm-legend" id="pmLegend"></div>
+            <div class="pm-cals" id="pmCals"></div>
+            <span class="pm-foot">Tag antippen = Eintrag öffnen</span>
         </div>
     </div>
 
@@ -7703,9 +7774,8 @@
             }
 
             // ====== START: Code für Biologika Countdown ======
-            function updateBiologikaCountdown() {
-
-                // 1. Definiert alle zukünftigen Spritzentermine
+            // Spritzenplan Biologika (auch für die Schmerzmittel-Auswertung)
+            function biologikaInjectionDates() {
                 const injectionDates = [];
                 // Spritzen 1–5: wöchentlich
                 const initialDates = [
@@ -7718,6 +7788,12 @@
                     injectionDates.push(new Date(biweeklyDate));
                     biweeklyDate.setDate(biweeklyDate.getDate() + 14);
                 }
+                return injectionDates;
+            }
+            function updateBiologikaCountdown() {
+
+                // 1. Definiert alle zukünftigen Spritzentermine
+                const injectionDates = biologikaInjectionDates();
 
                 // 2. Holt das heutige Datum und das Notification-Dot-Element
                 const today = new Date();
@@ -12323,6 +12399,169 @@
             document.getElementById('gymPrevYear').addEventListener('click', () => { gymYear--; renderGym(); });
             document.getElementById('gymNextYear').addEventListener('click', () => { if (gymYear < new Date().getFullYear()) { gymYear++; renderGym(); } });
             document.getElementById('gymShareBtn').addEventListener('click', shareGym);
+
+            // ====== Schmerzmittel-Auswertung (NSAID & Biologika) ======
+            // Reihenfolge = Priorität für die Tagesfarbe, wenn mehrere genommen wurden
+            const PM_NSAID = [
+                { key: 'Etoricoxib_120', label: 'Etori 120', col: '#4facfe' },
+                { key: 'Etoricoxib_60', label: 'Etori 60', col: '#00f2fe' },
+                { key: 'Diclo', label: 'Diclo 25', col: '#ff6b6b' },
+                { key: 'IBU', label: 'IBU 400', col: '#f5a623' }
+            ];
+            const PM_RANGES = [{ id: 30, label: '30 Tage' }, { id: 90, label: '90 Tage' }, { id: 365, label: 'Jahr' }, { id: 'bio', label: 'Seit Cosentyx' }];
+            let pmRange = 90;
+            let pmEntries = null;
+            const pmDay = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+            const pmDiff = (a, b) => Math.round((pmDay(a) - pmDay(b)) / 86400000);
+            const pmDe = (d) => `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.`;
+            const pmWd = (d) => ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()];
+
+            function pmNsaidOf(e) {
+                const meds = Array.isArray(e.selectedPainmeds) ? e.selectedPainmeds : [];
+                return PM_NSAID.filter(m => meds.includes(m.key));
+            }
+            const pmIsBio = (e) => Array.isArray(e.selectedPainmeds) && e.selectedPainmeds.includes('Biologika');
+
+            function pmRangeStart(today) {
+                if (pmRange === 'bio') return pmDay(biologikaInjectionDates()[0]);
+                const s = new Date(today); s.setDate(s.getDate() - (pmRange - 1)); return s;
+            }
+            function pmStats(from, to) {
+                const list = (pmEntries || []).filter(e => { const d = pmDay(e.dateObj); return d >= from && d <= to; });
+                const nsaidDays = list.filter(e => pmNsaidOf(e).length);
+                const counts = {};
+                nsaidDays.forEach(e => pmNsaidOf(e).forEach(m => { counts[m.key] = (counts[m.key] || 0) + 1; }));
+                // längste Pause zwischen NSAID-Tagen (Kalendertage) im Zeitraum
+                const ds = nsaidDays.map(e => pmDay(e.dateObj));
+                let best = 0, bestFrom = null, bestTo = null;
+                const bounds = [new Date(from.getTime() - 86400000), ...ds, new Date(to.getTime() + 86400000)];
+                for (let i = 1; i < bounds.length; i++) {
+                    const gap = pmDiff(bounds[i], bounds[i - 1]) - 1;
+                    if (gap > best) { best = gap; bestFrom = new Date(bounds[i - 1].getTime() + 86400000); bestTo = new Date(bounds[i].getTime() - 86400000); }
+                }
+                return { list, n: list.length, nsaid: nsaidDays.length, counts, best, bestFrom, bestTo, bio: list.filter(pmIsBio) };
+            }
+
+            function renderPm() {
+                const today = pmDay(new Date());
+                const from = pmDay(pmRangeStart(today));
+                const span = pmDiff(today, from) + 1;
+                const st = pmStats(from, today);
+                const prevTo = new Date(from.getTime() - 86400000);
+                const prevFrom = new Date(prevTo); prevFrom.setDate(prevFrom.getDate() - (span - 1));
+                const prev = pmStats(pmDay(prevFrom), pmDay(prevTo));
+
+                document.getElementById('pmChips').innerHTML = PM_RANGES.map(r => `<button type="button" data-pm-range="${r.id}" class="${r.id === pmRange ? 'on' : ''}" aria-pressed="${r.id === pmRange}">${r.label}</button>`).join('');
+
+                // Kachel NSAID-Tage
+                document.getElementById('pmNsaid').innerHTML = `${st.nsaid}<small style="color:#87879e"> / ${st.n}</small>`;
+                const pct = st.n ? Math.round(st.nsaid / st.n * 100) : 0;
+                const sub = document.getElementById('pmNsaidSub');
+                if (pmRange !== 'bio' && prev.n >= Math.min(7, span / 2)) {
+                    const d = st.nsaid - prev.nsaid;
+                    sub.textContent = `${pct} % · ${d === 0 ? 'wie Vorperiode' : (d < 0 ? `↓ ${-d}` : `↑ ${d}`) + ' ggü. Vorperiode'}`;
+                    sub.className = d < 0 ? 'good' : (d > 0 ? 'bad' : '');
+                } else {
+                    sub.textContent = `${pct} % der erfassten Tage`;
+                    sub.className = '';
+                }
+
+                // Kachel NSAID-frei (aktuell, über alle Daten)
+                const lastNsaid = (pmEntries || []).filter(e => pmNsaidOf(e).length && pmDay(e.dateObj) <= today).pop();
+                const freeDays = lastNsaid ? (pmDiff(today, lastNsaid.dateObj) === 0 ? 0 : pmDiff(today, lastNsaid.dateObj)) : null;
+                document.getElementById('pmFree').innerHTML = freeDays == null ? '–' : `${freeDays}<small style="color:#87879e"> ${freeDays === 1 ? 'Tag' : 'Tage'}</small>`;
+                document.getElementById('pmFreeSub').textContent = st.best ? `Rekord im Zeitraum: ${st.best} Tage am Stück` : (lastNsaid ? `zuletzt ${pmWd(lastNsaid.dateObj)} ${pmDe(lastNsaid.dateObj)}` : 'noch keine NSAID erfasst');
+
+                // Biologika
+                const lastBio = (pmEntries || []).filter(e => pmIsBio(e) && pmDay(e.dateObj) <= today).pop();
+                const next = biologikaInjectionDates().find(d => pmDay(d) > (lastBio ? pmDay(lastBio.dateObj) : new Date(today.getTime() - 86400000)) && pmDay(d) >= today)
+                    || biologikaInjectionDates().find(d => pmDay(d) >= today);
+                document.getElementById('pmBioLast').textContent = lastBio
+                    ? `Biologika · zuletzt ${pmDe(lastBio.dateObj)} (${pmDiff(today, lastBio.dateObj) === 0 ? 'heute' : 'vor ' + pmDiff(today, lastBio.dateObj) + ' Tagen'}) · ${st.bio.length}× im Zeitraum`
+                    : 'Biologika · noch keine Spritze erfasst';
+                if (next) {
+                    const inDays = pmDiff(next, today);
+                    document.getElementById('pmBioNext').textContent = `Nächste fällig: ${pmWd(next)} ${pmDe(next)}`;
+                    document.getElementById('pmBioIn').innerHTML = inDays === 0 ? 'heute' : `in ${inDays}<br>${inDays === 1 ? 'Tag' : 'Tagen'}`;
+                } else {
+                    document.getElementById('pmBioNext').textContent = 'Kein weiterer Termin im Plan';
+                    document.getElementById('pmBioIn').textContent = '';
+                }
+
+                // Legende mit Zählern
+                document.getElementById('pmLegend').innerHTML = PM_NSAID.slice().sort((a, b) => (st.counts[b.key] || 0) - (st.counts[a.key] || 0))
+                    .map(m => `<span><i style="background:${m.col}"></i>${m.label} <b>${st.counts[m.key] || 0}</b></span>`).join('')
+                    + `<span><i style="background:transparent;box-shadow:inset 0 0 0 2px #b18cff"></i>Biologika <b>${st.bio.length}</b></span>`;
+
+                // Kalender (neuester Monat oben)
+                const byKey = new Map((pmEntries || []).map(e => [dateKey(e.dateObj), e]));
+                const dueSet = new Set(biologikaInjectionDates().filter(d => pmDay(d) > today).slice(0, 1).map(d => dateKey(d)));
+                const months = [];
+                for (let d = new Date(today.getFullYear(), today.getMonth(), 1); d >= new Date(from.getFullYear(), from.getMonth(), 1); d = new Date(d.getFullYear(), d.getMonth() - 1, 1)) months.push(new Date(d));
+                const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+                document.getElementById('pmCals').innerHTML = months.map(m => {
+                    const y = m.getFullYear(), mo = m.getMonth();
+                    const days = new Date(y, mo + 1, 0).getDate();
+                    const off = (new Date(y, mo, 1).getDay() + 6) % 7;
+                    let nCnt = 0, bCnt = 0, cells = '';
+                    for (let i = 0; i < off; i++) cells += '<span></span>';
+                    for (let day = 1; day <= days; day++) {
+                        const dt = new Date(y, mo, day);
+                        const k = dateKey(dt);
+                        const e = byKey.get(k);
+                        const inRange = dt >= from && dt <= today;
+                        const cls = ['pm-day'];
+                        let style = '';
+                        let label = String(day);
+                        if (e && inRange) {
+                            cls.push('has');
+                            const ns = pmNsaidOf(e);
+                            if (ns.length) { cls.push('nsaid'); style = `background:${ns[0].col}`; if (ns.length > 1) cls.push('multi'); nCnt++; }
+                            else cls.push('none');
+                            if (pmIsBio(e)) { cls.push('bio'); bCnt++; if (!ns.length) label = '💉'; }
+                        } else if (!inRange && dt <= today) cls.push('out');
+                        if (dt > today) cls.push('out');
+                        if (dueSet.has(k)) { const oi = cls.indexOf('out'); if (oi >= 0) cls.splice(oi, 1); cls.push('due'); }
+                        if (k === dateKey(today)) cls.push('today');
+                        const title = e ? `${pmWd(dt)} ${pmDe(dt)}: ${[...pmNsaidOf(e).map(x => x.label), pmIsBio(e) ? 'Biologika' : ''].filter(Boolean).join(', ') || 'keine Schmerzmittel'}` : `${pmWd(dt)} ${pmDe(dt)}`;
+                        cells += e && inRange
+                            ? `<button type="button" class="${cls.join(' ')}" style="${style}" data-pm-day="${k}" aria-label="${escapeHtml(title)}">${label}</button>`
+                            : `<span class="${cls.join(' ')}" aria-label="${escapeHtml(title)}">${label}</span>`;
+                    }
+                    return `<div class="pm-cal"><div class="pm-cal-head"><b>${MONTHS[mo]} ${y}</b><span>💊 ${nCnt} ${nCnt === 1 ? 'Tag' : 'Tage'} · <span class="bio">💉 ${bCnt}</span></span></div>
+                        <div class="pm-grid">${['M', 'D', 'M', 'D', 'F', 'S', 'S'].map(w => `<span class="wd">${w}</span>`).join('')}${cells}</div></div>`;
+                }).join('');
+            }
+            async function openPmPopup() {
+                if (!auth.currentUser) { alert('🔓 Bitte melden Sie sich an.'); return; }
+                document.getElementById('pmOverlay').style.display = 'flex';
+                document.getElementById('pmCals').innerHTML = '<div class="pm-foot" style="padding:20px 0">Lade Einträge …</div>';
+                try { pmEntries = await loadReportEntries(); }
+                catch (err) { console.error('Schmerzmittel-Auswertung:', err); pmEntries = []; }
+                renderPm();
+                document.getElementById('pmCals').scrollTop = 0;
+            }
+            const pmLabel = document.getElementById('painmedStatsLabel');
+            pmLabel.addEventListener('click', openPmPopup);
+            pmLabel.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPmPopup(); } });
+            document.getElementById('closePmBtn').addEventListener('click', () => { document.getElementById('pmOverlay').style.display = 'none'; });
+            document.getElementById('pmOverlay').addEventListener('click', (e) => { if (e.target.id === 'pmOverlay') e.target.style.display = 'none'; });
+            document.getElementById('pmChips').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-pm-range]');
+                if (!b) return;
+                pmRange = b.dataset.pmRange === 'bio' ? 'bio' : Number(b.dataset.pmRange);
+                renderPm();
+                document.getElementById('pmCals').scrollTop = 0;
+            });
+            document.getElementById('pmCals').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-pm-day]');
+                if (!b) return;
+                document.getElementById('pmOverlay').style.display = 'none';
+                const input = document.getElementById('searchDate');
+                input.type = 'date';
+                input.value = b.dataset.pmDay;
+                loadEntryByDate();
+            });
 
             // ====== Abrechnung NK (Haushaltsstrom & Wärmepumpe) ======
             const NK_CATS = [
